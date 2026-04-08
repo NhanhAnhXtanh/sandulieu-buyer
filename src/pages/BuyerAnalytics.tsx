@@ -22,8 +22,8 @@ const statCards = [
     sub: "tăng trưởng",
     positive: true,
     icon: Zap,
-    iconColor: "text-info",
-    iconBg: "bg-info/10",
+    iconColor: "text-primary-foreground",
+    iconBg: "bg-info",
   },
   {
     label: "Thời gian phản hồi TB",
@@ -32,8 +32,8 @@ const statCards = [
     sub: "nhanh hơn",
     positive: true,
     icon: Clock,
-    iconColor: "text-success",
-    iconBg: "bg-success/10",
+    iconColor: "text-primary-foreground",
+    iconBg: "bg-success",
   },
   {
     label: "Tỷ lệ lỗi",
@@ -42,8 +42,8 @@ const statCards = [
     sub: "giảm mạnh",
     positive: true,
     icon: AlertTriangle,
-    iconColor: "text-warning",
-    iconBg: "bg-warning/10",
+    iconColor: "text-primary-foreground",
+    iconBg: "bg-warning",
   },
   {
     label: "Uptime",
@@ -52,8 +52,8 @@ const statCards = [
     sub: "ổn định",
     positive: true,
     icon: CheckCircle2,
-    iconColor: "text-success",
-    iconBg: "bg-success/10",
+    iconColor: "text-primary-foreground",
+    iconBg: "bg-success",
   },
 ];
 
