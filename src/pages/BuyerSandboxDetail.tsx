@@ -195,7 +195,7 @@ const BuyerSandboxDetail = () => {
             className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            Quay lại Sandbox & Clean Room
+            Quay lại Sandbox
           </button>
 
           {/* Session Header */}
@@ -463,7 +463,7 @@ const BuyerSandboxDetail = () => {
               Giải thích thuật ngữ bảo mật
             </h2>
             <p className="text-sm text-muted-foreground mb-4">
-              Hiểu rõ 4 tham số chính của Phòng sạch dữ liệu (Clean Room)
+              Hiểu rõ 4 tham số chính của Sandbox bảo mật
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {glossaryItems.map((g) => (

@@ -15,7 +15,6 @@ import {
 const statCards = [
   { label: "Sessions đang hoạt động", value: "5", icon: Activity, color: "text-[hsl(var(--info))]" },
   { label: "Queries hôm nay", value: "128", icon: FlaskConical, color: "text-[hsl(var(--warning))]" },
-  { label: "Privacy budget còn", value: "62%", icon: Database, color: "text-[hsl(var(--success))]" },
   { label: "Datasets khả dụng", value: "42", icon: Database, color: "text-[hsl(var(--foreground))]" },
 ];
 
@@ -27,16 +26,10 @@ const featureCards = [
     desc: "Dữ liệu mẫu ẩn danh + API endpoint giống production · Miễn phí 1.000 calls · Không tính quota",
   },
   {
-    label: "Clean Room",
-    badgeColor: "bg-[hsl(var(--info))]",
-    title: "Phân tích không sao chép",
-    desc: "Truy vấn trực tiếp trên dữ liệu gốc mà không cần sao chép",
-  },
-  {
     label: "Tuân thủ BVDLCN 2025",
     badgeColor: "bg-[hsl(var(--warning))]",
-    title: "Zero data leakage",
-    desc: "Chỉ kết quả tổng hợp rời Clean Room · Không export raw · Audit đầy đủ · NDAChain",
+    title: "Bảo mật dữ liệu",
+    desc: "Không export raw · Audit đầy đủ · Dữ liệu mẫu được ẩn danh hoàn toàn",
   },
 ];
 
@@ -87,9 +80,9 @@ const BuyerSandbox = () => {
           {/* Title */}
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">Sandbox & Phòng sạch dữ liệu</h1>
+              <h1 className="text-2xl font-bold text-foreground">Sandbox</h1>
               <p className="text-muted-foreground mt-1">
-                Thử nghiệm tích hợp + phân tích privacy-preserving trên dữ liệu nhạy cảm mà không sao chép gốc
+                Thử nghiệm tích hợp API trên dữ liệu mẫu ẩn danh trong môi trường an toàn
               </p>
             </div>
             <div className="flex gap-2">
@@ -101,7 +94,7 @@ const BuyerSandbox = () => {
           </div>
 
           {/* Feature Highlight Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             {featureCards.map((card) => (
               <Card key={card.title} className="p-5 bg-sidebar text-sidebar-foreground">
                 <Badge className={`${card.badgeColor} text-white border-0 mb-3`}>{card.label}</Badge>
@@ -112,7 +105,7 @@ const BuyerSandbox = () => {
           </div>
 
           {/* Stat Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
             {statCards.map((card) => (
               <Card key={card.label} className="p-5 flex items-center justify-between">
                 <div>
