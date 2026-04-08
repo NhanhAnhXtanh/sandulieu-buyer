@@ -26,10 +26,11 @@ const tabs = [
 ];
 
 const membersData = [
-  { name: "Nguyễn Văn An", email: "an.nguyen@fintech.vn", role: "admin", status: "Hoạt động", avatar: "VA" },
-  { name: "Trần Thị Bình", email: "binh.tran@fintech.vn", role: "editor", status: "Hoạt động", avatar: "TB" },
-  { name: "Lê Minh Cường", email: "cuong.le@fintech.vn", role: "viewer", status: "Đã mời", avatar: "MC" },
-  { name: "Phạm Hồng Đức", email: "duc.pham@fintech.vn", role: "editor", status: "Hoạt động", avatar: "HĐ" },
+  { name: "Nguyễn Văn An", email: "an.nv@fintech.vn", role: "Admin", activity: "Đang online", status: "Đang hoạt động", avatar: "NA" },
+  { name: "Trần Thị Bình", email: "binh.tt@fintech.vn", role: "Billing", activity: "15 phút trước", status: "Đang hoạt động", avatar: "TB" },
+  { name: "Lê Minh Cường", email: "cuong.lm@fintech.vn", role: "Developer", activity: "2 giờ trước", status: "Đang hoạt động", avatar: "LC" },
+  { name: "Phạm Đức Dũng", email: "dung.pd@fintech.vn", role: "Developer", activity: "Hôm qua", status: "Đang hoạt động", avatar: "PD" },
+  { name: "Hoàng Thị Em", email: "em.ht@fintech.vn", role: "Viewer", activity: "Chờ duyệt lời mời", status: "Chờ duyệt", avatar: "HE" },
 ];
 
 const rolePermissions = [
