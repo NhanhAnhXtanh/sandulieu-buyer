@@ -195,7 +195,7 @@ const BuyerSandboxDetail = () => {
             className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            Quay lại Sandbox & Clean Room
+            Quay lại Sandbox
           </button>
 
           {/* Session Header */}
