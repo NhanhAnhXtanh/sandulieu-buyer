@@ -53,7 +53,7 @@ const App = () => (
           <Route path="/buyer/sandbox" element={<BuyerSandbox />} />
           <Route path="/buyer/sandbox/:id" element={<BuyerSandboxDetail />} />
           <Route path="/buyer/cart" element={<BuyerCart />} />
-          <Route path="/buyer/demands" element={<BuyerDemands />} />
+          <Route path="/buyer/rfq" element={<BuyerDemands />} />
           <Route path="/buyer/auctions" element={<BuyerAuctions />} />
           <Route path="/buyer/auctions/:id" element={<BuyerAuctionDetail />} />
           <Route path="/buyer/analytics" element={<BuyerAnalytics />} />
