@@ -26,6 +26,8 @@ const App = () => (
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/vneid-login" element={<VNeIDLogin />} />
+          <Route path="/buyer" element={<BuyerDashboard />} />
+          <Route path="/buyer/analytics" element={<BuyerAnalytics />} />
           <Route path="/buyer/*" element={<BuyerDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
