@@ -215,15 +215,26 @@ const BuyerDashboard = () => {
               <CardContent>
                 <p className="text-3xl font-bold text-foreground">248.512</p>
                 <p className="text-sm text-muted-foreground mb-4">calls · 30 ngày</p>
-                {/* Simplified chart */}
-                <div className="h-32 bg-muted/50 rounded-lg flex items-end justify-between px-4 pb-2 gap-1">
-                  {[40, 55, 45, 60, 50, 70, 65, 55, 72, 68, 58, 75, 80, 70, 65, 78, 82, 75, 68, 85, 78, 72, 80, 88, 82, 75, 90, 85, 80, 92].map((h, i) => (
-                    <div
-                      key={i}
-                      className="flex-1 bg-info/60 rounded-t-sm transition-all hover:bg-info"
-                      style={{ height: `${h}%` }}
+                {/* Line chart */}
+                <div className="h-32 relative">
+                  <svg viewBox="0 0 300 80" className="w-full h-full" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="hsl(var(--info))" stopOpacity="0.2" />
+                        <stop offset="100%" stopColor="hsl(var(--info))" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M0,60 L10,58 L20,55 L30,52 L40,50 L50,48 L60,45 L70,43 L80,42 L90,40 L100,38 L110,37 L120,35 L130,34 L140,33 L150,32 L160,30 L170,29 L180,28 L190,26 L200,25 L210,23 L220,22 L230,20 L240,18 L250,16 L260,14 L270,12 L280,10 L290,8 L300,5 L300,80 L0,80 Z"
+                      fill="url(#lineGrad)"
                     />
-                  ))}
+                    <path
+                      d="M0,60 L10,58 L20,55 L30,52 L40,50 L50,48 L60,45 L70,43 L80,42 L90,40 L100,38 L110,37 L120,35 L130,34 L140,33 L150,32 L160,30 L170,29 L180,28 L190,26 L200,25 L210,23 L220,22 L230,20 L240,18 L250,16 L260,14 L270,12 L280,10 L290,8 L300,5"
+                      fill="none"
+                      stroke="hsl(var(--info))"
+                      strokeWidth="2"
+                    />
+                  </svg>
                 </div>
                 <div className="grid grid-cols-4 gap-4 mt-4 pt-4 border-t border-border">
                   <div>
