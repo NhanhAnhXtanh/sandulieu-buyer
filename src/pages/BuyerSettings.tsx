@@ -202,44 +202,6 @@ const MembersTab = () => {
                 </div>
               </div>
             ))}
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Role permissions matrix */}
-      <Card className="border">
-        <CardHeader>
-          <CardTitle className="text-base">Ma trận phân quyền</CardTitle>
-          <p className="text-sm text-muted-foreground">Quyền truy cập theo vai trò trong hệ thống</p>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b">
-                  <th className="text-left py-2 pr-4 font-semibold text-muted-foreground uppercase text-xs">Module</th>
-                  <th className="text-center py-2 px-4 font-semibold text-muted-foreground uppercase text-xs">Admin</th>
-                  <th className="text-center py-2 px-4 font-semibold text-muted-foreground uppercase text-xs">Editor</th>
-                  <th className="text-center py-2 px-4 font-semibold text-muted-foreground uppercase text-xs">Viewer</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rolePermissions.map((r) => (
-                  <tr key={r.module} className="border-b last:border-0">
-                    <td className="py-3 pr-4 font-medium text-foreground">{r.module}</td>
-                    <td className="text-center py-3 px-4"><Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">{r.admin}</Badge></td>
-                    <td className="text-center py-3 px-4"><Badge variant="outline" className="text-xs">{r.editor}</Badge></td>
-                    <td className="text-center py-3 px-4"><Badge variant="outline" className="text-xs text-muted-foreground">{r.viewer}</Badge></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
-};
 
 /* ==================== Bảo mật ==================== */
 const SecurityTab = () => {
