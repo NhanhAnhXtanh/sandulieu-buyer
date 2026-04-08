@@ -29,6 +29,7 @@ import BuyerAuctionDetail from "./pages/BuyerAuctionDetail.tsx";
 import BuyerSubscriptionDetail from "./pages/BuyerSubscriptionDetail.tsx";
 import BuyerSubscriptionSettings from "./pages/BuyerSubscriptionSettings.tsx";
 import BuyerSubscriptionNew from "./pages/BuyerSubscriptionNew.tsx";
+import BuyerWallet from "./pages/BuyerWallet.tsx";
 
 const queryClient = new QueryClient();
 
@@ -63,6 +64,7 @@ const App = () => (
           <Route path="/buyer/auctions" element={<BuyerAuctions />} />
           <Route path="/buyer/auctions/:id" element={<BuyerAuctionDetail />} />
           <Route path="/buyer/analytics" element={<BuyerAnalytics />} />
+          <Route path="/buyer/wallet" element={<BuyerWallet />} />
           <Route path="/buyer/notifications" element={<BuyerNotifications />} />
           <Route path="/buyer/*" element={<BuyerDashboard />} />
           <Route path="*" element={<NotFound />} />
