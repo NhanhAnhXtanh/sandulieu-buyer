@@ -162,10 +162,10 @@ const BuyerNotifications = () => {
               <p className="text-muted-foreground text-sm">Tất cả sự kiện, cảnh báo và cập nhật từ Sàn Dữ liệu Quốc gia</p>
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={() => toast.success("Đã đánh dấu tất cả đã đọc")}>
                 <CheckCheck className="w-4 h-4 mr-1" /> Đánh dấu tất cả đã đọc
               </Button>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={() => navigate("/buyer/settings")}>
                 <Settings className="w-4 h-4 mr-1" /> Cấu hình
               </Button>
             </div>
