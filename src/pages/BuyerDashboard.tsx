@@ -369,6 +369,31 @@ const BuyerDashboard = () => {
               </Card>
             </div>
           </div>
+
+          {/* Thao tác nhanh */}
+          <div>
+            <h2 className="text-lg font-bold text-foreground mb-1">Thao tác nhanh</h2>
+            <p className="text-sm text-muted-foreground mb-4">Các chức năng thường dùng</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+              {quickActions.map((action) => (
+                <Card
+                  key={action.label}
+                  className="cursor-pointer hover:shadow-md transition-shadow group"
+                  onClick={() => navigate(action.path)}
+                >
+                  <CardContent className="p-4 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-info/10 flex items-center justify-center">
+                        <action.icon className="w-5 h-5 text-info" />
+                      </div>
+                      <span className="font-medium text-foreground text-sm">{action.label}</span>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
         </main>
       </div>
     </div>
