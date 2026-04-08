@@ -141,16 +141,16 @@ const BuyerApiKeys = () => {
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1">
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => toast.info(`Hiển thị key: ${key.prefix}`)}>
                           <Eye className="w-4 h-4" />
                         </Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => { navigator.clipboard.writeText(key.prefix); toast.success("Đã sao chép key vào clipboard"); }}>
                           <Copy className="w-4 h-4" />
                         </Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => toast.success(`Đang rotate key "${key.name}"...`)}>
                           <RefreshCw className="w-4 h-4" />
                         </Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive">
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => toast.error(`Đã thu hồi key "${key.name}"`)}>
                           <Trash2 className="w-4 h-4" />
                         </Button>
                       </div>
