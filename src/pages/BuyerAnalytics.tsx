@@ -18,38 +18,42 @@ const statCards = [
   {
     label: "Tổng lượt gọi API",
     value: "248.512",
-    change: "+23,5%",
+    change: "+23.5%",
     sub: "tăng trưởng",
     positive: true,
     icon: Zap,
     iconColor: "text-info",
+    iconBg: "bg-info/10",
   },
   {
     label: "Thời gian phản hồi TB",
     value: "124ms",
-    change: "-4,2%",
+    change: "-8.2%",
     sub: "nhanh hơn",
     positive: true,
     icon: Clock,
     iconColor: "text-success",
+    iconBg: "bg-success/10",
   },
   {
     label: "Tỷ lệ lỗi",
     value: "0,12%",
-    change: "-45%",
+    change: "-45.1%",
     sub: "giảm mạnh",
     positive: true,
     icon: AlertTriangle,
     iconColor: "text-warning",
+    iconBg: "bg-warning/10",
   },
   {
     label: "Uptime",
     value: "99,98%",
-    change: "+0,1%",
+    change: "+0.1%",
     sub: "ổn định",
     positive: true,
     icon: CheckCircle2,
     iconColor: "text-success",
+    iconBg: "bg-success/10",
   },
 ];
 
@@ -92,11 +96,11 @@ const latencyServices = [
 const latencyColors = ["bg-success", "bg-info", "bg-destructive", "bg-warning", "bg-success"];
 
 const httpErrors = [
-  { code: "200", label: "OK / Modified / Lost", count: 248274, pct: "99,90%", color: "bg-success" },
-  { code: "429", label: "Rate Limited", count: 141, pct: "0,06%", color: "bg-warning" },
-  { code: "401", label: "Auth Failed", count: 86, pct: "0,03%", color: "bg-destructive" },
-  { code: "500", label: "Server Error", count: 42, pct: "0,02%", color: "bg-destructive" },
-  { code: "408", label: "Timeout", count: 16, pct: "0,01%", color: "bg-destructive" },
+  { code: "200", label: "OK", count: 248214, pct: "99.88%", color: "bg-success", barPct: 100 },
+  { code: "401", label: "Unauthorized", count: 142, pct: "0.06%", color: "bg-warning", barPct: 12 },
+  { code: "429", label: "Rate Limit", count: 98, pct: "0.04%", color: "bg-info", barPct: 8 },
+  { code: "404", label: "Not Found", count: 42, pct: "0.02%", color: "bg-destructive", barPct: 4 },
+  { code: "500", label: "Server Error", count: 16, pct: "0.01%", color: "bg-destructive", barPct: 2 },
 ];
 
 const BuyerAnalytics = () => {
@@ -125,15 +129,17 @@ const BuyerAnalytics = () => {
           {/* Stat Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
             {statCards.map((stat) => (
-              <Card key={stat.label}>
+              <Card key={stat.label} className="border">
                 <CardContent className="p-5">
-                  <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center justify-between mb-3">
                     <p className="text-sm text-muted-foreground">{stat.label}</p>
-                    <stat.icon className={`w-5 h-5 ${stat.iconColor}`} />
+                    <div className={`w-9 h-9 rounded-lg ${stat.iconBg} flex items-center justify-center`}>
+                      <stat.icon className={`w-5 h-5 ${stat.iconColor}`} />
+                    </div>
                   </div>
                   <p className="text-3xl font-bold text-foreground">{stat.value}</p>
-                  <div className="flex items-center gap-2 mt-1">
-                    <span className="text-xs font-medium flex items-center gap-1 text-success">
+                  <div className="flex items-center gap-2 mt-2">
+                    <span className={`text-xs font-medium flex items-center gap-1 ${stat.positive ? "text-success" : "text-destructive"}`}>
                       {stat.positive ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
                       {stat.change}
                     </span>
@@ -266,28 +272,27 @@ const BuyerAnalytics = () => {
                 <CardTitle className="text-lg">Phân bổ lỗi HTTP</CardTitle>
                 <CardDescription>Mã lỗi trong 30 ngày qua</CardDescription>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-2">
-                  {/* Header */}
-                  <div className="flex items-center text-xs text-muted-foreground font-medium border-b border-border pb-2">
-                    <span className="w-16">Mã</span>
-                    <span className="flex-1">Loại</span>
-                    <span className="w-10" />
-                    <span className="w-20 text-right">Số lượng</span>
-                    <span className="w-16 text-right">Tỷ lệ</span>
-                  </div>
-                  {httpErrors.map((err) => (
-                    <div key={err.code} className="flex items-center text-sm py-1.5">
-                      <span className="w-16 font-mono font-semibold text-foreground">{err.code}</span>
-                      <span className="flex-1 text-muted-foreground text-xs">{err.label}</span>
-                      <span className="w-10 flex justify-center">
-                        <span className={`w-3 h-3 rounded-sm ${err.color}`} />
+              <CardContent className="space-y-3">
+                {httpErrors.map((err) => (
+                  <div key={err.code} className="space-y-1.5">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-foreground font-medium">
+                        <span className="font-mono font-semibold">{err.code}</span>{" "}
+                        <span className="text-muted-foreground">{err.label}</span>
                       </span>
-                      <span className="w-20 text-right font-semibold text-foreground">{err.count.toLocaleString("vi-VN")}</span>
-                      <span className="w-16 text-right text-muted-foreground text-xs">{err.pct}</span>
+                      <div className="flex items-center gap-3">
+                        <span className="font-semibold text-foreground">{err.count.toLocaleString("vi-VN")}</span>
+                        <span className="text-muted-foreground text-xs w-14 text-right">{err.pct}</span>
+                      </div>
                     </div>
-                  ))}
-                </div>
+                    <div className="h-2.5 bg-muted rounded-full overflow-hidden">
+                      <div
+                        className={`h-full ${err.color} rounded-full`}
+                        style={{ width: `${err.barPct}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
               </CardContent>
             </Card>
           </div>
