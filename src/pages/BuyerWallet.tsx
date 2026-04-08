@@ -159,11 +159,11 @@ const BuyerWallet = () => {
                 </p>
               </div>
               <div className="flex gap-2">
-                <Button className="gap-1 bg-[hsl(var(--gold))] text-[hsl(var(--primary))] hover:bg-[hsl(var(--gold))]/90">
+                <Button className="gap-1 bg-[hsl(var(--gold))] text-[hsl(var(--primary))] hover:bg-[hsl(var(--gold))]/90" onClick={() => toast.info("Mở form nạp tiền")}>
                   <Plus className="w-4 h-4" />
                   Nạp tiền
                 </Button>
-                <Button variant="outline" className="gap-1 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                <Button variant="outline" className="gap-1 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" onClick={() => toast.info("Mở form rút tiền về ngân hàng")}>
                   <ArrowUpRight className="w-4 h-4" />
                   Rút về NH
                 </Button>
