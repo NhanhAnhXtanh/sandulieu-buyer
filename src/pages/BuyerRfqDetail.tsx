@@ -175,10 +175,10 @@ const BuyerRfqDetail = () => {
                   <Eye className="w-4 h-4" />
                   Xem 8 offers
                 </Button>
-                <Button variant="outline" size="sm" className="border-foreground/30 text-foreground hover:bg-primary-foreground/10 bg-primary-foreground/10">
+                <Button size="sm" className="bg-foreground text-background hover:bg-foreground/90">
                   Chỉnh sửa
                 </Button>
-                <Button variant="outline" size="sm" className="border-foreground/30 text-foreground hover:bg-primary-foreground/10 bg-primary-foreground/10">
+                <Button size="sm" className="bg-foreground text-background hover:bg-foreground/90">
                   Đóng RFQ
                 </Button>
               </div>
