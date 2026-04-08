@@ -4,6 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import {
   Monitor,
   Zap,
@@ -20,6 +22,9 @@ import {
   Lock,
   FileCheck,
   AlertCircle,
+  Database,
+  Clock,
+  ShieldAlert,
 } from "lucide-react";
 
 const statCards = [
@@ -133,7 +138,15 @@ const complianceItems = [
   { label: "Cam kết bảo mật", status: "Cần ký lại", icon: AlertCircle, ok: false },
 ];
 
+const quickActions = [
+  { label: "Tìm dịch vụ mới", icon: Database, path: "/buyer/catalog" },
+  { label: "Lịch sử giao dịch", icon: Clock, path: "/buyer/transactions" },
+  { label: "Quản lý đồng ý", icon: ShieldAlert, path: "/buyer/consent" },
+  { label: "Tạo API Token", icon: Zap, path: "/buyer/api-keys" },
+];
+
 const BuyerDashboard = () => {
+  const navigate = useNavigate();
   return (
     <div className="flex min-h-screen bg-muted/30">
       <BuyerSidebar />
@@ -151,10 +164,10 @@ const BuyerDashboard = () => {
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={() => toast.success("Đang xuất báo cáo...")}>
                 <FileText className="w-4 h-4 mr-1" /> Xuất báo cáo
               </Button>
-              <Button size="sm">
+              <Button size="sm" onClick={() => navigate("/buyer/catalog")}>
                 <Search className="w-4 h-4 mr-1" /> Tìm dịch vụ mới
               </Button>
             </div>
@@ -202,15 +215,26 @@ const BuyerDashboard = () => {
               <CardContent>
                 <p className="text-3xl font-bold text-foreground">248.512</p>
                 <p className="text-sm text-muted-foreground mb-4">calls · 30 ngày</p>
-                {/* Simplified chart */}
-                <div className="h-32 bg-muted/50 rounded-lg flex items-end justify-between px-4 pb-2 gap-1">
-                  {[40, 55, 45, 60, 50, 70, 65, 55, 72, 68, 58, 75, 80, 70, 65, 78, 82, 75, 68, 85, 78, 72, 80, 88, 82, 75, 90, 85, 80, 92].map((h, i) => (
-                    <div
-                      key={i}
-                      className="flex-1 bg-info/60 rounded-t-sm transition-all hover:bg-info"
-                      style={{ height: `${h}%` }}
+                {/* Line chart */}
+                <div className="h-32 relative">
+                  <svg viewBox="0 0 300 80" className="w-full h-full" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="hsl(var(--info))" stopOpacity="0.2" />
+                        <stop offset="100%" stopColor="hsl(var(--info))" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M0,60 L10,58 L20,55 L30,52 L40,50 L50,48 L60,45 L70,43 L80,42 L90,40 L100,38 L110,37 L120,35 L130,34 L140,33 L150,32 L160,30 L170,29 L180,28 L190,26 L200,25 L210,23 L220,22 L230,20 L240,18 L250,16 L260,14 L270,12 L280,10 L290,8 L300,5 L300,80 L0,80 Z"
+                      fill="url(#lineGrad)"
                     />
-                  ))}
+                    <path
+                      d="M0,60 L10,58 L20,55 L30,52 L40,50 L50,48 L60,45 L70,43 L80,42 L90,40 L100,38 L110,37 L120,35 L130,34 L140,33 L150,32 L160,30 L170,29 L180,28 L190,26 L200,25 L210,23 L220,22 L230,20 L240,18 L250,16 L260,14 L270,12 L280,10 L290,8 L300,5"
+                      fill="none"
+                      stroke="hsl(var(--info))"
+                      strokeWidth="2"
+                    />
+                  </svg>
                 </div>
                 <div className="grid grid-cols-4 gap-4 mt-4 pt-4 border-t border-border">
                   <div>
@@ -343,6 +367,31 @@ const BuyerDashboard = () => {
                   ))}
                 </CardContent>
               </Card>
+            </div>
+          </div>
+
+          {/* Thao tác nhanh */}
+          <div>
+            <h2 className="text-lg font-bold text-foreground mb-1">Thao tác nhanh</h2>
+            <p className="text-sm text-muted-foreground mb-4">Các chức năng thường dùng</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+              {quickActions.map((action) => (
+                <Card
+                  key={action.label}
+                  className="cursor-pointer hover:shadow-md transition-shadow group"
+                  onClick={() => navigate(action.path)}
+                >
+                  <CardContent className="p-4 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-info/10 flex items-center justify-center">
+                        <action.icon className="w-5 h-5 text-info" />
+                      </div>
+                      <span className="font-medium text-foreground text-sm">{action.label}</span>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </main>
