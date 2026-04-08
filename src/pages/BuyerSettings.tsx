@@ -14,7 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 import {
   Building2, Users, Shield, Bell, Eye,
   Upload, Trash2, Plus, Smartphone, Mail, Key, Fingerprint,
-  Monitor, Moon, Sun, Globe, XCircle
+  Monitor, Moon, Sun, Globe, XCircle, Pencil
 } from "lucide-react";
 
 const tabs = [
