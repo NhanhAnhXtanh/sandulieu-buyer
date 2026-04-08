@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card } from "@/components/ui/card";
@@ -142,6 +143,8 @@ const tabs: { label: string; status: RfqStatus | "all"; count: number }[] = [
 const BuyerDemands = () => {
   const [activeTab, setActiveTab] = useState<RfqStatus | "all">("all");
 
+  const navigate = useNavigate();
+
   const filtered = activeTab === "all"
     ? rfqItems
     : rfqItems.filter((r) => r.status === activeTab);
@@ -267,7 +270,11 @@ const BuyerDemands = () => {
 
                 {/* Action buttons */}
                 <div className="border-t grid grid-cols-2 divide-x">
-                  <Button variant="ghost" className="rounded-none gap-2 py-3 text-sm text-muted-foreground hover:text-foreground">
+                  <Button
+                    variant="ghost"
+                    className="rounded-none gap-2 py-3 text-sm text-muted-foreground hover:text-foreground"
+                    onClick={() => navigate(`/buyer/rfq/${rfq.id}`)}
+                  >
                     <Eye className="w-4 h-4" />
                     Xem chi tiết & offers
                   </Button>
