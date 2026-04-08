@@ -22,6 +22,7 @@ import BuyerSandboxDetail from "./pages/BuyerSandboxDetail.tsx";
 import BuyerCart from "./pages/BuyerCart.tsx";
 import BuyerDemands from "./pages/BuyerDemands.tsx";
 import BuyerRfqDetail from "./pages/BuyerRfqDetail.tsx";
+import BuyerOrders from "./pages/BuyerOrders.tsx";
 import BuyerAuctions from "./pages/BuyerAuctions.tsx";
 import BuyerAuctionDetail from "./pages/BuyerAuctionDetail.tsx";
 import BuyerSubscriptionDetail from "./pages/BuyerSubscriptionDetail.tsx";
