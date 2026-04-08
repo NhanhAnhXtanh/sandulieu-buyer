@@ -138,7 +138,15 @@ const complianceItems = [
   { label: "Cam kết bảo mật", status: "Cần ký lại", icon: AlertCircle, ok: false },
 ];
 
+const quickActions = [
+  { label: "Tìm dịch vụ mới", icon: Database, path: "/buyer/catalog" },
+  { label: "Lịch sử giao dịch", icon: Clock, path: "/buyer/transactions" },
+  { label: "Quản lý đồng ý", icon: ShieldAlert, path: "/buyer/consent" },
+  { label: "Tạo API Token", icon: Zap, path: "/buyer/api-keys" },
+];
+
 const BuyerDashboard = () => {
+  const navigate = useNavigate();
   return (
     <div className="flex min-h-screen bg-muted/30">
       <BuyerSidebar />
