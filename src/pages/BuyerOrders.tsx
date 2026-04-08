@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card } from "@/components/ui/card";
@@ -18,7 +19,7 @@ import {
   DollarSign,
   Eye,
   Download,
-  Settings,
+  Printer,
   Search,
   X,
 } from "lucide-react";
@@ -281,14 +282,14 @@ const BuyerOrders = () => {
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center justify-center gap-1">
-                          <Button variant="ghost" size="icon" className="h-8 w-8">
+                          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate(`/buyer/orders/${order.id}`)}>
                             <Eye className="w-4 h-4" />
                           </Button>
                           <Button variant="ghost" size="icon" className="h-8 w-8">
                             <Download className="w-4 h-4" />
                           </Button>
                           <Button variant="ghost" size="icon" className="h-8 w-8">
-                            <Settings className="w-4 h-4" />
+                            <Printer className="w-4 h-4" />
                           </Button>
                         </div>
                       </TableCell>
