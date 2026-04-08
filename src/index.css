@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 30% 15%;
+
+    --primary: 215 40% 16%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 215 40% 16%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 15% 47%;
+
+    --accent: 43 80% 50%;
+    --accent-foreground: 215 40% 16%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 215 40% 16%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 215 40% 12%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 43 80% 50%;
+    --sidebar-primary-foreground: 215 40% 16%;
+    --sidebar-accent: 215 35% 20%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 215 30% 25%;
+    --sidebar-ring: 43 80% 50%;
+
+    /* Custom tokens */
+    --navy: 215 40% 16%;
+    --navy-light: 215 35% 22%;
+    --navy-dark: 215 45% 10%;
+    --gold: 43 80% 50%;
+    --gold-light: 43 70% 60%;
+    --success: 152 60% 42%;
+    --success-foreground: 0 0% 100%;
+    --info: 210 80% 55%;
+    --info-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1 { @apply text-3xl; }
+  h2 { @apply text-2xl; }
+  h3 { @apply text-xl; }
+
+  input, select, textarea, button {
+    font-size: 15px !important;
+  }
+}
+
+@layer utilities {
+  .bg-navy-gradient {
+    background: linear-gradient(180deg, hsl(215, 40%, 18%) 0%, hsl(215, 45%, 10%) 100%);
+  }
+
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+
+  .bg-gold {
+    background-color: hsl(var(--gold));
+  }
+}
