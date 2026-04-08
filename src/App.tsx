@@ -77,6 +77,7 @@ const App = () => (
           <Route path="/buyer/support" element={<BuyerSupport />} />
           <Route path="/buyer/support/:id" element={<BuyerSupportDetail />} />
           <Route path="/buyer/docs" element={<BuyerDocs />} />
+          <Route path="/buyer/settings" element={<BuyerSettings />} />
           <Route path="/buyer/*" element={<BuyerDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
