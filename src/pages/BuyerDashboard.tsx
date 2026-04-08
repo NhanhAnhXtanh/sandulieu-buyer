@@ -164,10 +164,10 @@ const BuyerDashboard = () => {
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={() => toast.success("Đang xuất báo cáo...")}>
                 <FileText className="w-4 h-4 mr-1" /> Xuất báo cáo
               </Button>
-              <Button size="sm">
+              <Button size="sm" onClick={() => navigate("/buyer/catalog")}>
                 <Search className="w-4 h-4 mr-1" /> Tìm dịch vụ mới
               </Button>
             </div>
