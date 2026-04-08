@@ -32,6 +32,8 @@ import BuyerSubscriptionNew from "./pages/BuyerSubscriptionNew.tsx";
 import BuyerWallet from "./pages/BuyerWallet.tsx";
 import BuyerPrivacy from "./pages/BuyerPrivacy.tsx";
 import BuyerPrivacyDetail from "./pages/BuyerPrivacyDetail.tsx";
+import BuyerSupport from "./pages/BuyerSupport.tsx";
+import BuyerSupportDetail from "./pages/BuyerSupportDetail.tsx";
 
 const queryClient = new QueryClient();
 
@@ -70,6 +72,8 @@ const App = () => (
           <Route path="/buyer/notifications" element={<BuyerNotifications />} />
           <Route path="/buyer/privacy" element={<BuyerPrivacy />} />
           <Route path="/buyer/privacy/:id" element={<BuyerPrivacyDetail />} />
+          <Route path="/buyer/support" element={<BuyerSupport />} />
+          <Route path="/buyer/support/:id" element={<BuyerSupportDetail />} />
           <Route path="/buyer/*" element={<BuyerDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
