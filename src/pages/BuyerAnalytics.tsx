@@ -133,8 +133,8 @@ const BuyerAnalytics = () => {
                 <CardContent className="p-5">
                   <div className="flex items-center justify-between mb-3">
                     <p className="text-sm text-muted-foreground">{stat.label}</p>
-                    <div className={`w-9 h-9 rounded-lg ${stat.iconBg} flex items-center justify-center`}>
-                      <stat.icon className={`w-5 h-5 ${stat.iconColor}`} />
+                    <div className={`w-9 h-9 rounded-full ${stat.iconBg} flex items-center justify-center`}>
+                      <stat.icon className={`w-4 h-4 ${stat.iconColor}`} />
                     </div>
                   </div>
                   <p className="text-3xl font-bold text-foreground">{stat.value}</p>
