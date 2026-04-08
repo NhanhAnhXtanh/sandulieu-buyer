@@ -23,6 +23,7 @@ import BuyerCart from "./pages/BuyerCart.tsx";
 import BuyerDemands from "./pages/BuyerDemands.tsx";
 import BuyerRfqDetail from "./pages/BuyerRfqDetail.tsx";
 import BuyerOrders from "./pages/BuyerOrders.tsx";
+import BuyerOrderDetail from "./pages/BuyerOrderDetail.tsx";
 import BuyerAuctions from "./pages/BuyerAuctions.tsx";
 import BuyerAuctionDetail from "./pages/BuyerAuctionDetail.tsx";
 import BuyerSubscriptionDetail from "./pages/BuyerSubscriptionDetail.tsx";
@@ -58,6 +59,7 @@ const App = () => (
           <Route path="/buyer/rfq" element={<BuyerDemands />} />
           <Route path="/buyer/rfq/:id" element={<BuyerRfqDetail />} />
           <Route path="/buyer/orders" element={<BuyerOrders />} />
+          <Route path="/buyer/orders/:id" element={<BuyerOrderDetail />} />
           <Route path="/buyer/auctions" element={<BuyerAuctions />} />
           <Route path="/buyer/auctions/:id" element={<BuyerAuctionDetail />} />
           <Route path="/buyer/analytics" element={<BuyerAnalytics />} />
