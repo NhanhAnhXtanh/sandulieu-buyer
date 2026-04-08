@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
@@ -147,11 +148,11 @@ const BuyerAuctions = () => {
               </p>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" className="gap-2">
+              <Button variant="outline" className="gap-2" onClick={() => toast.info("Hiển thị danh sách đã theo dõi")}>
                 <Heart className="w-4 h-4" />
                 Đã theo dõi
               </Button>
-              <Button className="gap-2">
+              <Button className="gap-2" onClick={() => toast.info("Tìm kiếm phiên đấu giá")}>
                 <Search className="w-4 h-4" />
                 Tìm phiên đấu giá
               </Button>

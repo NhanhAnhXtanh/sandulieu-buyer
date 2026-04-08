@@ -80,7 +80,7 @@ const BuyerApiKeys = () => {
                 Quản lý khóa truy cập, OAuth token và phạm vi quyền cho các dịch vụ
               </p>
             </div>
-            <Button className="gap-2">
+            <Button className="gap-2" onClick={() => toast.success("Đang tạo API Key mới...")}>
               <Plus className="w-4 h-4" />
               Tạo API Key mới
             </Button>
