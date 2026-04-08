@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card } from "@/components/ui/card";
@@ -76,6 +77,7 @@ const sandboxSessions: SandboxSession[] = [
 ];
 
 const BuyerSandbox = () => {
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen flex bg-background">
       <BuyerSidebar />
@@ -162,7 +164,12 @@ const BuyerSandbox = () => {
                         {session.queries} queries · {session.expiry}
                       </p>
                     </div>
-                    <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="gap-1 text-muted-foreground"
+                      onClick={() => navigate(`/buyer/sandbox/${session.id}`)}
+                    >
                       <Eye className="w-4 h-4" />
                       Mở
                     </Button>
