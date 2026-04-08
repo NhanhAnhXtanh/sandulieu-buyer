@@ -4,26 +4,20 @@ import {
   LayoutDashboard,
   BarChart3,
   Bell,
+  Search,
   ShoppingCart,
-  Package,
-  Plus,
-  Tag,
-  ShieldCheck,
-  Lock,
-  GitBranch,
-  ClipboardCheck,
+  Key,
   Box,
   Gavel,
-  FileText,
   MessageSquare,
-  Users,
-  AlertTriangle,
-  Bot,
+  FileText,
   Wallet,
-  Award,
+  ShieldCheck,
   HelpCircle,
-  ScrollText,
+  BookOpen,
+  Settings,
   Shield,
+  Package,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
@@ -31,47 +25,37 @@ const sidebarSections = [
   {
     label: "TỔNG QUAN",
     items: [
-      { icon: LayoutDashboard, label: "Trang chủ", path: "/buyer", active: true },
-      { icon: BarChart3, label: "Doanh thu & Báo cáo", path: "/buyer/reports" },
-      { icon: Bell, label: "Thông báo", path: "/buyer/notifications", badge: "6" },
+      { icon: LayoutDashboard, label: "Trang chủ", path: "/buyer" },
+      { icon: BarChart3, label: "Phân tích khai thác", path: "/buyer/analytics" },
+      { icon: Bell, label: "Thông báo", path: "/buyer/notifications", badge: "5" },
     ],
   },
   {
-    label: "SẢN PHẨM DỮ LIỆU",
+    label: "KHAI THÁC DỮ LIỆU",
     items: [
-      { icon: ShoppingCart, label: "Sản phẩm của tôi", path: "/buyer/products", badge: "18" },
-      { icon: Plus, label: "Tạo sản phẩm mới", path: "/buyer/products/new" },
-      { icon: Tag, label: "Giá & Khuyến mãi", path: "/buyer/pricing" },
-      { icon: ShieldCheck, label: "Chất lượng dữ liệu", path: "/buyer/quality" },
-      { icon: Lock, label: "Usage Control Policies", path: "/buyer/policies" },
-      { icon: GitBranch, label: "Data Lineage", path: "/buyer/lineage" },
-      { icon: ClipboardCheck, label: "Thẩm định chất lu...", path: "/buyer/review", badge: "3" },
-      { icon: Box, label: "Sandbox", path: "/buyer/sandbox" },
+      { icon: Search, label: "Catalog dịch vụ", path: "/buyer/catalog", badge: "662" },
+      { icon: Package, label: "Dịch vụ đã đăng ký", path: "/buyer/subscriptions", badge: "12" },
+      { icon: Key, label: "API Keys & Token", path: "/buyer/api-keys" },
+      { icon: Box, label: "Sandbox & Clean Room", path: "/buyer/sandbox" },
+      { icon: Gavel, label: "Đấu giá dữ liệu", path: "/buyer/auctions", badge: "3" },
     ],
   },
   {
-    label: "GIAO DỊCH & KHÁCH HÀNG",
+    label: "GIAO DỊCH",
     items: [
-      { icon: Gavel, label: "Đấu giá", path: "/buyer/auctions", badge: "2" },
-      { icon: FileText, label: "Đơn hàng nhận được", path: "/buyer/orders" },
-      { icon: MessageSquare, label: "Nhu cầu mua (RFQ)", path: "/buyer/rfq" },
-      { icon: Users, label: "Khách hàng (CRM)", path: "/buyer/crm", badge: "142" },
-      { icon: AlertTriangle, label: "Khiếu nại", path: "/buyer/complaints", badge: "3" },
+      { icon: ShoppingCart, label: "Giỏ hàng", path: "/buyer/cart", badge: "3" },
+      { icon: MessageSquare, label: "Nhu cầu mua của tôi", path: "/buyer/rfq", badge: "5" },
+      { icon: FileText, label: "Đơn hàng & Hợp đồng", path: "/buyer/orders" },
+      { icon: Wallet, label: "Ví & Thanh toán", path: "/buyer/wallet" },
     ],
   },
   {
-    label: "AI/ML & MỞ RỘNG",
+    label: "QUẢN LÝ CÁ NHÂN",
     items: [
-      { icon: Bot, label: "Chợ mô hình AI/...", path: "/buyer/ai", badgeText: "Mới" },
-    ],
-  },
-  {
-    label: "TÀI CHÍNH & HỆ THỐNG",
-    items: [
-      { icon: Wallet, label: "Ví & Rút tiền", path: "/buyer/wallet" },
-      { icon: Award, label: "Chứng nhận & Giải thưởng", path: "/buyer/awards" },
-      { icon: HelpCircle, label: "Hỗ trợ Premium", path: "/buyer/support" },
-      { icon: ScrollText, label: "Audit log", path: "/buyer/audit" },
+      { icon: ShieldCheck, label: "Đồng ý & Quyền riêng tư", path: "/buyer/privacy" },
+      { icon: HelpCircle, label: "Hỗ trợ & Khiếu nại", path: "/buyer/support" },
+      { icon: BookOpen, label: "Tài liệu & API Docs", path: "/buyer/docs" },
+      { icon: Settings, label: "Cài đặt tài khoản", path: "/buyer/settings" },
     ],
   },
 ];
@@ -121,11 +105,6 @@ const BuyerSidebar = () => {
                         {item.badge}
                       </Badge>
                     )}
-                    {(item as any).badgeText && (
-                      <Badge className="text-[10px] h-5 bg-accent text-accent-foreground">
-                        {(item as any).badgeText}
-                      </Badge>
-                    )}
                   </button>
                 );
               })}
@@ -133,6 +112,17 @@ const BuyerSidebar = () => {
           </div>
         ))}
       </nav>
+
+      {/* User info at bottom */}
+      <div className="p-4 border-t border-sidebar-border flex items-center gap-3">
+        <div className="w-8 h-8 rounded-full bg-info flex items-center justify-center text-xs font-bold text-info-foreground">
+          NA
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-sm font-medium truncate">Nguyễn Văn An</p>
+          <p className="text-xs opacity-60 truncate">Công ty TNHH FinTec...</p>
+        </div>
+      </div>
     </aside>
   );
 };
