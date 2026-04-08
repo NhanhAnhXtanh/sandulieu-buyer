@@ -68,6 +68,8 @@ const App = () => (
           <Route path="/buyer/analytics" element={<BuyerAnalytics />} />
           <Route path="/buyer/wallet" element={<BuyerWallet />} />
           <Route path="/buyer/notifications" element={<BuyerNotifications />} />
+          <Route path="/buyer/privacy" element={<BuyerPrivacy />} />
+          <Route path="/buyer/privacy/:id" element={<BuyerPrivacyDetail />} />
           <Route path="/buyer/*" element={<BuyerDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
