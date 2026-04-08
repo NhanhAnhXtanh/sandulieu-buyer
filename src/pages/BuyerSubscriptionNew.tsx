@@ -187,7 +187,7 @@ const BuyerSubscriptionNew = () => {
 
           {/* Step 2: Select Plan */}
           {step === 2 && currentService && (
-            <div className="space-y-4 max-w-2xl">
+            <div className="space-y-4">
               <Card className="p-4 bg-muted/50">
                 <div className="flex items-center gap-3">
                   <Database className="h-5 w-5 text-primary" />
@@ -237,7 +237,7 @@ const BuyerSubscriptionNew = () => {
 
           {/* Step 3: Confirm */}
           {step === 3 && currentService && (
-            <div className="space-y-4 max-w-2xl">
+            <div className="space-y-4">
               <Card className="p-5">
                 <h3 className="font-semibold text-foreground mb-4">Xác nhận đăng ký</h3>
                 <div className="space-y-3">

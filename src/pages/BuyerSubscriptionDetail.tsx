@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import {
   ArrowLeft,
   Database,
@@ -252,14 +253,92 @@ const BuyerSubscriptionDetail = () => {
                   </div>
                 </div>
                 <div className="flex gap-2 mt-4">
-                  <Button variant="outline" size="sm">
-                    <FileText className="h-4 w-4 mr-1" />
-                    Xem hợp đồng
-                  </Button>
-                  <Button variant="outline" size="sm">
-                    <Shield className="h-4 w-4 mr-1" />
-                    Chính sách bảo mật
-                  </Button>
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <Button variant="outline" size="sm">
+                        <FileText className="h-4 w-4 mr-1" />
+                        Xem hợp đồng
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+                      <DialogHeader>
+                        <DialogTitle>Hợp đồng dịch vụ dữ liệu</DialogTitle>
+                      </DialogHeader>
+                      <div className="space-y-4 text-sm text-foreground">
+                        <div className="grid grid-cols-2 gap-3 p-4 bg-muted/50 rounded-lg">
+                          <div><span className="text-muted-foreground">Mã hợp đồng:</span> <span className="font-semibold">HD-2025-{sub.id}</span></div>
+                          <div><span className="text-muted-foreground">Ngày ký:</span> <span className="font-semibold">{sub.startDate}</span></div>
+                          <div><span className="text-muted-foreground">Ngày hết hạn:</span> <span className="font-semibold">{sub.expiry}</span></div>
+                          <div><span className="text-muted-foreground">Bên cung cấp:</span> <span className="font-semibold">{sub.provider}</span></div>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold mb-2">Điều 1: Phạm vi dịch vụ</h4>
+                          <p className="text-muted-foreground">Bên cung cấp cam kết cung cấp dịch vụ "{sub.name}" với đầy đủ các tính năng theo gói {sub.plan} bao gồm: truy cập API, hỗ trợ kỹ thuật, và bảo trì hệ thống theo tiêu chuẩn SLA {sub.sla}.</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold mb-2">Điều 2: Hạn mức sử dụng</h4>
+                          <p className="text-muted-foreground">Hạn mức sử dụng tối đa: {sub.quota.total.toLocaleString("vi-VN")} lượt gọi/tháng. Khi vượt quá hạn mức, dịch vụ sẽ bị tạm ngưng cho đến khi bắt đầu chu kỳ mới hoặc bên sử dụng nâng cấp gói dịch vụ.</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold mb-2">Điều 3: Chi phí và thanh toán</h4>
+                          <p className="text-muted-foreground">Phí dịch vụ: {sub.price} / {sub.pricePeriod}. Thanh toán được thực hiện trước khi bắt đầu chu kỳ sử dụng. Hỗ trợ các phương thức: chuyển khoản ngân hàng, ví điện tử, và thanh toán theo hợp đồng.</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold mb-2">Điều 4: Cam kết chất lượng dịch vụ (SLA)</h4>
+                          <p className="text-muted-foreground">Bên cung cấp cam kết uptime tối thiểu {sub.sla}, độ trễ trung bình không vượt quá {sub.avgLatency}. Trong trường hợp vi phạm SLA, bên sử dụng được bồi thường theo tỷ lệ thời gian gián đoạn.</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold mb-2">Điều 5: Chấm dứt hợp đồng</h4>
+                          <p className="text-muted-foreground">Hai bên có quyền chấm dứt hợp đồng trước thời hạn với thông báo trước 30 ngày. Phí dịch vụ không được hoàn trả cho thời gian đã sử dụng.</p>
+                        </div>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <Button variant="outline" size="sm">
+                        <Shield className="h-4 w-4 mr-1" />
+                        Chính sách bảo mật
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+                      <DialogHeader>
+                        <DialogTitle>Chính sách bảo mật dữ liệu</DialogTitle>
+                      </DialogHeader>
+                      <div className="space-y-4 text-sm text-foreground">
+                        <Card className="p-4 bg-[hsl(var(--info))]/5 border-[hsl(var(--info))]/20">
+                          <div className="flex items-start gap-2">
+                            <Shield className="h-4 w-4 text-[hsl(var(--info))] mt-0.5 flex-shrink-0" />
+                            <p className="text-xs text-muted-foreground">Chính sách này tuân thủ Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân và các quy định pháp luật hiện hành.</p>
+                          </div>
+                        </Card>
+                        <div>
+                          <h4 className="font-semibold mb-2">1. Thu thập dữ liệu</h4>
+                          <p className="text-muted-foreground">Dịch vụ chỉ thu thập các dữ liệu cần thiết cho việc xác thực và xử lý yêu cầu API. Không thu thập dữ liệu ngoài phạm vi đã cam kết trong hợp đồng.</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold mb-2">2. Mã hóa và bảo vệ</h4>
+                          <p className="text-muted-foreground">Toàn bộ dữ liệu được mã hóa end-to-end (AES-256) trong quá trình truyền tải và lưu trữ. Hệ thống đạt chuẩn ISO 27001 và tuân thủ quy chuẩn an toàn thông tin quốc gia.</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold mb-2">3. Quyền truy cập</h4>
+                          <p className="text-muted-foreground">Chỉ các nhân sự được ủy quyền mới có quyền truy cập dữ liệu. Mọi truy cập đều được ghi log và kiểm toán định kỳ.</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold mb-2">4. Lưu trữ và xóa dữ liệu</h4>
+                          <p className="text-muted-foreground">Dữ liệu được lưu trữ tối đa 12 tháng kể từ ngày xử lý. Sau khi hết hạn hợp đồng, toàn bộ dữ liệu sẽ được xóa vĩnh viễn trong vòng 30 ngày.</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold mb-2">5. Quyền của chủ thể dữ liệu</h4>
+                          <p className="text-muted-foreground">Chủ thể dữ liệu có quyền: yêu cầu truy cập, chỉnh sửa, xóa dữ liệu cá nhân; rút lại đồng ý; khiếu nại về việc xử lý dữ liệu.</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold mb-2">6. Báo cáo sự cố</h4>
+                          <p className="text-muted-foreground">Trong trường hợp xảy ra sự cố bảo mật, bên cung cấp cam kết thông báo cho bên sử dụng trong vòng 72 giờ và phối hợp xử lý theo quy định pháp luật.</p>
+                        </div>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
                 </div>
               </Card>
             </TabsContent>
