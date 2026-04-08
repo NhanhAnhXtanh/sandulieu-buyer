@@ -297,6 +297,30 @@ const BuyerCatalog = () => {
               </Card>
             ))}
           </div>
+
+          {/* Pagination */}
+          <div className="flex items-center justify-center gap-1 mt-6">
+            <Button variant="outline" size="sm" className="h-9 px-3 text-sm">
+              Trước
+            </Button>
+            {[1, 2, 3, 4, 5].map((page) => (
+              <Button
+                key={page}
+                variant={page === 1 ? "default" : "outline"}
+                size="sm"
+                className="h-9 w-9 p-0 text-sm"
+              >
+                {page}
+              </Button>
+            ))}
+            <span className="px-2 text-muted-foreground">...</span>
+            <Button variant="outline" size="sm" className="h-9 w-9 p-0 text-sm">
+              21
+            </Button>
+            <Button variant="outline" size="sm" className="h-9 px-3 text-sm">
+              Sau
+            </Button>
+          </div>
         </main>
       </div>
     </div>
