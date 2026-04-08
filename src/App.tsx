@@ -34,6 +34,7 @@ import BuyerPrivacy from "./pages/BuyerPrivacy.tsx";
 import BuyerPrivacyDetail from "./pages/BuyerPrivacyDetail.tsx";
 import BuyerSupport from "./pages/BuyerSupport.tsx";
 import BuyerSupportDetail from "./pages/BuyerSupportDetail.tsx";
+import BuyerDocs from "./pages/BuyerDocs.tsx";
 
 const queryClient = new QueryClient();
 
@@ -74,6 +75,7 @@ const App = () => (
           <Route path="/buyer/privacy/:id" element={<BuyerPrivacyDetail />} />
           <Route path="/buyer/support" element={<BuyerSupport />} />
           <Route path="/buyer/support/:id" element={<BuyerSupportDetail />} />
+          <Route path="/buyer/docs" element={<BuyerDocs />} />
           <Route path="/buyer/*" element={<BuyerDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
