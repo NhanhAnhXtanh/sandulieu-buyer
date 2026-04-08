@@ -31,6 +31,7 @@ const App = () => (
           <Route path="/vneid-login" element={<VNeIDLogin />} />
           <Route path="/buyer" element={<BuyerDashboard />} />
           <Route path="/buyer/catalog" element={<BuyerCatalog />} />
+          <Route path="/buyer/subscriptions" element={<BuyerSubscriptions />} />
           <Route path="/buyer/analytics" element={<BuyerAnalytics />} />
           <Route path="/buyer/notifications" element={<BuyerNotifications />} />
           <Route path="/buyer/*" element={<BuyerDashboard />} />
