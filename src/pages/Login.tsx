@@ -29,6 +29,7 @@ const Login = () => {
       title: "Bên mua",
       desc: "Khai thác, sử dụng dữ liệu",
       color: "bg-info",
+      path: "/buyer",
     },
     {
       icon: TrendingUp,
