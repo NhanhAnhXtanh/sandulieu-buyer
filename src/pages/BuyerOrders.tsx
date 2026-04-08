@@ -145,6 +145,7 @@ const statusFilters: { label: string; value: string }[] = [
 ];
 
 const BuyerOrders = () => {
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
 
