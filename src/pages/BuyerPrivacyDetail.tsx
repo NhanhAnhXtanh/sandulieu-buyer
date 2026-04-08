@@ -60,7 +60,7 @@ const timeline = [
 const BuyerPrivacyDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [status, setStatus] = useState(consentData.status);
+  const [status, setStatus] = useState<string>(consentData.status);
 
   const handleRevoke = () => {
     if (confirm("Bạn có chắc muốn thu hồi đồng ý này? API sẽ ngừng hoạt động ngay lập tức.")) {
