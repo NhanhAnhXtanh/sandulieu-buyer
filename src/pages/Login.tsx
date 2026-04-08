@@ -15,8 +15,8 @@ const Login = () => {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Mock login
-    navigate("/");
+    // Mock login - navigate to buyer dashboard
+    navigate("/buyer");
   };
 
   const handleVNeIDLogin = () => {
