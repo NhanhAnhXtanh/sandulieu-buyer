@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card } from "@/components/ui/card";
@@ -149,6 +150,7 @@ const subscriptions: Subscription[] = [
 ];
 
 const BuyerSubscriptions = () => {
+  const navigate = useNavigate();
   return (
     <div className="flex min-h-screen bg-muted/30">
       <BuyerSidebar />
@@ -168,7 +170,7 @@ const BuyerSubscriptions = () => {
                 <Filter className="h-4 w-4 mr-1" />
                 Bộ lọc
               </Button>
-              <Button size="sm" className="bg-primary text-primary-foreground">
+              <Button size="sm" className="bg-primary text-primary-foreground" onClick={() => navigate("/buyer/subscriptions/new")}>
                 <Plus className="h-4 w-4 mr-1" />
                 Đăng ký thêm
               </Button>
@@ -225,10 +227,10 @@ const BuyerSubscriptions = () => {
                     </div>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate(`/buyer/subscriptions/${sub.id}`)}>
                       <Eye className="h-4 w-4 text-muted-foreground" />
                     </Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate(`/buyer/subscriptions/${sub.id}/settings`)}>
                       <Settings className="h-4 w-4 text-muted-foreground" />
                     </Button>
                     <Button variant="ghost" size="icon" className="h-8 w-8">
