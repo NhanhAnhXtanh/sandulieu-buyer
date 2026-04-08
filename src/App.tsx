@@ -34,6 +34,7 @@ import BuyerPrivacy from "./pages/BuyerPrivacy.tsx";
 import BuyerPrivacyDetail from "./pages/BuyerPrivacyDetail.tsx";
 import BuyerSupport from "./pages/BuyerSupport.tsx";
 import BuyerSupportDetail from "./pages/BuyerSupportDetail.tsx";
+import BuyerDocs from "./pages/BuyerDocs.tsx";
 
 const queryClient = new QueryClient();
 
