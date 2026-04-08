@@ -91,10 +91,10 @@ const BuyerDocs = () => {
               </p>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline">
+              <Button variant="outline" onClick={() => toast({ title: "Mở Swagger UI" })}>
                 <ExternalLink className="h-4 w-4 mr-2" /> Swagger UI
               </Button>
-              <Button className="bg-primary text-primary-foreground">
+              <Button className="bg-primary text-primary-foreground" onClick={() => toast({ title: "Mở Interactive API Console" })}>
                 <Terminal className="h-4 w-4 mr-2" /> Interactive API
               </Button>
             </div>

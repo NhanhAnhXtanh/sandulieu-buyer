@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -197,7 +198,7 @@ const BuyerCatalog = () => {
                 )}
                 {showFilters ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
               </Button>
-              <Button variant="default" size="sm" className="gap-1.5">
+              <Button variant="default" size="sm" className="gap-1.5" onClick={() => toast.success("Đang xuất danh sách...")}>
                 <Download className="w-4 h-4" /> Xuất danh sách
               </Button>
             </div>
@@ -227,7 +228,7 @@ const BuyerCatalog = () => {
                     </button>
                   )}
                 </div>
-                <Button className="gap-1.5">
+                <Button className="gap-1.5" onClick={() => toast.info("Đang tìm kiếm...")}>
                   <Search className="w-4 h-4" /> Tìm kiếm
                 </Button>
               </div>

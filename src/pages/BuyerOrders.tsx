@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
@@ -174,7 +175,7 @@ const BuyerOrders = () => {
                 Lịch sử giao dịch, hợp đồng điện tử và chứng từ tài chính
               </p>
             </div>
-            <Button variant="outline" size="sm" className="gap-1">
+            <Button variant="outline" size="sm" className="gap-1" onClick={() => toast.success("Đang xuất báo cáo...")}>
               <Download className="w-4 h-4" />
               Xuất báo cáo
             </Button>
@@ -286,10 +287,10 @@ const BuyerOrders = () => {
                           <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate(`/buyer/orders/${order.id}`)}>
                             <Eye className="w-4 h-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-8 w-8">
+                          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => toast.success("Đang tải xuống đơn hàng " + order.code)}>
                             <Download className="w-4 h-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-8 w-8">
+                          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => { window.print(); }}>
                             <Printer className="w-4 h-4" />
                           </Button>
                         </div>

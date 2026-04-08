@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -117,10 +118,10 @@ const BuyerAnalytics = () => {
               <p className="text-muted-foreground text-sm">Insights sâu về lưu lượng API, hiệu suất và chi phí theo dịch vụ</p>
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={() => toast.info("Chọn khoảng thời gian")}>
                 <Calendar className="w-4 h-4 mr-1" /> 30 ngày qua
               </Button>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={() => toast.success("Đang xuất CSV...")}>
                 <Download className="w-4 h-4 mr-1" /> Xuất CSV
               </Button>
             </div>

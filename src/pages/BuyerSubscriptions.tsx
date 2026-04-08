@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
@@ -166,7 +167,7 @@ const BuyerSubscriptions = () => {
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={() => toast.info("Mở bộ lọc dịch vụ")}>
                 <Filter className="h-4 w-4 mr-1" />
                 Bộ lọc
               </Button>
@@ -233,7 +234,7 @@ const BuyerSubscriptions = () => {
                     <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate(`/buyer/subscriptions/${sub.id}/settings`)}>
                       <Settings className="h-4 w-4 text-muted-foreground" />
                     </Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => toast.info("Mở API docs cho " + sub.name)}>
                       <ExternalLink className="h-4 w-4 text-muted-foreground" />
                     </Button>
                   </div>
