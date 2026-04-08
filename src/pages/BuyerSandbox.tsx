@@ -86,7 +86,7 @@ const BuyerSandbox = () => {
               </p>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" className="gap-2">
+              <Button variant="outline" className="gap-2" onClick={() => toast.success("Tạo sandbox mới")}>
                 <FlaskConical className="w-4 h-4" />
                 Sandbox mới
               </Button>

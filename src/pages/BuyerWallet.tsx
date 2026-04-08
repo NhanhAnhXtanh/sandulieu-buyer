@@ -133,11 +133,11 @@ const BuyerWallet = () => {
               </p>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" size="sm" className="gap-1">
+              <Button variant="outline" size="sm" className="gap-1" onClick={() => toast.info("Mở form rút tiền")}>
                 <ArrowUpRight className="w-4 h-4" />
                 Rút tiền
               </Button>
-              <Button size="sm" className="gap-1">
+              <Button size="sm" className="gap-1" onClick={() => toast.info("Mở form nạp tiền")}>
                 <Plus className="w-4 h-4" />
                 Nạp tiền
               </Button>
