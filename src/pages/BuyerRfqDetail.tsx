@@ -118,7 +118,9 @@ const BuyerRfqDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState(0);
-
+  const [sortBy, setSortBy] = useState("ai");
+  const [showOfferDetail, setShowOfferDetail] = useState<string | null>(null);
+  const [showNegotiation, setShowNegotiation] = useState<string | null>(null);
   return (
     <div className="min-h-screen flex bg-background">
       <BuyerSidebar />
@@ -173,10 +175,10 @@ const BuyerRfqDetail = () => {
                   <Eye className="w-4 h-4" />
                   Xem 8 offers
                 </Button>
-                <Button variant="outline" size="sm" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                <Button variant="outline" size="sm" className="border-foreground/30 text-foreground hover:bg-primary-foreground/10 bg-primary-foreground/10">
                   Chỉnh sửa
                 </Button>
-                <Button variant="outline" size="sm" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                <Button variant="outline" size="sm" className="border-foreground/30 text-foreground hover:bg-primary-foreground/10 bg-primary-foreground/10">
                   Đóng RFQ
                 </Button>
               </div>
@@ -206,12 +208,20 @@ const BuyerRfqDetail = () => {
             <div className="lg:col-span-2">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-semibold text-foreground">Offers từ Sellers</h2>
-                <select className="text-sm border rounded-md px-3 py-1.5 bg-background text-foreground">
-                  <option>Điểm phù hợp (AI)</option>
-                  <option>Giá thấp nhất</option>
-                  <option>Thời gian bàn giao</option>
-                  <option>Xếp hạng</option>
-                </select>
+                <div className="relative">
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                    className="text-sm border rounded-md px-3 py-1.5 bg-background text-foreground appearance-none pr-8 cursor-pointer"
+                  >
+                    <option value="ai">Điểm phù hợp (AI)</option>
+                    <option value="price_asc">Giá thấp → cao</option>
+                    <option value="price_desc">Giá cao → thấp</option>
+                    <option value="rating">Đánh giá cao nhất</option>
+                    <option value="recent">Phản hồi mới nhất</option>
+                  </select>
+                  <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-muted-foreground">▾</span>
+                </div>
               </div>
 
               <div className="space-y-4">
@@ -281,18 +291,79 @@ const BuyerRfqDetail = () => {
 
                     {/* Actions */}
                     <div className="border-t grid grid-cols-3 divide-x">
-                      <Button variant="ghost" className="rounded-none gap-1 py-3 text-sm text-muted-foreground hover:text-foreground">
+                      <Button
+                        variant="ghost"
+                        className="rounded-none gap-1 py-3 text-sm text-muted-foreground hover:text-foreground"
+                        onClick={() => setShowOfferDetail(showOfferDetail === offer.id ? null : offer.id)}
+                      >
                         Xem chi tiết chào giá
                       </Button>
-                      <Button variant="ghost" className="rounded-none gap-1 py-3 text-sm text-muted-foreground hover:text-foreground">
+                      <Button
+                        variant="ghost"
+                        className="rounded-none gap-1 py-3 text-sm text-muted-foreground hover:text-foreground"
+                        onClick={() => setShowNegotiation(showNegotiation === offer.id ? null : offer.id)}
+                      >
                         <MessageSquare className="w-4 h-4" />
                         Đàm phán
                       </Button>
-                      <Button className="rounded-none gap-1 py-3 text-sm bg-[hsl(var(--success))] text-white hover:bg-[hsl(var(--success))]/90">
+                      <Button
+                        className="rounded-none gap-1 py-3 text-sm bg-[hsl(var(--success))] text-white hover:bg-[hsl(var(--success))]/90"
+                        onClick={() => alert(`Chấp nhận offer từ ${offer.company}`)}
+                      >
                         <CheckCircle2 className="w-4 h-4" />
                         Chấp nhận
                       </Button>
                     </div>
+
+                    {/* Offer Detail Expandable */}
+                    {showOfferDetail === offer.id && (
+                      <div className="border-t p-5 bg-muted/30 space-y-3">
+                        <h4 className="font-semibold text-foreground text-sm">Chi tiết chào giá</h4>
+                        <div className="grid grid-cols-2 gap-3 text-sm">
+                          <div>
+                            <p className="text-muted-foreground">Phạm vi dữ liệu</p>
+                            <p className="text-foreground">Toàn bộ giao dịch thẻ tín dụng 2023-2025</p>
+                          </div>
+                          <div>
+                            <p className="text-muted-foreground">Định dạng</p>
+                            <p className="text-foreground">API REST + CSV bulk export</p>
+                          </div>
+                          <div>
+                            <p className="text-muted-foreground">Tần suất cập nhật</p>
+                            <p className="text-foreground">Hàng ngày (T+1)</p>
+                          </div>
+                          <div>
+                            <p className="text-muted-foreground">Bảo mật</p>
+                            <p className="text-foreground">PII đã mask, mã hoá AES-256</p>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Negotiation Expandable */}
+                    {showNegotiation === offer.id && (
+                      <div className="border-t p-5 bg-muted/30 space-y-3">
+                        <h4 className="font-semibold text-foreground text-sm">Đàm phán với {offer.company}</h4>
+                        <div className="space-y-2">
+                          <div className="bg-background rounded-lg p-3 text-sm">
+                            <p className="text-xs text-muted-foreground mb-1">Bạn · 10:30</p>
+                            <p className="text-foreground">Có thể giảm giá nếu ký hợp đồng 24 tháng không?</p>
+                          </div>
+                          <div className="bg-[hsl(var(--info))]/5 rounded-lg p-3 text-sm">
+                            <p className="text-xs text-muted-foreground mb-1">{offer.company} · 11:15</p>
+                            <p className="text-foreground">Chúng tôi có thể giảm 10% cho hợp đồng 24 tháng.</p>
+                          </div>
+                        </div>
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            placeholder="Nhập tin nhắn..."
+                            className="flex-1 border rounded-md px-3 py-2 text-sm bg-background"
+                          />
+                          <Button size="sm">Gửi</Button>
+                        </div>
+                      </div>
+                    )}
                   </Card>
                 ))}
               </div>
