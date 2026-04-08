@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -147,6 +149,7 @@ const notifications: Notification[] = [
 ];
 
 const BuyerNotifications = () => {
+  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState("Tất cả");
 
   return (
