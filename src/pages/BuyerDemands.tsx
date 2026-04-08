@@ -164,10 +164,10 @@ const BuyerDemands = () => {
               </p>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={() => setActiveTab("Bản nháp")}>
                 Bản nháp (1)
               </Button>
-              <Button size="sm" className="gap-1">
+              <Button size="sm" className="gap-1" onClick={() => alert("Mở form đăng nhu cầu mới")}>
                 <Plus className="w-4 h-4" />
                 Đăng nhu cầu mới
               </Button>
@@ -279,12 +279,18 @@ const BuyerDemands = () => {
                     Xem chi tiết & offers
                   </Button>
                   {rfq.status === "Bản nháp" ? (
-                    <Button className="rounded-none gap-2 py-3 text-sm bg-[hsl(var(--primary))] text-primary-foreground hover:bg-[hsl(var(--primary))]/90">
+                    <Button
+                      className="rounded-none gap-2 py-3 text-sm bg-[hsl(var(--primary))] text-primary-foreground hover:bg-[hsl(var(--primary))]/90"
+                      onClick={() => navigate(`/buyer/rfq/${rfq.id}`)}
+                    >
                       <Edit className="w-4 h-4" />
                       Tiếp tục chỉnh sửa
                     </Button>
                   ) : rfq.offers > 0 ? (
-                    <Button className="rounded-none gap-2 py-3 text-sm bg-[hsl(var(--primary))] text-primary-foreground hover:bg-[hsl(var(--primary))]/90">
+                    <Button
+                      className="rounded-none gap-2 py-3 text-sm bg-[hsl(var(--primary))] text-primary-foreground hover:bg-[hsl(var(--primary))]/90"
+                      onClick={() => navigate(`/buyer/rfq/${rfq.id}`)}
+                    >
                       <FileText className="w-4 h-4" />
                       Xem {rfq.offers} offers
                     </Button>
