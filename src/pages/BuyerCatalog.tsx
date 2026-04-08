@@ -1,10 +1,14 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
 import {
   Search,
   Filter,
@@ -19,11 +23,11 @@ import {
   Globe,
   BookOpen,
   MapPin,
-  Zap,
-  Shield,
-  Clock,
-  FileText,
   Database,
+  X,
+  SlidersHorizontal,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import {
   Select,
@@ -32,6 +36,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 const categories = [
   { id: "dancu", label: "Dân cư", icon: Home, count: 124 },
@@ -128,8 +139,38 @@ const services = [
   },
 ];
 
+const formatOptions = ["API", "CSV", "JSON", "WebSocket", "Streaming"];
+const complianceOptions = ["FAPI 2.0", "ISO 27001", "GDPR", "Nghị định 13/2023"];
+const priceRanges = [
+  { label: "Miễn phí", value: "free" },
+  { label: "Dưới 200 đ/call", value: "under200" },
+  { label: "200 - 500 đ/call", value: "200-500" },
+  { label: "Trên 500 đ/call", value: "above500" },
+  { label: "Gói tháng", value: "monthly" },
+];
+
 const BuyerCatalog = () => {
+  const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState("dancu");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [showFilters, setShowFilters] = useState(false);
+  const [selectedFormats, setSelectedFormats] = useState<string[]>([]);
+  const [selectedCompliance, setSelectedCompliance] = useState<string[]>([]);
+  const [selectedPriceRange, setSelectedPriceRange] = useState<string[]>([]);
+  const [minRating, setMinRating] = useState("");
+
+  const toggleFilter = (list: string[], setList: (v: string[]) => void, value: string) => {
+    setList(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
+  };
+
+  const activeFilterCount = selectedFormats.length + selectedCompliance.length + selectedPriceRange.length + (minRating ? 1 : 0);
+
+  const clearAllFilters = () => {
+    setSelectedFormats([]);
+    setSelectedCompliance([]);
+    setSelectedPriceRange([]);
+    setMinRating("");
+  };
 
   return (
     <div className="min-h-screen flex w-full bg-background">
@@ -141,8 +182,20 @@ const BuyerCatalog = () => {
           <div className="flex items-center justify-between mb-1">
             <h1 className="text-2xl font-bold text-foreground italic">Catalog dịch vụ dữ liệu</h1>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" className="gap-1.5">
-                <Filter className="w-4 h-4" /> Bộ lọc nâng cao
+              <Button
+                variant={showFilters ? "default" : "outline"}
+                size="sm"
+                className="gap-1.5"
+                onClick={() => setShowFilters(!showFilters)}
+              >
+                <SlidersHorizontal className="w-4 h-4" />
+                Bộ lọc nâng cao
+                {activeFilterCount > 0 && (
+                  <Badge variant="secondary" className="ml-1 h-5 w-5 p-0 justify-center text-xs">
+                    {activeFilterCount}
+                  </Badge>
+                )}
+                {showFilters ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
               </Button>
               <Button variant="default" size="sm" className="gap-1.5">
                 <Download className="w-4 h-4" /> Xuất danh sách
@@ -161,8 +214,18 @@ const BuyerCatalog = () => {
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
                     placeholder="Tìm theo mã dịch vụ, tên, chỉ tiêu, cơ quan cung cấp..."
-                    className="pl-9"
+                    className="pl-9 pr-9"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
                   />
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery("")}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
                 <Button className="gap-1.5">
                   <Search className="w-4 h-4" /> Tìm kiếm
@@ -171,13 +234,140 @@ const BuyerCatalog = () => {
               <div className="flex items-center gap-2 mt-3">
                 <span className="text-sm text-muted-foreground">Phổ biến:</span>
                 {popularTags.map((tag) => (
-                  <Badge key={tag} variant="outline" className="cursor-pointer hover:bg-muted">
+                  <Badge
+                    key={tag}
+                    variant="outline"
+                    className="cursor-pointer hover:bg-muted"
+                    onClick={() => setSearchQuery(tag)}
+                  >
                     {tag}
                   </Badge>
                 ))}
               </div>
             </CardContent>
           </Card>
+
+          {/* Advanced Filters Panel */}
+          {showFilters && (
+            <Card className="mb-6">
+              <CardContent className="p-5">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-semibold text-foreground text-sm">Bộ lọc nâng cao</h3>
+                  {activeFilterCount > 0 && (
+                    <Button variant="ghost" size="sm" onClick={clearAllFilters} className="text-xs h-7">
+                      <X className="w-3 h-3 mr-1" />
+                      Xóa tất cả bộ lọc
+                    </Button>
+                  )}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                  {/* Format */}
+                  <div>
+                    <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Định dạng</Label>
+                    <div className="space-y-2 mt-2">
+                      {formatOptions.map((f) => (
+                        <div key={f} className="flex items-center gap-2">
+                          <Checkbox
+                            id={`fmt-${f}`}
+                            checked={selectedFormats.includes(f)}
+                            onCheckedChange={() => toggleFilter(selectedFormats, setSelectedFormats, f)}
+                          />
+                          <label htmlFor={`fmt-${f}`} className="text-sm text-foreground cursor-pointer">{f}</label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Price */}
+                  <div>
+                    <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Mức giá</Label>
+                    <div className="space-y-2 mt-2">
+                      {priceRanges.map((p) => (
+                        <div key={p.value} className="flex items-center gap-2">
+                          <Checkbox
+                            id={`price-${p.value}`}
+                            checked={selectedPriceRange.includes(p.value)}
+                            onCheckedChange={() => toggleFilter(selectedPriceRange, setSelectedPriceRange, p.value)}
+                          />
+                          <label htmlFor={`price-${p.value}`} className="text-sm text-foreground cursor-pointer">{p.label}</label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Compliance */}
+                  <div>
+                    <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Tuân thủ</Label>
+                    <div className="space-y-2 mt-2">
+                      {complianceOptions.map((c) => (
+                        <div key={c} className="flex items-center gap-2">
+                          <Checkbox
+                            id={`comp-${c}`}
+                            checked={selectedCompliance.includes(c)}
+                            onCheckedChange={() => toggleFilter(selectedCompliance, setSelectedCompliance, c)}
+                          />
+                          <label htmlFor={`comp-${c}`} className="text-sm text-foreground cursor-pointer">{c}</label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Rating */}
+                  <div>
+                    <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Đánh giá tối thiểu</Label>
+                    <div className="space-y-2 mt-2">
+                      {["4.5", "4.0", "3.5", "3.0"].map((r) => (
+                        <div key={r} className="flex items-center gap-2">
+                          <Checkbox
+                            id={`rating-${r}`}
+                            checked={minRating === r}
+                            onCheckedChange={() => setMinRating(minRating === r ? "" : r)}
+                          />
+                          <label htmlFor={`rating-${r}`} className="text-sm text-foreground cursor-pointer flex items-center gap-1">
+                            <Star className="w-3.5 h-3.5 text-[hsl(var(--warning))] fill-[hsl(var(--warning))]" /> ≥ {r}
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Active filter badges */}
+                {activeFilterCount > 0 && (
+                  <>
+                    <Separator className="my-4" />
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-xs text-muted-foreground">Đang lọc:</span>
+                      {selectedFormats.map((f) => (
+                        <Badge key={f} variant="secondary" className="text-xs gap-1">
+                          {f}
+                          <X className="w-3 h-3 cursor-pointer" onClick={() => toggleFilter(selectedFormats, setSelectedFormats, f)} />
+                        </Badge>
+                      ))}
+                      {selectedPriceRange.map((p) => (
+                        <Badge key={p} variant="secondary" className="text-xs gap-1">
+                          {priceRanges.find((pr) => pr.value === p)?.label}
+                          <X className="w-3 h-3 cursor-pointer" onClick={() => toggleFilter(selectedPriceRange, setSelectedPriceRange, p)} />
+                        </Badge>
+                      ))}
+                      {selectedCompliance.map((c) => (
+                        <Badge key={c} variant="secondary" className="text-xs gap-1">
+                          {c}
+                          <X className="w-3 h-3 cursor-pointer" onClick={() => toggleFilter(selectedCompliance, setSelectedCompliance, c)} />
+                        </Badge>
+                      ))}
+                      {minRating && (
+                        <Badge variant="secondary" className="text-xs gap-1">
+                          ★ ≥ {minRating}
+                          <X className="w-3 h-3 cursor-pointer" onClick={() => setMinRating("")} />
+                        </Badge>
+                      )}
+                    </div>
+                  </>
+                )}
+              </CardContent>
+            </Card>
+          )}
 
           {/* Category Tabs */}
           <div className="grid grid-cols-8 gap-3 mb-6">
@@ -286,10 +476,10 @@ const BuyerCatalog = () => {
 
                   {/* Action Buttons */}
                   <div className="grid grid-cols-2 gap-2">
-                    <Button variant="outline" size="sm" className="w-full">
+                    <Button variant="outline" size="sm" className="w-full" onClick={() => navigate(`/buyer/catalog/${svc.id}`)}>
                       Xem chi tiết
                     </Button>
-                    <Button size="sm" className="w-full gap-1">
+                    <Button size="sm" className="w-full gap-1" onClick={() => navigate(`/buyer/catalog/${svc.id}/register`)}>
                       Đăng ký sử dụng <ArrowRight className="w-3.5 h-3.5" />
                     </Button>
                   </div>

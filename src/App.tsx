@@ -13,6 +13,8 @@ import BuyerDashboard from "./pages/BuyerDashboard.tsx";
 import BuyerAnalytics from "./pages/BuyerAnalytics.tsx";
 import BuyerNotifications from "./pages/BuyerNotifications.tsx";
 import BuyerCatalog from "./pages/BuyerCatalog.tsx";
+import BuyerCatalogDetail from "./pages/BuyerCatalogDetail.tsx";
+import BuyerCatalogRegister from "./pages/BuyerCatalogRegister.tsx";
 import BuyerSubscriptions from "./pages/BuyerSubscriptions.tsx";
 import BuyerApiKeys from "./pages/BuyerApiKeys.tsx";
 import BuyerSandbox from "./pages/BuyerSandbox.tsx";
@@ -38,6 +40,8 @@ const App = () => (
           <Route path="/vneid-login" element={<VNeIDLogin />} />
           <Route path="/buyer" element={<BuyerDashboard />} />
           <Route path="/buyer/catalog" element={<BuyerCatalog />} />
+          <Route path="/buyer/catalog/:id" element={<BuyerCatalogDetail />} />
+          <Route path="/buyer/catalog/:id/register" element={<BuyerCatalogRegister />} />
           <Route path="/buyer/subscriptions" element={<BuyerSubscriptions />} />
           <Route path="/buyer/subscriptions/new" element={<BuyerSubscriptionNew />} />
           <Route path="/buyer/subscriptions/:id" element={<BuyerSubscriptionDetail />} />
