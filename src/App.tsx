@@ -11,6 +11,7 @@ import VNeIDLogin from "./pages/VNeIDLogin.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import BuyerDashboard from "./pages/BuyerDashboard.tsx";
 import BuyerAnalytics from "./pages/BuyerAnalytics.tsx";
+import BuyerNotifications from "./pages/BuyerNotifications.tsx";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/vneid-login" element={<VNeIDLogin />} />
           <Route path="/buyer" element={<BuyerDashboard />} />
           <Route path="/buyer/analytics" element={<BuyerAnalytics />} />
+          <Route path="/buyer/notifications" element={<BuyerNotifications />} />
           <Route path="/buyer/*" element={<BuyerDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
