@@ -4,6 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import {
   Monitor,
   Zap,
@@ -20,6 +22,9 @@ import {
   Lock,
   FileCheck,
   AlertCircle,
+  Database,
+  Clock,
+  ShieldAlert,
 } from "lucide-react";
 
 const statCards = [
