@@ -174,7 +174,7 @@ const BuyerOrders = () => {
                 Lịch sử giao dịch, hợp đồng điện tử và chứng từ tài chính
               </p>
             </div>
-            <Button variant="outline" size="sm" className="gap-1">
+            <Button variant="outline" size="sm" className="gap-1" onClick={() => toast.success("Đang xuất báo cáo...")}>
               <Download className="w-4 h-4" />
               Xuất báo cáo
             </Button>

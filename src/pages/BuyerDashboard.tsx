@@ -292,7 +292,7 @@ const BuyerDashboard = () => {
                     <CardTitle className="text-lg">Dịch vụ đã đăng ký gần đây</CardTitle>
                     <CardDescription>Quản lý và khai thác các dịch vụ đang hoạt động</CardDescription>
                   </div>
-                  <Button variant="ghost" size="sm">
+                  <Button variant="ghost" size="sm" onClick={() => navigate("/buyer/subscriptions")}>
                     Xem tất cả <ArrowRight className="w-4 h-4 ml-1" />
                   </Button>
                 </div>
