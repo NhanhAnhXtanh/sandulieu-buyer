@@ -2,17 +2,19 @@ import { useState } from "react";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import {
-  Building2, Users, Shield, Bell, Eye, Globe,
-  Upload, Trash2
+  Building2, Users, Shield, Bell, Eye,
+  Upload, Trash2, Plus, Smartphone, Mail, Key, Fingerprint,
+  Monitor, Moon, Sun, Globe, XCircle
 } from "lucide-react";
 
 const tabs = [
@@ -23,10 +25,19 @@ const tabs = [
   { id: "display", label: "Hiển thị & Ngôn ngữ", icon: Eye },
 ];
 
-const members = [
-  { name: "Nguyễn Văn An", email: "an.nguyen@fintech.vn", role: "Admin", status: "Hoạt động" },
-  { name: "Trần Thị Bình", email: "binh.tran@fintech.vn", role: "Editor", status: "Hoạt động" },
-  { name: "Lê Minh Cường", email: "cuong.le@fintech.vn", role: "Viewer", status: "Đã mời" },
+const membersData = [
+  { name: "Nguyễn Văn An", email: "an.nguyen@fintech.vn", role: "admin", status: "Hoạt động", avatar: "VA" },
+  { name: "Trần Thị Bình", email: "binh.tran@fintech.vn", role: "editor", status: "Hoạt động", avatar: "TB" },
+  { name: "Lê Minh Cường", email: "cuong.le@fintech.vn", role: "viewer", status: "Đã mời", avatar: "MC" },
+  { name: "Phạm Hồng Đức", email: "duc.pham@fintech.vn", role: "editor", status: "Hoạt động", avatar: "HĐ" },
+];
+
+const rolePermissions = [
+  { module: "Catalog dịch vụ", admin: "Đầy đủ", editor: "Xem & Đăng ký", viewer: "Chỉ xem" },
+  { module: "API Keys & Sandbox", admin: "Đầy đủ", editor: "Tạo & Test", viewer: "Chỉ xem" },
+  { module: "Đơn hàng & Thanh toán", admin: "Đầy đủ", editor: "Xem", viewer: "Chỉ xem" },
+  { module: "Cài đặt tài khoản", admin: "Đầy đủ", editor: "Không", viewer: "Không" },
+  { module: "Consent & Privacy", admin: "Đầy đủ", editor: "Xem", viewer: "Chỉ xem" },
 ];
 
 const BuyerSettings = () => {
@@ -49,7 +60,6 @@ const BuyerSettings = () => {
           </div>
 
           <div className="flex gap-6">
-            {/* Sidebar tabs */}
             <div className="w-52 flex-shrink-0 space-y-1">
               {tabs.map((tab) => (
                 <button
@@ -67,13 +77,12 @@ const BuyerSettings = () => {
               ))}
             </div>
 
-            {/* Content */}
             <div className="flex-1 min-w-0">
               {activeTab === "org" && <OrgTab onSave={handleSave} />}
               {activeTab === "members" && <MembersTab />}
-              {activeTab === "security" && <SecurityTab onSave={handleSave} />}
-              {activeTab === "notifications" && <NotificationsTab onSave={handleSave} />}
-              {activeTab === "display" && <DisplayTab onSave={handleSave} />}
+              {activeTab === "security" && <SecurityTab />}
+              {activeTab === "notifications" && <NotificationsTab />}
+              {activeTab === "display" && <DisplayTab />}
             </div>
           </div>
         </main>
@@ -82,6 +91,7 @@ const BuyerSettings = () => {
   );
 };
 
+/* ==================== Tổ chức ==================== */
 const OrgTab = ({ onSave }: { onSave: () => void }) => (
   <Card className="border">
     <CardHeader>
@@ -91,24 +101,14 @@ const OrgTab = ({ onSave }: { onSave: () => void }) => (
       <p className="text-sm text-muted-foreground">Các thông tin này được xác thực qua ĐMDC và hiển thị cho sellers</p>
     </CardHeader>
     <CardContent className="space-y-6">
-      {/* Logo */}
       <div className="flex items-center gap-4">
-        <div className="w-16 h-16 rounded-xl bg-primary text-primary-foreground flex items-center justify-center text-xl font-bold">
-          FT
-        </div>
+        <div className="w-16 h-16 rounded-xl bg-primary text-primary-foreground flex items-center justify-center text-xl font-bold">FT</div>
         <Button variant="outline" size="sm"><Upload className="h-4 w-4 mr-2" /> Tải logo mới</Button>
         <button className="text-sm text-destructive hover:underline">Xóa</button>
       </div>
-
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <Label>Tên tổ chức *</Label>
-          <Input defaultValue="Công ty TNHH FinTech Việt" className="mt-1.5" />
-        </div>
-        <div>
-          <Label>Tên tiếng Anh</Label>
-          <Input defaultValue="FinTech Vietnam Co., Ltd" className="mt-1.5" />
-        </div>
+        <div><Label>Tên tổ chức *</Label><Input defaultValue="Công ty TNHH FinTech Việt" className="mt-1.5" /></div>
+        <div><Label>Tên tiếng Anh</Label><Input defaultValue="FinTech Vietnam Co., Ltd" className="mt-1.5" /></div>
         <div>
           <Label>Mã số thuế *</Label>
           <div className="relative mt-1.5">
@@ -120,8 +120,7 @@ const OrgTab = ({ onSave }: { onSave: () => void }) => (
         </div>
         <div>
           <Label>Loại hình</Label>
-          <Select defaultValue="tnhh">
-            <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
+          <Select defaultValue="tnhh"><SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="tnhh">Công ty TNHH</SelectItem>
               <SelectItem value="cp">Công ty Cổ phần</SelectItem>
@@ -130,21 +129,12 @@ const OrgTab = ({ onSave }: { onSave: () => void }) => (
           </Select>
         </div>
       </div>
-
-      <div>
-        <Label>Địa chỉ trụ sở *</Label>
-        <Input defaultValue="Tầng 15, Tòa nhà Việt Tower, Số 88 Láng Hạ, Phường Láng Hạ, Quận Đống Đa, Hà Nội" className="mt-1.5" />
-      </div>
-
+      <div><Label>Địa chỉ trụ sở *</Label><Input defaultValue="Tầng 15, Tòa nhà Việt Tower, Số 88 Láng Hạ, Phường Láng Hạ, Quận Đống Đa, Hà Nội" className="mt-1.5" /></div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <Label>Website</Label>
-          <Input defaultValue="https://fintech.vn" className="mt-1.5" />
-        </div>
+        <div><Label>Website</Label><Input defaultValue="https://fintech.vn" className="mt-1.5" /></div>
         <div>
           <Label>Lĩnh vực</Label>
-          <Select defaultValue="fintech">
-            <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
+          <Select defaultValue="fintech"><SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="fintech">Tài chính công nghệ (FinTech)</SelectItem>
               <SelectItem value="bank">Ngân hàng</SelectItem>
@@ -153,25 +143,13 @@ const OrgTab = ({ onSave }: { onSave: () => void }) => (
             </SelectContent>
           </Select>
         </div>
-        <div>
-          <Label>Số nhân viên</Label>
-          <Input defaultValue="120" className="mt-1.5" />
-        </div>
-        <div>
-          <Label>Năm thành lập</Label>
-          <Input defaultValue="2019" className="mt-1.5" />
-        </div>
+        <div><Label>Số nhân viên</Label><Input defaultValue="120" className="mt-1.5" /></div>
+        <div><Label>Năm thành lập</Label><Input defaultValue="2019" className="mt-1.5" /></div>
       </div>
-
       <div>
         <Label>Mô tả ngắn</Label>
-        <Textarea
-          defaultValue="FinTech Việt là nền tảng cung cấp dịch vụ cho vay tiêu dùng online và xác thực danh tính cho các doanh nghiệp tài chính."
-          className="mt-1.5"
-          rows={3}
-        />
+        <Textarea defaultValue="FinTech Việt là nền tảng cung cấp dịch vụ cho vay tiêu dùng online và xác thực danh tính cho các doanh nghiệp tài chính." className="mt-1.5" rows={3} />
       </div>
-
       <div className="flex justify-end gap-3 pt-2">
         <Button variant="outline">Hủy</Button>
         <Button onClick={onSave}>Lưu thay đổi</Button>
@@ -180,222 +158,390 @@ const OrgTab = ({ onSave }: { onSave: () => void }) => (
   </Card>
 );
 
+/* ==================== Thành viên & Phân quyền ==================== */
 const MembersTab = () => {
   const { toast } = useToast();
   return (
-    <Card className="border">
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <div>
-            <CardTitle className="flex items-center gap-2 text-lg">
-              <Users className="h-5 w-5" /> Thành viên & Phân quyền
-            </CardTitle>
-            <p className="text-sm text-muted-foreground mt-1">Quản lý người dùng trong tổ chức</p>
-          </div>
-          <Button onClick={() => toast({ title: "Mời thành viên mới" })}>
-            + Mời thành viên
-          </Button>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-3">
-          {members.map((m) => (
-            <div key={m.email} className="flex items-center justify-between p-4 border rounded-lg">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-semibold text-sm">
-                  {m.name.split(" ").map(w => w[0]).slice(-2).join("")}
-                </div>
-                <div>
-                  <p className="font-medium text-sm text-foreground">{m.name}</p>
-                  <p className="text-xs text-muted-foreground">{m.email}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className={`text-xs px-2 py-1 rounded ${m.status === "Hoạt động" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"}`}>
-                  {m.status}
-                </span>
-                <Select defaultValue={m.role.toLowerCase()}>
-                  <SelectTrigger className="w-28 h-8 text-xs"><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="admin">Admin</SelectItem>
-                    <SelectItem value="editor">Editor</SelectItem>
-                    <SelectItem value="viewer">Viewer</SelectItem>
-                  </SelectContent>
-                </Select>
-                <button className="text-muted-foreground hover:text-destructive">
-                  <Trash2 className="h-4 w-4" />
-                </button>
-              </div>
+    <div className="space-y-6">
+      {/* Members list */}
+      <Card className="border">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <div>
+              <CardTitle className="flex items-center gap-2 text-lg"><Users className="h-5 w-5" /> Thành viên tổ chức</CardTitle>
+              <p className="text-sm text-muted-foreground mt-1">Quản lý người dùng và quyền truy cập</p>
             </div>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
+            <Button onClick={() => toast({ title: "Mời thành viên mới" })}><Plus className="h-4 w-4 mr-2" /> Mời thành viên</Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {membersData.map((m) => (
+              <div key={m.email} className="flex items-center justify-between p-4 border rounded-lg">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-semibold text-sm">{m.avatar}</div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <p className="font-medium text-sm text-foreground">{m.name}</p>
+                      {m.role === "admin" && <Badge variant="outline" className="text-xs bg-primary/10 text-primary border-primary/20">Owner</Badge>}
+                    </div>
+                    <p className="text-xs text-muted-foreground">{m.email}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className={`text-xs px-2 py-1 rounded ${m.status === "Hoạt động" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"}`}>{m.status}</span>
+                  <Select defaultValue={m.role}>
+                    <SelectTrigger className="w-28 h-8 text-xs"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="admin">Admin</SelectItem>
+                      <SelectItem value="editor">Editor</SelectItem>
+                      <SelectItem value="viewer">Viewer</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <button className="text-muted-foreground hover:text-destructive"><Trash2 className="h-4 w-4" /></button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Role permissions matrix */}
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="text-base">Ma trận phân quyền</CardTitle>
+          <p className="text-sm text-muted-foreground">Quyền truy cập theo vai trò trong hệ thống</p>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b">
+                  <th className="text-left py-2 pr-4 font-semibold text-muted-foreground uppercase text-xs">Module</th>
+                  <th className="text-center py-2 px-4 font-semibold text-muted-foreground uppercase text-xs">Admin</th>
+                  <th className="text-center py-2 px-4 font-semibold text-muted-foreground uppercase text-xs">Editor</th>
+                  <th className="text-center py-2 px-4 font-semibold text-muted-foreground uppercase text-xs">Viewer</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rolePermissions.map((r) => (
+                  <tr key={r.module} className="border-b last:border-0">
+                    <td className="py-3 pr-4 font-medium text-foreground">{r.module}</td>
+                    <td className="text-center py-3 px-4"><Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">{r.admin}</Badge></td>
+                    <td className="text-center py-3 px-4"><Badge variant="outline" className="text-xs">{r.editor}</Badge></td>
+                    <td className="text-center py-3 px-4"><Badge variant="outline" className="text-xs text-muted-foreground">{r.viewer}</Badge></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
   );
 };
 
-const SecurityTab = ({ onSave }: { onSave: () => void }) => (
-  <Card className="border">
-    <CardHeader>
-      <CardTitle className="flex items-center gap-2 text-lg">
-        <Shield className="h-5 w-5" /> Bảo mật
-      </CardTitle>
-    </CardHeader>
-    <CardContent className="space-y-6">
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="font-medium text-sm text-foreground">Xác thực hai yếu tố (2FA)</p>
-            <p className="text-xs text-muted-foreground">Bắt buộc OTP khi đăng nhập</p>
-          </div>
-          <Switch defaultChecked />
-        </div>
-        <Separator />
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="font-medium text-sm text-foreground">IP Whitelist</p>
-            <p className="text-xs text-muted-foreground">Chỉ cho phép truy cập từ các IP được phê duyệt</p>
-          </div>
-          <Switch />
-        </div>
-        <Separator />
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="font-medium text-sm text-foreground">Tự động đăng xuất</p>
-            <p className="text-xs text-muted-foreground">Đăng xuất sau thời gian không hoạt động</p>
-          </div>
-          <Select defaultValue="30">
-            <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="15">15 phút</SelectItem>
-              <SelectItem value="30">30 phút</SelectItem>
-              <SelectItem value="60">60 phút</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <Separator />
-        <div>
-          <Label>Đổi mật khẩu</Label>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-2">
-            <Input type="password" placeholder="Mật khẩu hiện tại" />
-            <Input type="password" placeholder="Mật khẩu mới" />
-            <Input type="password" placeholder="Xác nhận mật khẩu" />
-          </div>
-        </div>
-      </div>
-      <div className="flex justify-end gap-3">
-        <Button variant="outline">Hủy</Button>
-        <Button onClick={onSave}>Lưu thay đổi</Button>
-      </div>
-    </CardContent>
-  </Card>
-);
+/* ==================== Bảo mật ==================== */
+const SecurityTab = () => {
+  const { toast } = useToast();
+  const [ipList, setIpList] = useState([
+    { ip: "14.237.0.0/16", label: "Office HN" },
+    { ip: "115.75.0.0/16", label: "Office HCM" },
+    { ip: "203.162.0.0/16", label: "VPN" },
+  ]);
 
-const NotificationsTab = ({ onSave }: { onSave: () => void }) => {
+  const twoFaMethods = [
+    { icon: Smartphone, label: "TOTP App (Google Authenticator, Authy)", primary: true, enabled: true },
+    { icon: Mail, label: "Mã qua SMS", primary: false, enabled: true },
+    { icon: Key, label: "Hardware Key (YubiKey, FIDO2)", primary: false, enabled: false },
+    { icon: Fingerprint, label: "Passkey / WebAuthn", primary: false, enabled: false },
+  ];
+
+  const sessions = [
+    { device: "MacBook Pro · Chrome · Hà Nội", ip: "14.237.xxx.xxx", time: "Đang online · Hiện tại", current: true },
+    { device: "iPhone 15 · Safari · Hà Nội", ip: "14.237.xxx.yyy", time: "2 giờ trước", current: false },
+    { device: "Windows 11 · Edge · TP.HCM", ip: "115.75.xxx.xxx", time: "Hôm qua", current: false },
+  ];
+
+  const removeIp = (index: number) => {
+    setIpList(prev => prev.filter((_, i) => i !== index));
+    toast({ title: "Đã xóa IP" });
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* 2FA */}
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg"><Shield className="h-5 w-5" /> Xác thực 2 yếu tố (2FA)</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-1">
+          {twoFaMethods.map((m) => (
+            <div key={m.label} className="flex items-center justify-between p-4 border rounded-lg">
+              <div className="flex items-center gap-3">
+                <m.icon className="h-5 w-5 text-muted-foreground" />
+                <span className="text-sm font-medium text-foreground">{m.label}</span>
+                {m.primary && <Badge className="bg-primary/10 text-primary text-xs border-primary/20">Chính</Badge>}
+              </div>
+              <Button
+                variant={m.enabled ? "outline" : "outline"}
+                size="sm"
+                className={m.enabled ? "text-green-700 border-green-300 bg-green-50" : ""}
+                onClick={() => toast({ title: m.enabled ? "Đã tắt" : "Đã kích hoạt" })}
+              >
+                {m.enabled ? "Đã bật" : "Kích hoạt"}
+              </Button>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+
+      {/* Password & Sessions */}
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="text-lg">Mật khẩu & Phiên đăng nhập</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          {/* Password */}
+          <div className="flex items-center justify-between p-4 border rounded-lg">
+            <div>
+              <p className="font-semibold text-sm text-foreground">Mật khẩu</p>
+              <p className="text-xs text-muted-foreground">Đổi lần cuối: 12/02/2026</p>
+            </div>
+            <Button variant="outline" size="sm" onClick={() => toast({ title: "Mở form đổi mật khẩu" })}>Đổi mật khẩu</Button>
+          </div>
+
+          {/* Sessions */}
+          <div>
+            <p className="font-semibold text-sm text-foreground mb-3">Phiên đang hoạt động ({sessions.length})</p>
+            <div className="space-y-2">
+              {sessions.map((s, i) => (
+                <div key={i} className="flex items-center justify-between p-4 border rounded-lg">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <p className="font-medium text-sm text-foreground">{s.device}</p>
+                      {s.current && <Badge className="bg-green-100 text-green-700 text-xs border-green-200">Hiện tại</Badge>}
+                    </div>
+                    <p className="text-xs text-muted-foreground">{s.ip} · {s.time}</p>
+                  </div>
+                  {!s.current && (
+                    <button className="text-sm text-destructive hover:underline" onClick={() => toast({ title: "Đã đăng xuất phiên" })}>Đăng xuất</button>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* IP Whitelist */}
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="text-lg">IP Whitelist (Enterprise)</CardTitle>
+          <p className="text-sm text-muted-foreground">Chỉ cho phép truy cập API từ các IP đã khai báo</p>
+        </CardHeader>
+        <CardContent className="space-y-2">
+          {ipList.map((item, i) => (
+            <div key={i} className="flex items-center justify-between p-3 border rounded-lg">
+              <span className="text-sm font-mono text-foreground">{item.ip} · <span className="text-primary">{item.label}</span></span>
+              <button onClick={() => removeIp(i)} className="text-muted-foreground hover:text-destructive">
+                <XCircle className="h-4 w-4" />
+              </button>
+            </div>
+          ))}
+          <Button variant="outline" size="sm" onClick={() => toast({ title: "Thêm IP mới" })}>
+            <Plus className="h-4 w-4 mr-2" /> Thêm IP
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+/* ==================== Thông báo ==================== */
+const NotificationsTab = () => {
+  const { toast } = useToast();
+
   const notifSettings = [
-    { label: "Đơn hàng mới", desc: "Thông báo khi có đơn hàng được tạo", email: true, push: true },
-    { label: "Thanh toán", desc: "Cập nhật trạng thái thanh toán", email: true, push: false },
-    { label: "API Key hết hạn", desc: "Cảnh báo trước 7 ngày", email: true, push: true },
-    { label: "Báo cáo tuần", desc: "Tổng hợp hoạt động hàng tuần", email: true, push: false },
-    { label: "Bảo mật", desc: "Đăng nhập lạ, thay đổi quyền", email: true, push: true },
+    { label: "Cảnh báo quota gần hết", email: true, push: true, webhook: true, freq: "Realtime" },
+    { label: "Dịch vụ sắp hết hạn", email: true, push: true, webhook: false, freq: "Hàng ngày" },
+    { label: "Dịch vụ mới trong lĩnh vực quan tâm", email: true, push: false, webhook: false, freq: "Hàng tuần" },
+    { label: "Consent được thu hồi/thay đổi", email: true, push: true, webhook: true, freq: "Realtime" },
+    { label: "Thanh toán & Hóa đơn", email: true, push: true, webhook: false, freq: "Realtime" },
+    { label: "Phiên đấu giá mới trong lĩnh vực", email: false, push: true, webhook: false, freq: "Realtime" },
+    { label: "Offer mới cho RFQ", email: true, push: true, webhook: false, freq: "Realtime" },
+    { label: "Cảnh báo bảo mật", email: true, push: true, webhook: true, freq: "Realtime" },
   ];
 
   return (
-    <Card className="border">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <Bell className="h-5 w-5" /> Thông báo
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="grid grid-cols-[1fr_80px_80px] gap-2 text-xs text-muted-foreground font-medium px-1">
-          <span></span>
-          <span className="text-center">Email</span>
-          <span className="text-center">Push</span>
-        </div>
-        {notifSettings.map((n) => (
-          <div key={n.label} className="grid grid-cols-[1fr_80px_80px] items-center gap-2 py-2 border-b last:border-0">
-            <div>
-              <p className="font-medium text-sm text-foreground">{n.label}</p>
-              <p className="text-xs text-muted-foreground">{n.desc}</p>
-            </div>
-            <div className="flex justify-center"><Switch defaultChecked={n.email} /></div>
-            <div className="flex justify-center"><Switch defaultChecked={n.push} /></div>
+    <div className="space-y-6">
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg"><Bell className="h-5 w-5" /> Tùy chỉnh thông báo</CardTitle>
+          <p className="text-sm text-muted-foreground">Chọn cách nhận thông báo cho từng loại sự kiện</p>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b">
+                  <th className="text-left py-3 pr-4 font-semibold text-muted-foreground uppercase text-xs">Loại sự kiện</th>
+                  <th className="text-center py-3 px-6 font-semibold text-muted-foreground uppercase text-xs">Email</th>
+                  <th className="text-center py-3 px-6 font-semibold text-muted-foreground uppercase text-xs">Push</th>
+                  <th className="text-center py-3 px-6 font-semibold text-muted-foreground uppercase text-xs">Webhook</th>
+                  <th className="text-center py-3 pl-6 font-semibold text-muted-foreground uppercase text-xs">Tần suất</th>
+                </tr>
+              </thead>
+              <tbody>
+                {notifSettings.map((n) => (
+                  <tr key={n.label} className="border-b last:border-0">
+                    <td className="py-3 pr-4 font-medium text-foreground">{n.label}</td>
+                    <td className="text-center py-3 px-6"><Checkbox defaultChecked={n.email} /></td>
+                    <td className="text-center py-3 px-6"><Checkbox defaultChecked={n.push} /></td>
+                    <td className="text-center py-3 px-6"><Checkbox defaultChecked={n.webhook} /></td>
+                    <td className="text-center py-3 pl-6">
+                      <Select defaultValue={n.freq}>
+                        <SelectTrigger className="h-8 text-xs w-28"><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Realtime">Realtime</SelectItem>
+                          <SelectItem value="Hàng ngày">Hàng ngày</SelectItem>
+                          <SelectItem value="Hàng tuần">Hàng tuần</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        ))}
-        <div className="flex justify-end gap-3 pt-2">
-          <Button variant="outline">Hủy</Button>
-          <Button onClick={onSave}>Lưu thay đổi</Button>
-        </div>
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+
+      {/* Webhook endpoints */}
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="text-lg">Webhook endpoints</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="flex items-center justify-between p-4 border rounded-lg">
+            <div>
+              <p className="text-sm font-mono text-foreground">https://fintech.vn/webhooks/sdl-events</p>
+              <p className="text-xs text-muted-foreground">Last delivery: 2 phút trước · 99,8% success</p>
+            </div>
+            <Badge className="bg-green-100 text-green-700 border-green-200">Hoạt động</Badge>
+          </div>
+          <Button variant="outline" size="sm" onClick={() => toast({ title: "Thêm endpoint mới" })}>
+            <Plus className="h-4 w-4 mr-2" /> Thêm endpoint
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
   );
 };
 
-const DisplayTab = ({ onSave }: { onSave: () => void }) => (
-  <Card className="border">
-    <CardHeader>
-      <CardTitle className="flex items-center gap-2 text-lg">
-        <Globe className="h-5 w-5" /> Hiển thị & Ngôn ngữ
-      </CardTitle>
-    </CardHeader>
-    <CardContent className="space-y-5">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <Label>Ngôn ngữ giao diện</Label>
-          <Select defaultValue="vi">
-            <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="vi">Tiếng Việt</SelectItem>
-              <SelectItem value="en">English</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <div>
-          <Label>Múi giờ</Label>
-          <Select defaultValue="asia">
-            <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="asia">Asia/Ho_Chi_Minh (UTC+7)</SelectItem>
-              <SelectItem value="utc">UTC</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <div>
-          <Label>Định dạng ngày</Label>
-          <Select defaultValue="dmy">
-            <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="dmy">DD/MM/YYYY</SelectItem>
-              <SelectItem value="mdy">MM/DD/YYYY</SelectItem>
-              <SelectItem value="ymd">YYYY-MM-DD</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <div>
-          <Label>Đơn vị tiền tệ</Label>
-          <Select defaultValue="vnd">
-            <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="vnd">VND (₫)</SelectItem>
-              <SelectItem value="usd">USD ($)</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="font-medium text-sm text-foreground">Giao diện tối (Dark mode)</p>
-          <p className="text-xs text-muted-foreground">Chuyển sang giao diện nền tối</p>
-        </div>
-        <Switch />
-      </div>
-      <div className="flex justify-end gap-3 pt-2">
-        <Button variant="outline">Hủy</Button>
-        <Button onClick={onSave}>Lưu thay đổi</Button>
-      </div>
-    </CardContent>
-  </Card>
-);
+/* ==================== Hiển thị & Ngôn ngữ ==================== */
+const DisplayTab = () => {
+  const [theme, setTheme] = useState("light");
+
+  return (
+    <div className="space-y-6">
+      {/* Theme */}
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg"><Eye className="h-5 w-5" /> Giao diện</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Label className="mb-3 block">Chế độ màu</Label>
+          <div className="grid grid-cols-3 gap-4">
+            {[
+              { id: "light", label: "Light", icon: Sun },
+              { id: "dark", label: "Dark", icon: Moon },
+              { id: "system", label: "Theo hệ thống", icon: Monitor },
+            ].map((t) => (
+              <button
+                key={t.id}
+                onClick={() => setTheme(t.id)}
+                className={`flex flex-col items-center gap-3 p-6 rounded-lg border-2 transition-colors ${
+                  theme === t.id ? "border-primary bg-primary/5" : "border-border hover:border-muted-foreground/30"
+                }`}
+              >
+                <t.icon className="h-6 w-6 text-foreground" />
+                <span className="text-sm font-medium text-foreground">{t.label}</span>
+                <div className={`w-4 h-4 rounded-full border-2 ${theme === t.id ? "border-primary bg-primary" : "border-muted-foreground/40"}`}>
+                  {theme === t.id && <div className="w-full h-full rounded-full bg-primary flex items-center justify-center">
+                    <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground" />
+                  </div>}
+                </div>
+              </button>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Language & Region */}
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg"><Globe className="h-5 w-5" /> Ngôn ngữ & Khu vực</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <Label>Ngôn ngữ</Label>
+              <Select defaultValue="vi">
+                <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="vi">🇻🇳 Tiếng Việt</SelectItem>
+                  <SelectItem value="en">🇬🇧 English</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label>Múi giờ</Label>
+              <Select defaultValue="utc7">
+                <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="utc7">(UTC+7) Hà Nội, TP.HCM</SelectItem>
+                  <SelectItem value="utc0">(UTC+0) London</SelectItem>
+                  <SelectItem value="utc9">(UTC+9) Tokyo</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label>Định dạng ngày</Label>
+              <Select defaultValue="dmy">
+                <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="dmy">DD/MM/YYYY (05/04/2026)</SelectItem>
+                  <SelectItem value="mdy">MM/DD/YYYY</SelectItem>
+                  <SelectItem value="ymd">YYYY-MM-DD</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label>Định dạng số</Label>
+              <Select defaultValue="vn">
+                <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="vn">1.234.567,89 (VN)</SelectItem>
+                  <SelectItem value="us">1,234,567.89 (US)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label>Tiền tệ</Label>
+              <Select defaultValue="vnd">
+                <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="vnd">₫ VND</SelectItem>
+                  <SelectItem value="usd">$ USD</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
 
 export default BuyerSettings;
