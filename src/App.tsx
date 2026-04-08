@@ -32,6 +32,8 @@ import BuyerSubscriptionNew from "./pages/BuyerSubscriptionNew.tsx";
 import BuyerWallet from "./pages/BuyerWallet.tsx";
 import BuyerPrivacy from "./pages/BuyerPrivacy.tsx";
 import BuyerPrivacyDetail from "./pages/BuyerPrivacyDetail.tsx";
+import BuyerSupport from "./pages/BuyerSupport.tsx";
+import BuyerSupportDetail from "./pages/BuyerSupportDetail.tsx";
 
 const queryClient = new QueryClient();
 
