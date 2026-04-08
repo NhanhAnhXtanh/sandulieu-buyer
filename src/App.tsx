@@ -19,6 +19,7 @@ import BuyerSubscriptions from "./pages/BuyerSubscriptions.tsx";
 import BuyerApiKeys from "./pages/BuyerApiKeys.tsx";
 import BuyerSandbox from "./pages/BuyerSandbox.tsx";
 import BuyerSandboxDetail from "./pages/BuyerSandboxDetail.tsx";
+import BuyerCart from "./pages/BuyerCart.tsx";
 import BuyerAuctions from "./pages/BuyerAuctions.tsx";
 import BuyerAuctionDetail from "./pages/BuyerAuctionDetail.tsx";
 import BuyerSubscriptionDetail from "./pages/BuyerSubscriptionDetail.tsx";
@@ -50,6 +51,7 @@ const App = () => (
           <Route path="/buyer/api-keys" element={<BuyerApiKeys />} />
           <Route path="/buyer/sandbox" element={<BuyerSandbox />} />
           <Route path="/buyer/sandbox/:id" element={<BuyerSandboxDetail />} />
+          <Route path="/buyer/cart" element={<BuyerCart />} />
           <Route path="/buyer/auctions" element={<BuyerAuctions />} />
           <Route path="/buyer/auctions/:id" element={<BuyerAuctionDetail />} />
           <Route path="/buyer/analytics" element={<BuyerAnalytics />} />
