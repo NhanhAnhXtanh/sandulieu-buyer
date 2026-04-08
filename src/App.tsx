@@ -13,6 +13,7 @@ import BuyerDashboard from "./pages/BuyerDashboard.tsx";
 import BuyerAnalytics from "./pages/BuyerAnalytics.tsx";
 import BuyerNotifications from "./pages/BuyerNotifications.tsx";
 import BuyerCatalog from "./pages/BuyerCatalog.tsx";
+import BuyerSubscriptions from "./pages/BuyerSubscriptions.tsx";
 
 const queryClient = new QueryClient();
 
