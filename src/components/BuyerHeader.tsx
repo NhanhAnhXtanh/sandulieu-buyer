@@ -1,4 +1,4 @@
-import { Search, Bell, Settings } from "lucide-react";
+import { Search, Bell, HelpCircle, Settings } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -7,8 +7,8 @@ const BuyerHeader = () => {
   return (
     <header className="h-14 border-b border-border bg-card flex items-center justify-between px-6 shrink-0">
       <div className="flex items-center gap-3">
-        <Badge variant="outline" className="text-xs font-semibold border-primary text-primary">
-          BÊN BÁN
+        <Badge variant="outline" className="text-xs font-semibold border-info text-info">
+          BÊN MUA
         </Badge>
         <span className="text-sm text-muted-foreground">Sàn Dữ liệu Quốc gia</span>
       </div>
@@ -25,7 +25,7 @@ const BuyerHeader = () => {
 
       <div className="flex items-center gap-3">
         <button className="p-2 rounded-md hover:bg-muted transition-colors">
-          <Bell className="w-4 h-4 text-muted-foreground" />
+          <HelpCircle className="w-4 h-4 text-muted-foreground" />
         </button>
         <button className="p-2 rounded-md hover:bg-muted transition-colors relative">
           <Bell className="w-4 h-4 text-muted-foreground" />
@@ -37,11 +37,11 @@ const BuyerHeader = () => {
 
         <div className="flex items-center gap-2 ml-2">
           <Avatar className="w-8 h-8">
-            <AvatarFallback className="bg-primary text-primary-foreground text-xs">TM</AvatarFallback>
+            <AvatarFallback className="bg-info text-info-foreground text-xs">NA</AvatarFallback>
           </Avatar>
           <div className="text-right">
-            <p className="text-sm font-medium leading-none">Trần Thị Mai</p>
-            <p className="text-xs text-muted-foreground">CTCP Dữ liệu Tài chính Việt</p>
+            <p className="text-sm font-medium leading-none">Nguyễn Văn An</p>
+            <p className="text-xs text-muted-foreground">Công ty TNHH FinTech Việt</p>
           </div>
         </div>
       </div>

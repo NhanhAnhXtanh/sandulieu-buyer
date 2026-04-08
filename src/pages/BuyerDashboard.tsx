@@ -3,93 +3,134 @@ import BuyerHeader from "@/components/BuyerHeader";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import {
-  DollarSign,
-  Package,
-  Users,
-  Star,
+  Monitor,
+  Zap,
+  Download,
   TrendingUp,
-  Eye,
+  TrendingDown,
   ArrowRight,
-  Clock,
+  Search,
+  FileText,
+  DollarSign,
   CheckCircle2,
+  AlertTriangle,
+  ShieldCheck,
+  Lock,
+  FileCheck,
   AlertCircle,
-  Truck,
 } from "lucide-react";
 
 const statCards = [
   {
-    label: "Doanh thu tháng này",
-    value: "1.284.500.000 ₫",
-    change: "+32.8%",
+    label: "Dịch vụ đang sử dụng",
+    value: "12",
+    change: "+8.2%",
+    positive: true,
     sub: "so với tháng trước",
-    icon: DollarSign,
+    icon: Monitor,
     iconBg: "bg-info/10 text-info",
   },
   {
-    label: "Sản phẩm đang bán",
-    value: "18",
-    change: "+12.5%",
-    sub: "2 mới tuần này",
-    icon: Package,
+    label: "Lượt gọi API (30 ngày)",
+    value: "248.512",
+    change: "+23.5%",
+    positive: true,
+    sub: "tăng trưởng",
+    icon: Zap,
     iconBg: "bg-success/10 text-success",
   },
   {
-    label: "Khách hàng hoạt động",
-    value: "142",
-    change: "+18.4%",
-    sub: "tăng trưởng tốt",
-    icon: Users,
+    label: "Dữ liệu tải về",
+    value: "47,2 GB",
+    change: "-4.1%",
+    positive: false,
+    sub: "so với tháng trước",
+    icon: Download,
     iconBg: "bg-accent/10 text-accent",
   },
   {
-    label: "Đánh giá trung bình",
-    value: "4,82 ★",
-    change: "+2.1%",
-    sub: "238 đánh giá",
-    icon: Star,
+    label: "Chi phí tháng này",
+    value: "28.450.000 ₫",
+    change: "+12.3%",
+    positive: true,
+    sub: "so với tháng trước",
+    icon: DollarSign,
     iconBg: "bg-warning/10 text-warning",
   },
 ];
 
-const topProducts = [
-  { name: "Báo cáo tín dụng DN", value: 420, color: "bg-success" },
-  { name: "Chỉ số thị trường CK", value: 310, color: "bg-info" },
-  { name: "Dữ liệu tỷ giá realtime", value: 245, color: "bg-warning" },
-  { name: "DS DN niêm yết", value: 180, color: "bg-accent" },
-  { name: "Dự báo kinh tế vĩ mô", value: 129, color: "bg-destructive" },
+const topServices = [
+  { name: "DS tra cứu doanh nghiệp", value: 82400, color: "bg-info" },
+  { name: "Xác thực CCCD/VNeID", value: 64200, color: "bg-success" },
+  { name: "Mã số thuế cá nhân", value: 48100, color: "bg-warning" },
+  { name: "BHXH tra cứu", value: 32600, color: "bg-destructive" },
+  { name: "Hộ tịch trực tuyến", value: 21200, color: "bg-accent" },
 ];
 
-const auctions = [
+const subscriptions = [
   {
-    id: "AUC-2026-0412",
-    title: "Bộ dữ liệu lịch sử giao dịch CK 2020-2025",
-    bids: 24,
-    startPrice: "500.000.000 ₫",
-    currentPrice: "1.240.000.000 ₫",
-    timeLeft: "2 ngày 14 giờ",
+    id: "DV-TCKT-001",
+    status: "Đang hoạt động",
+    statusColor: "bg-success",
+    title: "Tra cứu thông tin doanh nghiệp",
+    provider: "Tổng cục Thống kê",
+    expiry: "15/08/2026",
+    usage: 78,
   },
   {
-    id: "AUC-2026-0418",
-    title: "Báo cáo tín dụng SME toàn quốc Q1/2026",
-    bids: 18,
-    startPrice: "300.000.000 ₫",
-    currentPrice: "680.000.000 ₫",
-    timeLeft: "5 ngày 2 giờ",
+    id: "DV-DC-042",
+    status: "Đang hoạt động",
+    statusColor: "bg-success",
+    title: "Xác thực định danh VNeID",
+    provider: "Cục Cảnh sát QLHC",
+    expiry: "30/12/2026",
+    usage: 54,
+  },
+  {
+    id: "DV-TC-118",
+    status: "Đang hoạt động",
+    statusColor: "bg-success",
+    title: "Dữ liệu hộ khẩu điện tử",
+    provider: "Bộ Công an",
+    expiry: "10/06/2026",
+    usage: 92,
+  },
+  {
+    id: "DV-BHXH-007",
+    status: "Chờ duyệt",
+    statusColor: "bg-warning",
+    title: "Tra cứu quá trình BHXH",
+    provider: "Bảo hiểm Xã hội Việt Nam",
+    expiry: "Chờ duyệt",
+    usage: 0,
   },
 ];
 
-const tasks = [
-  { title: "3 sản phẩm chờ thẩm định", desc: "Hội đồng thẩm định sẽ đánh giá trong 3-5 ngày", color: "bg-warning/10 border-warning/30" },
-  { title: "5 đơn hàng chờ bàn giao", desc: "Xác nhận bàn giao để nhận thanh toán", color: "bg-info/10 border-info/30" },
-  { title: "12 yêu cầu mua mới", desc: "Doanh nghiệp đang tìm dữ liệu phù hợp", color: "bg-success/10 border-success/30" },
+const alerts = [
+  {
+    title: "Hết hạn sắp tới",
+    desc: "Dịch vụ DV-TC-118 hết hạn trong 14 ngày. Gia hạn ngay để không gián đoạn khai thác.",
+    color: "bg-destructive/10 border-destructive/30",
+  },
+  {
+    title: "Quota API",
+    desc: "Đã sử dụng 82% quota tháng trên DV-TCKT-001 (82.400 / 100.000 calls).",
+    color: "bg-warning/10 border-warning/30",
+  },
+  {
+    title: "Dữ liệu mới",
+    desc: "3 dịch vụ dữ liệu y tế mới đã có trên catalog, phù hợp với lĩnh vực của bạn.",
+    color: "bg-info/10 border-info/30",
+  },
 ];
 
-const recentOrders = [
-  { id: "ORD-2026-12847", status: "Hoàn tất", statusColor: "bg-success", product: "Báo cáo tín dụng DN Q1/2026", customer: "Ngân hàng TMCP Việt Nam", amount: "48.000.000 ₫" },
-  { id: "ORD-2026-12846", status: "Đang bàn giao", statusColor: "bg-info", product: "Dữ liệu tỷ giá realtime · 1 năm", customer: "CTCP Chứng khoán HCM", amount: "120.000.000 ₫" },
-  { id: "ORD-2026-12845", status: "Hoàn tất", statusColor: "bg-success", product: "Dự báo kinh tế vĩ mô 2026-2027", customer: "Vietnam Airlines", amount: "25.000.000 ₫" },
-  { id: "ORD-2026-12844", status: "Đang xử lý", statusColor: "bg-warning", product: "DS DN niêm yết HOSE/HNX", customer: "VNG Corporation", amount: "15.000.000 ₫" },
+const complianceItems = [
+  { label: "Đồng ý dữ liệu cá nhân", status: "Hợp lệ", icon: CheckCircle2, ok: true },
+  { label: "Xác thực 2FA", status: "Bật", icon: Lock, ok: true },
+  { label: "Giấy phép kinh doanh", status: "Xác minh", icon: FileCheck, ok: true },
+  { label: "Cam kết bảo mật", status: "Cần ký lại", icon: AlertCircle, ok: false },
 ];
 
 const BuyerDashboard = () => {
@@ -103,18 +144,18 @@ const BuyerDashboard = () => {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-2xl font-bold text-foreground">
-                Chào mừng trở lại, Trần Thị Mai 🌟
+                Xin chào, Nguyễn Văn An 👋
               </h1>
               <p className="text-muted-foreground">
-                Tổng quan hoạt động kinh doanh dữ liệu của CTCP Dữ liệu Tài chính Việt
+                Tổng quan hoạt động khai thác dữ liệu của bạn trong 30 ngày qua.
               </p>
             </div>
             <div className="flex items-center gap-2">
               <Button variant="outline" size="sm">
-                <Eye className="w-4 h-4 mr-1" /> Xem cửa hàng
+                <FileText className="w-4 h-4 mr-1" /> Xuất báo cáo
               </Button>
               <Button size="sm">
-                Đăng sản phẩm mới
+                <Search className="w-4 h-4 mr-1" /> Tìm dịch vụ mới
               </Button>
             </div>
           </div>
@@ -132,8 +173,9 @@ const BuyerDashboard = () => {
                   </div>
                   <p className="text-2xl font-bold text-foreground">{stat.value}</p>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-xs font-medium text-success flex items-center gap-1">
-                      <TrendingUp className="w-3 h-3" /> {stat.change}
+                    <span className={`text-xs font-medium flex items-center gap-1 ${stat.positive ? "text-success" : "text-destructive"}`}>
+                      {stat.positive ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
+                      {stat.change}
                     </span>
                     <span className="text-xs text-muted-foreground">{stat.sub}</span>
                   </div>
@@ -142,71 +184,72 @@ const BuyerDashboard = () => {
             ))}
           </div>
 
-          {/* Revenue & Top Products */}
+          {/* API Traffic & Top Services */}
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
-            {/* Revenue Chart */}
+            {/* API Traffic */}
             <Card className="xl:col-span-2">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <div>
-                    <CardTitle className="text-lg">Doanh thu 12 tháng gần nhất</CardTitle>
-                    <CardDescription>Doanh thu thuần sau phí nền tảng (5%) và thuế</CardDescription>
+                    <CardTitle className="text-lg">Lưu lượng khai thác API</CardTitle>
+                    <CardDescription>30 ngày gần nhất · Tất cả dịch vụ</CardDescription>
                   </div>
                   <Badge variant="outline" className="text-success border-success/30 bg-success/10">
-                    <TrendingUp className="w-3 h-3 mr-1" /> +32,8% MoM
+                    <CheckCircle2 className="w-3 h-3 mr-1" /> 99,8% uptime
                   </Badge>
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-3xl font-bold text-foreground">9.842.000.000 ₫</p>
-                <p className="text-sm text-muted-foreground mb-4">· 12 tháng</p>
-                {/* Simplified chart area */}
+                <p className="text-3xl font-bold text-foreground">248.512</p>
+                <p className="text-sm text-muted-foreground mb-4">calls · 30 ngày</p>
+                {/* Simplified chart */}
                 <div className="h-32 bg-muted/50 rounded-lg flex items-end justify-between px-4 pb-2 gap-1">
-                  {[30, 45, 35, 50, 55, 40, 60, 65, 55, 70, 75, 85].map((h, i) => (
+                  {[40, 55, 45, 60, 50, 70, 65, 55, 72, 68, 58, 75, 80, 70, 65, 78, 82, 75, 68, 85, 78, 72, 80, 88, 82, 75, 90, 85, 80, 92].map((h, i) => (
                     <div
                       key={i}
-                      className="flex-1 bg-success/60 rounded-t-sm transition-all hover:bg-success"
+                      className="flex-1 bg-info/60 rounded-t-sm transition-all hover:bg-info"
                       style={{ height: `${h}%` }}
                     />
                   ))}
                 </div>
-                <div className="grid grid-cols-3 gap-4 mt-4 pt-4 border-t border-border">
+                <div className="grid grid-cols-4 gap-4 mt-4 pt-4 border-t border-border">
                   <div>
-                    <p className="text-sm text-muted-foreground">Tổng giao dịch</p>
-                    <p className="text-xl font-bold text-foreground">2.847</p>
-                    <p className="text-xs text-success">+28% YoY</p>
+                    <p className="text-sm text-muted-foreground">Đỉnh / ngày</p>
+                    <p className="text-xl font-bold text-foreground">15.600</p>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">Giá trị TB / giao dịch</p>
-                    <p className="text-xl font-bold text-foreground">3.458.000 ₫</p>
-                    <p className="text-xs text-success">+5,2% YoY</p>
+                    <p className="text-sm text-muted-foreground">Trung bình / ngày</p>
+                    <p className="text-xl font-bold text-foreground">8.284</p>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">Khách hàng quay lại</p>
-                    <p className="text-xl font-bold text-foreground">68%</p>
-                    <p className="text-xs text-success">Tốt</p>
+                    <p className="text-sm text-muted-foreground">Lỗi 4xx/5xx</p>
+                    <p className="text-xl font-bold text-destructive">0,12%</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Thời gian trả lời</p>
+                    <p className="text-xl font-bold text-foreground">124ms</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            {/* Top Products */}
+            {/* Top Services */}
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">Sản phẩm bán chạy</CardTitle>
-                <CardDescription>Theo doanh thu (triệu VNĐ)</CardDescription>
+                <CardTitle className="text-lg">Dịch vụ sử dụng nhiều nhất</CardTitle>
+                <CardDescription>Theo số lượt gọi API</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                {topProducts.map((product) => (
-                  <div key={product.name} className="space-y-1">
+                {topServices.map((service) => (
+                  <div key={service.name} className="space-y-1">
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-foreground">{product.name}</span>
-                      <span className="font-semibold text-foreground">{product.value}</span>
+                      <span className="text-foreground">{service.name}</span>
+                      <span className="font-semibold text-foreground">{service.value.toLocaleString("vi-VN")}</span>
                     </div>
                     <div className="h-2 bg-muted rounded-full overflow-hidden">
                       <div
-                        className={`h-full ${product.color} rounded-full`}
-                        style={{ width: `${(product.value / 420) * 100}%` }}
+                        className={`h-full ${service.color} rounded-full`}
+                        style={{ width: `${(service.value / 82400) * 100}%` }}
                       />
                     </div>
                   </div>
@@ -215,50 +258,43 @@ const BuyerDashboard = () => {
             </Card>
           </div>
 
-          {/* Auctions & Tasks */}
+          {/* Subscriptions & Alerts */}
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
-            {/* Auctions */}
+            {/* Subscriptions */}
             <Card className="xl:col-span-2">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <div>
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      🏷️ Phiên đấu giá đang diễn ra
-                    </CardTitle>
-                    <CardDescription>2 sản phẩm của bạn đang được đấu giá</CardDescription>
+                    <CardTitle className="text-lg">Dịch vụ đã đăng ký gần đây</CardTitle>
+                    <CardDescription>Quản lý và khai thác các dịch vụ đang hoạt động</CardDescription>
                   </div>
                   <Button variant="ghost" size="sm">
                     Xem tất cả <ArrowRight className="w-4 h-4 ml-1" />
                   </Button>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-4">
-                {auctions.map((auction) => (
-                  <div key={auction.id} className="flex items-start gap-4 p-4 rounded-lg border border-border bg-muted/20">
-                    <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
-                      <Package className="w-6 h-6 text-accent" />
+              <CardContent className="space-y-3">
+                {subscriptions.map((sub) => (
+                  <div key={sub.id} className="flex items-center gap-4 p-4 rounded-lg border border-border bg-muted/20">
+                    <div className="w-10 h-10 rounded-lg bg-info/10 flex items-center justify-center shrink-0">
+                      <Monitor className="w-5 h-5 text-info" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs text-muted-foreground font-mono">{auction.id}</span>
-                        <Badge className="bg-destructive text-destructive-foreground text-[10px]">
-                          🔴 LIVE · {auction.bids} lượt đặt
+                      <div className="flex items-center gap-2 mb-0.5">
+                        <span className="text-xs text-muted-foreground font-mono">{sub.id}</span>
+                        <Badge className={`${sub.statusColor} text-[10px]`}>
+                          {sub.status}
                         </Badge>
                       </div>
-                      <p className="font-semibold text-foreground text-sm">{auction.title}</p>
-                      <div className="grid grid-cols-3 gap-4 mt-2">
-                        <div>
-                          <p className="text-xs text-muted-foreground">Giá khởi điểm</p>
-                          <p className="text-sm font-medium text-foreground">{auction.startPrice}</p>
-                        </div>
-                        <div>
-                          <p className="text-xs text-muted-foreground">Giá hiện tại</p>
-                          <p className="text-sm font-bold text-success">{auction.currentPrice}</p>
-                        </div>
-                        <div>
-                          <p className="text-xs text-muted-foreground">Kết thúc sau</p>
-                          <p className="text-sm font-medium text-foreground">{auction.timeLeft}</p>
-                        </div>
+                      <p className="font-semibold text-foreground text-sm">{sub.title}</p>
+                      <p className="text-xs text-muted-foreground">{sub.provider}</p>
+                    </div>
+                    <div className="text-right shrink-0 w-36">
+                      <p className="text-xs text-muted-foreground">Hiệu lực đến</p>
+                      <p className="text-sm font-medium text-foreground">{sub.expiry}</p>
+                      <div className="mt-1">
+                        <Progress value={sub.usage} className="h-1.5" />
+                        <p className="text-[10px] text-muted-foreground text-right mt-0.5">{sub.usage}%</p>
                       </div>
                     </div>
                   </div>
@@ -266,89 +302,49 @@ const BuyerDashboard = () => {
               </CardContent>
             </Card>
 
-            {/* Tasks & Seller Rank */}
+            {/* Alerts */}
             <div className="space-y-4">
-              {/* Tasks */}
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-lg flex items-center gap-2">
-                    ⏰ Việc cần làm
+                    <AlertTriangle className="w-4 h-4 text-destructive" />
+                    Cảnh báo & Thông báo
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
-                  {tasks.map((task, i) => (
-                    <div key={i} className={`p-3 rounded-lg border ${task.color}`}>
-                      <p className="text-sm font-semibold text-foreground">{task.title}</p>
-                      <p className="text-xs text-muted-foreground">{task.desc}</p>
+                  {alerts.map((alert, i) => (
+                    <div key={i} className={`p-3 rounded-lg border ${alert.color}`}>
+                      <p className="text-sm font-semibold text-foreground">{alert.title}</p>
+                      <p className="text-xs text-muted-foreground">{alert.desc}</p>
                     </div>
                   ))}
                 </CardContent>
               </Card>
 
-              {/* Seller Rank */}
+              {/* Compliance */}
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-lg flex items-center gap-2">
-                    🏅 Hạng seller
+                    <ShieldCheck className="w-4 h-4 text-success" />
+                    Trạng thái tuân thủ
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <div className="text-center mb-3">
-                    <p className="text-xl font-bold text-accent">Platinum Seller</p>
-                    <p className="text-xs text-muted-foreground">Top 5% nhà cung cấp dữ liệu</p>
-                  </div>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Đánh giá</span>
-                      <span className="font-semibold text-foreground">4,82/5</span>
+                <CardContent className="space-y-2">
+                  {complianceItems.map((item) => (
+                    <div key={item.label} className="flex items-center justify-between text-sm py-1">
+                      <div className="flex items-center gap-2">
+                        <item.icon className={`w-4 h-4 ${item.ok ? "text-success" : "text-warning"}`} />
+                        <span className="text-foreground">{item.label}</span>
+                      </div>
+                      <Badge variant={item.ok ? "outline" : "destructive"} className={item.ok ? "text-success border-success/30 bg-success/10 text-[10px]" : "text-[10px]"}>
+                        {item.status}
+                      </Badge>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Tỷ lệ hoàn thành</span>
-                      <span className="font-semibold text-foreground">98,4%</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Thời gian phản hồi</span>
-                      <span className="font-semibold text-foreground">&lt; 2 giờ</span>
-                    </div>
-                  </div>
+                  ))}
                 </CardContent>
               </Card>
             </div>
           </div>
-
-          {/* Recent Orders */}
-          <Card>
-            <CardHeader className="pb-2">
-              <div className="flex items-center justify-between">
-                <div>
-                  <CardTitle className="text-lg">Đơn hàng gần đây</CardTitle>
-                  <CardDescription>Giao dịch mua bán sản phẩm dữ liệu trong 7 ngày qua</CardDescription>
-                </div>
-                <Button variant="ghost" size="sm">
-                  Xem tất cả <ArrowRight className="w-4 h-4 ml-1" />
-                </Button>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {recentOrders.map((order) => (
-                  <div key={order.id} className="flex items-center gap-4 p-3 rounded-lg border border-border hover:bg-muted/30 transition-colors">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-0.5">
-                        <span className="text-xs font-mono text-muted-foreground">{order.id}</span>
-                        <Badge className={`${order.statusColor} text-[10px]`}>
-                          {order.status}
-                        </Badge>
-                      </div>
-                      <p className="text-sm font-medium text-foreground">{order.product}</p>
-                      <p className="text-xs text-muted-foreground">{order.customer}</p>
-                    </div>
-                    <p className="text-sm font-bold text-foreground whitespace-nowrap">{order.amount}</p>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
         </main>
       </div>
     </div>
