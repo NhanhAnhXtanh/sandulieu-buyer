@@ -36,7 +36,7 @@ const sidebarSections = [
       { icon: Search, label: "Catalog dịch vụ", path: "/buyer/catalog", badge: "662" },
       { icon: Package, label: "Dịch vụ đã đăng ký", path: "/buyer/subscriptions", badge: "12" },
       { icon: Key, label: "API Keys & Token", path: "/buyer/api-keys" },
-      { icon: Box, label: "Sandbox & Clean Room", path: "/buyer/sandbox" },
+      { icon: Box, label: "Sandbox", path: "/buyer/sandbox" },
       { icon: Gavel, label: "Đấu giá dữ liệu", path: "/buyer/auctions", badge: "3" },
     ],
   },
