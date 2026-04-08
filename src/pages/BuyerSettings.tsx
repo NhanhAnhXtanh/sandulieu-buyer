@@ -33,12 +33,11 @@ const membersData = [
   { name: "Hoàng Thị Em", email: "em.ht@fintech.vn", role: "Viewer", activity: "Chờ duyệt lời mời", status: "Chờ duyệt", avatar: "HE" },
 ];
 
-const rolePermissions = [
-  { module: "Catalog dịch vụ", admin: "Đầy đủ", editor: "Xem & Đăng ký", viewer: "Chỉ xem" },
-  { module: "API Keys & Sandbox", admin: "Đầy đủ", editor: "Tạo & Test", viewer: "Chỉ xem" },
-  { module: "Đơn hàng & Thanh toán", admin: "Đầy đủ", editor: "Xem", viewer: "Chỉ xem" },
-  { module: "Cài đặt tài khoản", admin: "Đầy đủ", editor: "Không", viewer: "Không" },
-  { module: "Consent & Privacy", admin: "Đầy đủ", editor: "Xem", viewer: "Chỉ xem" },
+const roleDefinitions = [
+  { role: "Admin", color: "bg-red-100 text-red-700 border-red-200", desc: "Toàn quyền · Quản lý team · Thanh toán · Mọi API" },
+  { role: "Billing", color: "bg-primary/10 text-primary border-primary/20", desc: "Xem & thanh toán · Quản lý phương thức · Không xem API" },
+  { role: "Developer", color: "bg-green-100 text-green-700 border-green-200", desc: "Gọi API · Xem subscription · Không thanh toán" },
+  { role: "Viewer", color: "bg-gray-100 text-gray-700 border-gray-200", desc: "Chỉ xem dashboard · Không tạo API keys" },
 ];
 
 const BuyerSettings = () => {
