@@ -9,12 +9,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import {
   Building2, Users, Shield, Bell, Eye,
   Upload, Trash2, Plus, Smartphone, Mail, Key, Fingerprint,
-  Monitor, Moon, Sun, Globe, XCircle
+  Monitor, Moon, Sun, Globe, XCircle, Pencil
 } from "lucide-react";
 
 const tabs = [
@@ -26,18 +25,18 @@ const tabs = [
 ];
 
 const membersData = [
-  { name: "Nguyễn Văn An", email: "an.nguyen@fintech.vn", role: "admin", status: "Hoạt động", avatar: "VA" },
-  { name: "Trần Thị Bình", email: "binh.tran@fintech.vn", role: "editor", status: "Hoạt động", avatar: "TB" },
-  { name: "Lê Minh Cường", email: "cuong.le@fintech.vn", role: "viewer", status: "Đã mời", avatar: "MC" },
-  { name: "Phạm Hồng Đức", email: "duc.pham@fintech.vn", role: "editor", status: "Hoạt động", avatar: "HĐ" },
+  { name: "Nguyễn Văn An", email: "an.nv@fintech.vn", role: "Admin", activity: "Đang online", status: "Đang hoạt động", avatar: "NA" },
+  { name: "Trần Thị Bình", email: "binh.tt@fintech.vn", role: "Billing", activity: "15 phút trước", status: "Đang hoạt động", avatar: "TB" },
+  { name: "Lê Minh Cường", email: "cuong.lm@fintech.vn", role: "Developer", activity: "2 giờ trước", status: "Đang hoạt động", avatar: "LC" },
+  { name: "Phạm Đức Dũng", email: "dung.pd@fintech.vn", role: "Developer", activity: "Hôm qua", status: "Đang hoạt động", avatar: "PD" },
+  { name: "Hoàng Thị Em", email: "em.ht@fintech.vn", role: "Viewer", activity: "Chờ duyệt lời mời", status: "Chờ duyệt", avatar: "HE" },
 ];
 
-const rolePermissions = [
-  { module: "Catalog dịch vụ", admin: "Đầy đủ", editor: "Xem & Đăng ký", viewer: "Chỉ xem" },
-  { module: "API Keys & Sandbox", admin: "Đầy đủ", editor: "Tạo & Test", viewer: "Chỉ xem" },
-  { module: "Đơn hàng & Thanh toán", admin: "Đầy đủ", editor: "Xem", viewer: "Chỉ xem" },
-  { module: "Cài đặt tài khoản", admin: "Đầy đủ", editor: "Không", viewer: "Không" },
-  { module: "Consent & Privacy", admin: "Đầy đủ", editor: "Xem", viewer: "Chỉ xem" },
+const roleDefinitions = [
+  { role: "Admin", color: "bg-red-100 text-red-700 border-red-200", desc: "Toàn quyền · Quản lý team · Thanh toán · Mọi API" },
+  { role: "Billing", color: "bg-primary/10 text-primary border-primary/20", desc: "Xem & thanh toán · Quản lý phương thức · Không xem API" },
+  { role: "Developer", color: "bg-green-100 text-green-700 border-green-200", desc: "Gọi API · Xem subscription · Không thanh toán" },
+  { role: "Viewer", color: "bg-gray-100 text-gray-700 border-gray-200", desc: "Chỉ xem dashboard · Không tạo API keys" },
 ];
 
 const BuyerSettings = () => {
@@ -58,7 +57,6 @@ const BuyerSettings = () => {
             <h1 className="text-2xl font-bold text-foreground">Cài đặt tài khoản</h1>
             <p className="text-muted-foreground mt-1">Quản lý thông tin tổ chức, thành viên, bảo mật và tùy chọn cá nhân</p>
           </div>
-
           <div className="flex gap-6">
             <div className="w-52 flex-shrink-0 space-y-1">
               {tabs.map((tab) => (
@@ -76,7 +74,6 @@ const BuyerSettings = () => {
                 </button>
               ))}
             </div>
-
             <div className="flex-1 min-w-0">
               {activeTab === "org" && <OrgTab onSave={handleSave} />}
               {activeTab === "members" && <MembersTab />}
@@ -159,81 +156,91 @@ const OrgTab = ({ onSave }: { onSave: () => void }) => (
 );
 
 /* ==================== Thành viên & Phân quyền ==================== */
+const roleColor = (role: string) => {
+  switch (role) {
+    case "Admin": return "bg-red-100 text-red-700 border-red-200";
+    case "Billing": return "bg-primary/10 text-primary border-primary/20";
+    case "Developer": return "bg-green-100 text-green-700 border-green-200";
+    case "Viewer": return "bg-gray-100 text-gray-700 border-gray-200";
+    default: return "bg-gray-100 text-gray-600";
+  }
+};
+
 const MembersTab = () => {
   const { toast } = useToast();
   return (
     <div className="space-y-6">
-      {/* Members list */}
       <Card className="border">
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="flex items-center gap-2 text-lg"><Users className="h-5 w-5" /> Thành viên tổ chức</CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">Quản lý người dùng và quyền truy cập</p>
+              <CardTitle className="flex items-center gap-2 text-lg">
+                <Users className="h-5 w-5" /> Thành viên ({membersData.length}/10)
+              </CardTitle>
+              <p className="text-sm text-muted-foreground mt-1">Gói Doanh nghiệp cho phép tối đa 10 thành viên</p>
             </div>
-            <Button onClick={() => toast({ title: "Mời thành viên mới" })}><Plus className="h-4 w-4 mr-2" /> Mời thành viên</Button>
+            <Button onClick={() => toast({ title: "Mời thành viên mới" })}>
+              <Plus className="h-4 w-4 mr-2" /> Mời thành viên
+            </Button>
           </div>
         </CardHeader>
         <CardContent>
-          <div className="space-y-3">
-            {membersData.map((m) => (
-              <div key={m.email} className="flex items-center justify-between p-4 border rounded-lg">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-semibold text-sm">{m.avatar}</div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <p className="font-medium text-sm text-foreground">{m.name}</p>
-                      {m.role === "admin" && <Badge variant="outline" className="text-xs bg-primary/10 text-primary border-primary/20">Owner</Badge>}
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b">
+                <th className="text-left py-3 font-semibold text-muted-foreground uppercase text-xs">Thành viên</th>
+                <th className="text-left py-3 font-semibold text-muted-foreground uppercase text-xs">Vai trò</th>
+                <th className="text-left py-3 font-semibold text-muted-foreground uppercase text-xs">Hoạt động gần nhất</th>
+                <th className="text-left py-3 font-semibold text-muted-foreground uppercase text-xs">Trạng thái</th>
+                <th className="py-3"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {membersData.map((m) => (
+                <tr key={m.email} className="border-b last:border-0">
+                  <td className="py-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold text-xs">{m.avatar}</div>
+                      <div>
+                        <p className="font-semibold text-sm text-foreground">{m.name}</p>
+                        <p className="text-xs text-muted-foreground">{m.email}</p>
+                      </div>
                     </div>
-                    <p className="text-xs text-muted-foreground">{m.email}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className={`text-xs px-2 py-1 rounded ${m.status === "Hoạt động" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"}`}>{m.status}</span>
-                  <Select defaultValue={m.role}>
-                    <SelectTrigger className="w-28 h-8 text-xs"><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="admin">Admin</SelectItem>
-                      <SelectItem value="editor">Editor</SelectItem>
-                      <SelectItem value="viewer">Viewer</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <button className="text-muted-foreground hover:text-destructive"><Trash2 className="h-4 w-4" /></button>
-                </div>
-              </div>
-            ))}
-          </div>
+                  </td>
+                  <td className="py-4">
+                    <Badge variant="outline" className={`text-xs ${roleColor(m.role)}`}>{m.role}</Badge>
+                  </td>
+                  <td className="py-4 text-sm text-muted-foreground">{m.activity}</td>
+                  <td className="py-4">
+                    <Badge variant="outline" className={`text-xs ${m.status === "Đang hoạt động" ? "bg-green-100 text-green-700 border-green-200" : "bg-yellow-100 text-yellow-700 border-yellow-200"}`}>
+                      {m.status}
+                    </Badge>
+                  </td>
+                  <td className="py-4 text-right">
+                    <div className="flex items-center justify-end gap-2">
+                      <button className="text-muted-foreground hover:text-foreground"><Pencil className="h-4 w-4" /></button>
+                      <button className="text-muted-foreground hover:text-destructive"><Trash2 className="h-4 w-4" /></button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </CardContent>
       </Card>
 
-      {/* Role permissions matrix */}
       <Card className="border">
         <CardHeader>
-          <CardTitle className="text-base">Ma trận phân quyền</CardTitle>
-          <p className="text-sm text-muted-foreground">Quyền truy cập theo vai trò trong hệ thống</p>
+          <CardTitle className="text-base">Định nghĩa vai trò</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b">
-                  <th className="text-left py-2 pr-4 font-semibold text-muted-foreground uppercase text-xs">Module</th>
-                  <th className="text-center py-2 px-4 font-semibold text-muted-foreground uppercase text-xs">Admin</th>
-                  <th className="text-center py-2 px-4 font-semibold text-muted-foreground uppercase text-xs">Editor</th>
-                  <th className="text-center py-2 px-4 font-semibold text-muted-foreground uppercase text-xs">Viewer</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rolePermissions.map((r) => (
-                  <tr key={r.module} className="border-b last:border-0">
-                    <td className="py-3 pr-4 font-medium text-foreground">{r.module}</td>
-                    <td className="text-center py-3 px-4"><Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">{r.admin}</Badge></td>
-                    <td className="text-center py-3 px-4"><Badge variant="outline" className="text-xs">{r.editor}</Badge></td>
-                    <td className="text-center py-3 px-4"><Badge variant="outline" className="text-xs text-muted-foreground">{r.viewer}</Badge></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {roleDefinitions.map((r) => (
+              <div key={r.role} className="border rounded-lg p-4">
+                <Badge variant="outline" className={`text-xs mb-2 ${r.color}`}>{r.role}</Badge>
+                <p className="text-sm text-muted-foreground">{r.desc}</p>
+              </div>
+            ))}
           </div>
         </CardContent>
       </Card>
@@ -270,7 +277,6 @@ const SecurityTab = () => {
 
   return (
     <div className="space-y-6">
-      {/* 2FA */}
       <Card className="border">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg"><Shield className="h-5 w-5" /> Xác thực 2 yếu tố (2FA)</CardTitle>
@@ -284,7 +290,7 @@ const SecurityTab = () => {
                 {m.primary && <Badge className="bg-primary/10 text-primary text-xs border-primary/20">Chính</Badge>}
               </div>
               <Button
-                variant={m.enabled ? "outline" : "outline"}
+                variant="outline"
                 size="sm"
                 className={m.enabled ? "text-green-700 border-green-300 bg-green-50" : ""}
                 onClick={() => toast({ title: m.enabled ? "Đã tắt" : "Đã kích hoạt" })}
@@ -296,13 +302,11 @@ const SecurityTab = () => {
         </CardContent>
       </Card>
 
-      {/* Password & Sessions */}
       <Card className="border">
         <CardHeader>
           <CardTitle className="text-lg">Mật khẩu & Phiên đăng nhập</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
-          {/* Password */}
           <div className="flex items-center justify-between p-4 border rounded-lg">
             <div>
               <p className="font-semibold text-sm text-foreground">Mật khẩu</p>
@@ -310,8 +314,6 @@ const SecurityTab = () => {
             </div>
             <Button variant="outline" size="sm" onClick={() => toast({ title: "Mở form đổi mật khẩu" })}>Đổi mật khẩu</Button>
           </div>
-
-          {/* Sessions */}
           <div>
             <p className="font-semibold text-sm text-foreground mb-3">Phiên đang hoạt động ({sessions.length})</p>
             <div className="space-y-2">
@@ -334,7 +336,6 @@ const SecurityTab = () => {
         </CardContent>
       </Card>
 
-      {/* IP Whitelist */}
       <Card className="border">
         <CardHeader>
           <CardTitle className="text-lg">IP Whitelist (Enterprise)</CardTitle>
@@ -417,7 +418,6 @@ const NotificationsTab = () => {
         </CardContent>
       </Card>
 
-      {/* Webhook endpoints */}
       <Card className="border">
         <CardHeader>
           <CardTitle className="text-lg">Webhook endpoints</CardTitle>
@@ -445,7 +445,6 @@ const DisplayTab = () => {
 
   return (
     <div className="space-y-6">
-      {/* Theme */}
       <Card className="border">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg"><Eye className="h-5 w-5" /> Giao diện</CardTitle>
@@ -468,9 +467,11 @@ const DisplayTab = () => {
                 <t.icon className="h-6 w-6 text-foreground" />
                 <span className="text-sm font-medium text-foreground">{t.label}</span>
                 <div className={`w-4 h-4 rounded-full border-2 ${theme === t.id ? "border-primary bg-primary" : "border-muted-foreground/40"}`}>
-                  {theme === t.id && <div className="w-full h-full rounded-full bg-primary flex items-center justify-center">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground" />
-                  </div>}
+                  {theme === t.id && (
+                    <div className="w-full h-full rounded-full bg-primary flex items-center justify-center">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground" />
+                    </div>
+                  )}
                 </div>
               </button>
             ))}
@@ -478,7 +479,6 @@ const DisplayTab = () => {
         </CardContent>
       </Card>
 
-      {/* Language & Region */}
       <Card className="border">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg"><Globe className="h-5 w-5" /> Ngôn ngữ & Khu vực</CardTitle>
