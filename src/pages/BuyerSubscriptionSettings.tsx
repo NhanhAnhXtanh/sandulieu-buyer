@@ -44,7 +44,7 @@ const BuyerSubscriptionSettings = () => {
               <h1 className="text-xl font-bold text-foreground">Cài đặt dịch vụ</h1>
               <p className="text-sm text-muted-foreground mt-1">Mã dịch vụ: {id}</p>
             </div>
-            <Button size="sm">
+            <Button size="sm" onClick={() => { navigate(`/buyer/subscriptions/${id}`); }}>
               <Save className="h-4 w-4 mr-1" />
               Lưu thay đổi
             </Button>

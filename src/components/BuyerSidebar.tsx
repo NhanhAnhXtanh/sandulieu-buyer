@@ -1,27 +1,26 @@
+import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import {
-  LayoutDashboard,
-  BarChart3,
-  Bell,
-  Search,
-  ShoppingCart,
-  Key,
-  Box,
-  Gavel,
-  MessageSquare,
-  FileText,
-  Wallet,
-  ShieldCheck,
-  HelpCircle,
-  BookOpen,
-  Settings,
-  Shield,
-  Package,
+  LayoutDashboard, BarChart3, Bell, Search, ShoppingCart, Key, Box, Gavel,
+  MessageSquare, FileText, Wallet, ShieldCheck, HelpCircle, BookOpen, Settings, Shield, Package, ChevronDown,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
-const sidebarSections = [
+interface SidebarItem {
+  icon: any;
+  label: string;
+  path: string;
+  badge?: string;
+  children?: { label: string; path: string }[];
+}
+
+interface SidebarSection {
+  label: string;
+  items: SidebarItem[];
+}
+
+const sidebarSections: SidebarSection[] = [
   {
     label: "TỔNG QUAN",
     items: [
@@ -36,7 +35,13 @@ const sidebarSections = [
       { icon: Search, label: "Catalog dịch vụ", path: "/buyer/catalog", badge: "662" },
       { icon: Package, label: "Dịch vụ đã đăng ký", path: "/buyer/subscriptions", badge: "12" },
       { icon: Key, label: "API Keys & Token", path: "/buyer/api-keys" },
-      { icon: Box, label: "Sandbox", path: "/buyer/sandbox" },
+      {
+        icon: Box, label: "Sandbox", path: "/buyer/sandbox",
+        children: [
+          { label: "Danh sách sandbox", path: "/buyer/sandbox" },
+          { label: "Đăng ký sử dụng", path: "/buyer/sandbox/registration" },
+        ],
+      },
       { icon: Gavel, label: "Đấu giá dữ liệu", path: "/buyer/auctions", badge: "3" },
     ],
   },
@@ -63,10 +68,16 @@ const sidebarSections = [
 const BuyerSidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const [expandedMenus, setExpandedMenus] = useState<string[]>(["/buyer/sandbox"]);
+
+  const toggleExpand = (path: string) => {
+    setExpandedMenus((prev) =>
+      prev.includes(path) ? prev.filter((p) => p !== path) : [...prev, path]
+    );
+  };
 
   return (
     <aside className="w-60 min-h-screen bg-sidebar text-sidebar-foreground flex flex-col shrink-0">
-      {/* Logo */}
       <div className="p-4 flex items-center gap-3">
         <div className="w-10 h-10 rounded-full border-2 border-accent flex items-center justify-center">
           <Shield className="w-5 h-5 text-accent" />
@@ -77,7 +88,6 @@ const BuyerSidebar = () => {
         </div>
       </div>
 
-      {/* Navigation */}
       <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-4">
         {sidebarSections.map((section) => (
           <div key={section.label}>
@@ -86,26 +96,63 @@ const BuyerSidebar = () => {
             </p>
             <div className="space-y-0.5">
               {section.items.map((item) => {
-                const isActive = location.pathname === item.path;
+                const hasChildren = item.children && item.children.length > 0;
+                const isExpanded = expandedMenus.includes(item.path);
+                const isActive = hasChildren
+                  ? item.children!.some((c) => location.pathname === c.path)
+                  : location.pathname === item.path;
+                const isParentActive = location.pathname.startsWith(item.path);
+
                 return (
-                  <button
-                    key={item.label}
-                    onClick={() => navigate(item.path)}
-                    className={cn(
-                      "w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors",
-                      isActive
-                        ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                        : "text-sidebar-foreground/80 hover:bg-sidebar-accent/50"
+                  <div key={item.label}>
+                    <button
+                      onClick={() => {
+                        if (hasChildren) {
+                          toggleExpand(item.path);
+                        } else {
+                          navigate(item.path);
+                        }
+                      }}
+                      className={cn(
+                        "w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors",
+                        (isActive || (!hasChildren && isParentActive))
+                          ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                          : "text-sidebar-foreground/80 hover:bg-sidebar-accent/50"
+                      )}
+                    >
+                      <item.icon className="w-4 h-4 shrink-0" />
+                      <span className="flex-1 text-left truncate">{item.label}</span>
+                      {item.badge && (
+                        <Badge variant="secondary" className="text-[10px] h-5 min-w-[20px] justify-center bg-sidebar-accent text-sidebar-accent-foreground">
+                          {item.badge}
+                        </Badge>
+                      )}
+                      {hasChildren && (
+                        <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", isExpanded && "rotate-180")} />
+                      )}
+                    </button>
+                    {hasChildren && isExpanded && (
+                      <div className="ml-7 mt-0.5 space-y-0.5">
+                        {item.children!.map((child) => {
+                          const isChildActive = location.pathname === child.path;
+                          return (
+                            <button
+                              key={child.path}
+                              onClick={() => navigate(child.path)}
+                              className={cn(
+                                "w-full text-left px-3 py-1.5 rounded-md text-xs transition-colors",
+                                isChildActive
+                                  ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                                  : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+                              )}
+                            >
+                              {child.label}
+                            </button>
+                          );
+                        })}
+                      </div>
                     )}
-                  >
-                    <item.icon className="w-4 h-4 shrink-0" />
-                    <span className="flex-1 text-left truncate">{item.label}</span>
-                    {item.badge && (
-                      <Badge variant="secondary" className="text-[10px] h-5 min-w-[20px] justify-center bg-sidebar-accent text-sidebar-accent-foreground">
-                        {item.badge}
-                      </Badge>
-                    )}
-                  </button>
+                  </div>
                 );
               })}
             </div>
@@ -113,7 +160,6 @@ const BuyerSidebar = () => {
         ))}
       </nav>
 
-      {/* User info at bottom */}
       <div className="p-4 border-t border-sidebar-border flex items-center gap-3">
         <div className="w-8 h-8 rounded-full bg-info flex items-center justify-center text-xs font-bold text-info-foreground">
           NA

@@ -13,7 +13,7 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
-  CheckCircle2, Clock, DollarSign, Eye, Settings, ExternalLink, Plus, Database, Search, X, SlidersHorizontal,
+  CheckCircle2, Clock, DollarSign, Eye, Settings, Plus, Database, Search, X, SlidersHorizontal,
 } from "lucide-react";
 import {
   Sheet, SheetContent, SheetHeader, SheetTitle,
@@ -318,9 +318,6 @@ const BuyerSubscriptions = () => {
                     </Button>
                     <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate(`/buyer/subscriptions/${sub.id}/settings`)}>
                       <Settings className="h-4 w-4 text-muted-foreground" />
-                    </Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => toast.info("Mở API docs cho " + sub.name)}>
-                      <ExternalLink className="h-4 w-4 text-muted-foreground" />
                     </Button>
                   </div>
                 </div>
