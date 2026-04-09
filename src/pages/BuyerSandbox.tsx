@@ -6,32 +6,13 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  FlaskConical,
-  Activity,
-  Database,
-  Eye,
-  Plus,
+  FlaskConical, Activity, Database, Eye,
 } from "lucide-react";
 
 const statCards = [
   { label: "Sessions đang hoạt động", value: "5", icon: Activity, color: "text-[hsl(var(--info))]" },
   { label: "Queries hôm nay", value: "128", icon: FlaskConical, color: "text-[hsl(var(--warning))]" },
-  { label: "Datasets khả dụng", value: "42", icon: Database, color: "text-[hsl(var(--foreground))]" },
-];
-
-const featureCards = [
-  {
-    label: "Sandbox Environment",
-    badgeColor: "bg-[hsl(var(--success))]",
-    title: "Thử nghiệm an toàn",
-    desc: "Dữ liệu mẫu ẩn danh + API endpoint giống production · Miễn phí 1.000 calls · Không tính quota",
-  },
-  {
-    label: "Tuân thủ BVDLCN 2025",
-    badgeColor: "bg-[hsl(var(--warning))]",
-    title: "Bảo mật dữ liệu",
-    desc: "Không export raw · Audit đầy đủ · Dữ liệu mẫu được ẩn danh hoàn toàn",
-  },
+  { label: "Datasets khả dụng", value: "42", icon: Database, color: "text-foreground" },
 ];
 
 interface SandboxSession {
@@ -44,30 +25,9 @@ interface SandboxSession {
 }
 
 const sandboxSessions: SandboxSession[] = [
-  {
-    id: "SBX-2026-04-0142",
-    title: "Test KYC workflow với VNeID",
-    dataset: "DV-DC-001 (link bản ghi nhau)",
-    status: "Hoạt động",
-    queries: 248,
-    expiry: "Hết hạn 15/04/2026",
-  },
-  {
-    id: "SBX-2026-04-0138",
-    title: "Validate schema Tax Lookup",
-    dataset: "DV-TC-118",
-    status: "Hoạt động",
-    queries: 82,
-    expiry: "Hết hạn 20/04/2026",
-  },
-  {
-    id: "SBX-2026-04-0129",
-    title: "Integration test BHXH",
-    dataset: "DV-BHXH-007",
-    status: "Kết thúc",
-    queries: 0,
-    expiry: "Hết hạn Đã kết thúc",
-  },
+  { id: "SBX-2026-04-0142", title: "Test KYC workflow với VNeID", dataset: "DV-DC-001 (link bản ghi nhau)", status: "Hoạt động", queries: 248, expiry: "Hết hạn 15/04/2026" },
+  { id: "SBX-2026-04-0138", title: "Validate schema Tax Lookup", dataset: "DV-TC-118", status: "Hoạt động", queries: 82, expiry: "Hết hạn 20/04/2026" },
+  { id: "SBX-2026-04-0129", title: "Integration test BHXH", dataset: "DV-BHXH-007", status: "Kết thúc", queries: 0, expiry: "Đã kết thúc" },
 ];
 
 const BuyerSandbox = () => {
@@ -78,7 +38,6 @@ const BuyerSandbox = () => {
       <div className="flex-1 flex flex-col min-w-0">
         <BuyerHeader />
         <main className="flex-1 p-6 overflow-auto">
-          {/* Title */}
           <div className="flex items-center justify-between mb-6">
             <div>
               <h1 className="text-2xl font-bold text-foreground">Sandbox</h1>
@@ -92,17 +51,6 @@ const BuyerSandbox = () => {
                 Sandbox mới
               </Button>
             </div>
-          </div>
-
-          {/* Feature Highlight Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-            {featureCards.map((card) => (
-              <Card key={card.title} className="p-5 bg-sidebar text-sidebar-foreground">
-                <Badge className={`${card.badgeColor} text-white border-0 mb-3`}>{card.label}</Badge>
-                <h3 className="font-semibold text-lg mb-1">{card.title}</h3>
-                <p className="text-sm opacity-80">{card.desc}</p>
-              </Card>
-            ))}
           </div>
 
           {/* Stat Cards */}
@@ -127,7 +75,7 @@ const BuyerSandbox = () => {
                 <FlaskConical className="w-5 h-5" />
                 Sandbox Sessions
               </h2>
-              <span className="text-sm text-muted-foreground">3 sessions</span>
+              <span className="text-sm text-muted-foreground">{sandboxSessions.length} sessions</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
