@@ -11,13 +11,14 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
-  Search, Download, Star, ArrowRight, Database, X, SlidersHorizontal,
+  Search, Download, Star, ArrowRight, Database, X, SlidersHorizontal, ShoppingCart,
 } from "lucide-react";
 import {
   Sheet, SheetContent, SheetHeader, SheetTitle,
 } from "@/components/ui/sheet";
 import { services, linhVucOptions, donViOptions, tanSuatOptions, formatOptions, ServiceData } from "@/data/services";
 import RegisterServiceDialog from "@/components/RegisterServiceDialog";
+import { useCart } from "@/contexts/CartContext";
 
 const popularTags = ["VNeID", "CCCD", "Mã số thuế", "Hộ khẩu", "BHXH", "Đăng ký xe"];
 const ratingOptions = ["Chưa có đánh giá", "< 3.0", "3.0 - 4.0", "4.0 - 4.5", "4.5 - 5.0"];
@@ -25,6 +26,7 @@ const sortOptions = ["Giá tăng dần", "Giá giảm dần", "Đánh giá tăng
 
 const BuyerCatalog = () => {
   const navigate = useNavigate();
+  const { addItem, isInCart } = useCart();
   const [searchQuery, setSearchQuery] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
   const [registerOpen, setRegisterOpen] = useState(false);
@@ -59,6 +61,15 @@ const BuyerCatalog = () => {
   const handleRegisterClick = (svc: ServiceData) => {
     setSelectedService(svc);
     setRegisterOpen(true);
+  };
+
+  const handleAddToCart = (svc: ServiceData) => {
+    if (isInCart(svc.id)) {
+      toast.info("Dịch vụ đã có trong giỏ hàng");
+      return;
+    }
+    addItem(svc);
+    toast.success("Đã thêm vào giỏ hàng", { description: svc.name });
   };
 
   return (
@@ -241,12 +252,21 @@ const BuyerCatalog = () => {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     <Button variant="outline" size="sm" className="w-full" onClick={() => navigate(`/buyer/catalog/${svc.id}`)}>
                       Xem chi tiết
                     </Button>
                     <Button size="sm" className="w-full gap-1" onClick={() => handleRegisterClick(svc)}>
-                      Đăng ký sử dụng <ArrowRight className="w-3.5 h-3.5" />
+                      Đăng ký <ArrowRight className="w-3.5 h-3.5" />
+                    </Button>
+                    <Button
+                      variant={isInCart(svc.id) ? "secondary" : "outline"}
+                      size="sm"
+                      className="w-full gap-1"
+                      onClick={() => handleAddToCart(svc)}
+                    >
+                      <ShoppingCart className="w-3.5 h-3.5" />
+                      {isInCart(svc.id) ? "Đã thêm" : "Thêm giỏ"}
                     </Button>
                   </div>
                 </CardContent>
@@ -264,7 +284,6 @@ const BuyerCatalog = () => {
             <Button variant="outline" size="sm" className="h-9 px-3 text-sm">Sau</Button>
           </div>
 
-          {/* Registration Dialog */}
           {selectedService && (
             <RegisterServiceDialog
               open={registerOpen}
