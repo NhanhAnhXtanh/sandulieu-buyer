@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+import { useState } from "react";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -11,9 +11,14 @@ import {
   CheckCircle2,
   TrendingUp,
   TrendingDown,
-  Download,
   Calendar,
 } from "lucide-react";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 
 const statCards = [
   {
@@ -58,25 +63,17 @@ const statCards = [
   },
 ];
 
-// Heatmap data: 7 rows (days) x 24 cols (hours), values 0-10
-const heatmapData = [
-  [1,2,1,0,0,0,1,3,5,6,7,8,7,6,5,6,7,8,5,4,3,2,1,1],
-  [2,1,0,0,0,1,2,4,6,7,8,9,8,7,6,7,8,7,6,5,3,2,1,1],
-  [1,1,0,0,0,0,1,3,5,6,7,7,6,5,5,6,7,6,5,4,3,2,1,0],
-  [2,1,1,0,0,0,2,4,6,7,8,8,7,6,6,7,9,10,8,6,4,3,2,1],
-  [1,2,1,0,0,0,1,3,5,7,8,9,8,7,7,8,9,8,7,5,4,3,2,1],
-  [0,0,0,0,0,0,0,1,2,3,3,4,3,3,2,3,4,3,2,1,1,0,0,0],
-  [0,0,0,0,0,0,0,1,2,2,3,3,3,2,2,2,3,2,2,1,0,0,0,0],
-];
 const dayLabels = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 
-const getHeatColor = (v: number) => {
-  if (v === 0) return "bg-muted/40";
-  if (v <= 2) return "bg-info/20";
-  if (v <= 4) return "bg-info/35";
-  if (v <= 6) return "bg-info/50";
-  if (v <= 8) return "bg-info/70";
-  return "bg-info";
+// Generate line chart data for each day of the week (average across 30 days, 24 hours)
+const hourlyDataByDay: Record<string, number[]> = {
+  T2: [120, 80, 45, 30, 25, 40, 180, 520, 890, 1100, 1250, 1380, 1200, 1050, 950, 1020, 1180, 1300, 980, 720, 540, 380, 250, 160],
+  T3: [140, 90, 50, 35, 28, 50, 200, 580, 950, 1180, 1350, 1480, 1280, 1120, 1000, 1080, 1250, 1200, 1020, 780, 580, 400, 280, 180],
+  T4: [110, 70, 40, 28, 22, 35, 160, 480, 820, 1020, 1150, 1250, 1100, 980, 880, 960, 1100, 1080, 900, 680, 500, 350, 230, 140],
+  T5: [150, 95, 55, 38, 30, 55, 220, 600, 980, 1220, 1400, 1520, 1350, 1180, 1050, 1150, 1380, 1650, 1280, 920, 680, 480, 300, 190],
+  T6: [130, 85, 48, 32, 26, 45, 190, 550, 920, 1150, 1320, 1450, 1280, 1100, 1020, 1100, 1300, 1250, 1050, 800, 600, 420, 270, 170],
+  T7: [60, 40, 25, 18, 15, 20, 50, 120, 280, 420, 480, 550, 480, 420, 350, 400, 480, 420, 320, 220, 150, 90, 60, 40],
+  CN: [50, 35, 20, 15, 12, 18, 40, 100, 240, 360, 420, 480, 430, 380, 320, 350, 420, 380, 280, 200, 130, 80, 50, 35],
 };
 
 const endpoints = [
@@ -104,7 +101,44 @@ const httpErrors = [
   { code: "500", label: "Server Error", count: 16, pct: "0.01%", color: "bg-destructive", barPct: 2 },
 ];
 
+const lineColors = [
+  "hsl(var(--info))",
+  "hsl(var(--success))",
+  "hsl(var(--warning))",
+  "hsl(var(--destructive))",
+  "hsl(210, 70%, 50%)",
+  "hsl(280, 60%, 55%)",
+  "hsl(340, 60%, 50%)",
+];
+
 const BuyerAnalytics = () => {
+  const [dateRange, setDateRange] = useState<{ from?: Date; to?: Date }>({});
+  const [calendarOpen, setCalendarOpen] = useState(false);
+
+  const formatDateRange = () => {
+    if (dateRange.from && dateRange.to) {
+      const f = dateRange.from.toLocaleDateString("vi-VN");
+      const t = dateRange.to.toLocaleDateString("vi-VN");
+      return `${f} - ${t}`;
+    }
+    return "Chọn khoảng thời gian";
+  };
+
+  // Build SVG path for a day's data
+  const buildLinePath = (data: number[]) => {
+    const maxVal = 1700;
+    const h = 120;
+    const w = 600;
+    const stepX = w / 23;
+    return data
+      .map((v, i) => {
+        const x = i * stepX;
+        const y = h - (v / maxVal) * (h - 10);
+        return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+      })
+      .join(" ");
+  };
+
   return (
     <div className="flex min-h-screen bg-muted/30">
       <BuyerSidebar />
@@ -117,14 +151,26 @@ const BuyerAnalytics = () => {
               <h1 className="text-2xl font-bold text-foreground">Phân tích khai thác dữ liệu</h1>
               <p className="text-muted-foreground text-sm">Insights sâu về lưu lượng API, hiệu suất và chi phí theo dịch vụ</p>
             </div>
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" onClick={() => toast.info("Chọn khoảng thời gian")}>
-                <Calendar className="w-4 h-4 mr-1" /> 30 ngày qua
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => toast.success("Đang xuất CSV...")}>
-                <Download className="w-4 h-4 mr-1" /> Xuất CSV
-              </Button>
-            </div>
+            <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
+              <PopoverTrigger asChild>
+                <Button variant="outline" size="sm">
+                  <Calendar className="w-4 h-4 mr-1" /> {formatDateRange()}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="end">
+                <CalendarComponent
+                  mode="range"
+                  selected={dateRange.from && dateRange.to ? { from: dateRange.from, to: dateRange.to } : undefined}
+                  onSelect={(range) => {
+                    if (range) {
+                      setDateRange({ from: range.from, to: range.to });
+                      if (range.from && range.to) setCalendarOpen(false);
+                    }
+                  }}
+                  numberOfMonths={2}
+                />
+              </PopoverContent>
+            </Popover>
           </div>
 
           {/* Stat Cards */}
@@ -151,70 +197,52 @@ const BuyerAnalytics = () => {
             ))}
           </div>
 
-          {/* Heatmap + Endpoint Distribution */}
+          {/* Line Chart + Endpoint Distribution */}
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
-            {/* Heatmap */}
             <Card className="xl:col-span-2">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <div>
                     <CardTitle className="text-lg">Lưu lượng API theo giờ</CardTitle>
-                    <CardDescription>Biểu đồ 30 ngày gần nhất · Peak: 15.600 calls/ngày</CardDescription>
+                    <CardDescription>Biểu đồ đường T2-CN · 30 ngày gần nhất · Peak: 15.600 calls/ngày</CardDescription>
                   </div>
                   <Badge variant="outline" className="text-info border-info/30 bg-info/10">Realtime</Badge>
                 </div>
               </CardHeader>
               <CardContent>
-                {/* Line chart overlay */}
-                <div className="mb-4 relative h-16">
-                  <svg viewBox="0 0 300 50" className="w-full h-full" preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="hsl(var(--info))" stopOpacity="0.15" />
-                        <stop offset="100%" stopColor="hsl(var(--info))" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M0,40 L12,38 L24,36 L36,34 L48,33 L60,31 L72,30 L84,28 L96,27 L108,26 L120,25 L132,24 L144,23 L156,22 L168,21 L180,19 L192,18 L204,16 L216,15 L228,13 L240,11 L252,10 L264,8 L276,6 L288,4 L300,2 L300,50 L0,50 Z"
-                      fill="url(#areaGrad)"
-                    />
-                    <path
-                      d="M0,40 L12,38 L24,36 L36,34 L48,33 L60,31 L72,30 L84,28 L96,27 L108,26 L120,25 L132,24 L144,23 L156,22 L168,21 L180,19 L192,18 L204,16 L216,15 L228,13 L240,11 L252,10 L264,8 L276,6 L288,4 L300,2"
-                      fill="none"
-                      stroke="hsl(var(--info))"
-                      strokeWidth="1.5"
-                    />
+                {/* Multi-line chart */}
+                <div className="relative h-48">
+                  <svg viewBox="0 0 600 120" className="w-full h-full" preserveAspectRatio="none">
+                    {dayLabels.map((day, i) => (
+                      <path
+                        key={day}
+                        d={buildLinePath(hourlyDataByDay[day])}
+                        fill="none"
+                        stroke={lineColors[i]}
+                        strokeWidth="1.5"
+                        strokeOpacity={i < 5 ? 0.9 : 0.5}
+                      />
+                    ))}
                   </svg>
                 </div>
-
-                {/* Heatmap grid */}
-                <div className="space-y-1">
-                  {heatmapData.map((row, ri) => (
-                    <div key={ri} className="flex items-center gap-1">
-                      <span className="text-[10px] text-muted-foreground w-6 shrink-0">{dayLabels[ri]}</span>
-                      {row.map((v, ci) => (
-                        <div
-                          key={ci}
-                          className={`flex-1 h-6 rounded-sm ${getHeatColor(v)} transition-colors`}
-                          title={`${dayLabels[ri]} ${ci}:00 - ${v * 1000} calls`}
-                        />
-                      ))}
+                {/* Legend */}
+                <div className="flex items-center gap-4 mt-3 flex-wrap">
+                  {dayLabels.map((day, i) => (
+                    <div key={day} className="flex items-center gap-1.5">
+                      <div className="w-3 h-0.5 rounded" style={{ backgroundColor: lineColors[i] }} />
+                      <span className="text-[11px] text-muted-foreground">{day}</span>
                     </div>
                   ))}
-                  {/* Hour labels */}
-                  <div className="flex items-center gap-1 mt-1">
-                    <span className="w-6 shrink-0" />
-                    {Array.from({ length: 24 }, (_, i) => (
-                      <span key={i} className="flex-1 text-[9px] text-muted-foreground text-center">
-                        {i % 4 === 0 ? `${String(i).padStart(2, "0")}:00` : ""}
-                      </span>
-                    ))}
-                  </div>
+                </div>
+                {/* Hour labels */}
+                <div className="flex justify-between mt-2">
+                  {[0, 4, 8, 12, 16, 20, 23].map((h) => (
+                    <span key={h} className="text-[10px] text-muted-foreground">{String(h).padStart(2, "0")}:00</span>
+                  ))}
                 </div>
               </CardContent>
             </Card>
 
-            {/* Endpoint Distribution */}
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg">Phân bố theo endpoint</CardTitle>
@@ -241,7 +269,6 @@ const BuyerAnalytics = () => {
 
           {/* Latency + HTTP Errors */}
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-            {/* Latency by service */}
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg">Độ trễ theo dịch vụ (p95)</CardTitle>
@@ -267,7 +294,6 @@ const BuyerAnalytics = () => {
               </CardContent>
             </Card>
 
-            {/* HTTP Error Distribution */}
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg">Phân bổ lỗi HTTP</CardTitle>
