@@ -91,9 +91,6 @@ const BuyerSubscriptionDetail = () => {
               <Button variant="outline" size="sm" onClick={() => navigate(`/buyer/subscriptions/${svc.id}/settings`)}>
                 <Settings className="h-4 w-4 mr-1" /> Cài đặt
               </Button>
-              <Button variant="outline" size="sm">
-                <ExternalLink className="h-4 w-4 mr-1" /> API Docs
-              </Button>
             </div>
           </div>
 
