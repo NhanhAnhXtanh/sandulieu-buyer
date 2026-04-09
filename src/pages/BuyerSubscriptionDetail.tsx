@@ -5,69 +5,35 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import {
-  ArrowLeft,
-  Database,
-  CheckCircle2,
-  Clock,
-  Zap,
-  DollarSign,
-  Copy,
-  ExternalLink,
-  Settings,
-  RotateCcw,
-  FileText,
-  Shield,
-  Activity,
-  AlertTriangle,
+  ArrowLeft, Database, CheckCircle2, Clock, Zap, DollarSign, Copy,
+  ExternalLink, Settings, RotateCcw, FileText, Shield, Activity, Star,
 } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { getServiceById } from "@/data/services";
 
-const subscriptionData: Record<string, any> = {
+const subscriptionMeta: Record<string, any> = {
   "DV-DC-001": {
-    id: "DV-DC-001",
-    name: "Xác thực định danh VNeID",
-    provider: "Cục Cảnh sát QLHC về TTXH",
-    description: "Dịch vụ xác thực định danh công dân qua hệ thống VNeID, hỗ trợ eKYC, xác minh CCCD và đối chiếu khuôn mặt theo chuẩn quốc gia.",
-    status: "Hoạt động",
-    plan: "Doanh nghiệp",
-    autoRenew: true,
-    quota: { used: 82400, total: 100000 },
-    calls30d: "248.512",
-    callsTrend: "+12%",
-    price: "18.000.000 đ",
-    pricePeriod: "12 tháng",
-    startDate: "15/08/2025",
-    expiry: "15/08/2026",
-    endpoint: "https://api.sandulieu.vn/v1/vneid/verify",
-    version: "v2.1.4",
-    sla: "99.9%",
-    avgLatency: "120ms",
-    errorRate: "0.02%",
+    status: "Hoạt động", plan: "Doanh nghiệp", autoRenew: true,
+    quota: { used: 82400, total: 100000 }, calls30d: "248.512", callsTrend: "+12%",
+    price: "18.000.000 đ", pricePeriod: "12 tháng",
+    startDate: "15/08/2025", expiry: "15/08/2026",
+    endpoint: "https://api.sandulieu.vn/v1/vneid/verify", version: "v2.1.4",
+    sla: "99.9%", avgLatency: "120ms", errorRate: "0.02%",
+    contractId: "HD-2025-DV-DC-001",
   },
 };
 
-const defaultSub = {
-  id: "DV-DC-001",
-  name: "Xác thực định danh VNeID",
-  provider: "Cục Cảnh sát QLHC về TTXH",
-  description: "Dịch vụ xác thực định danh công dân qua hệ thống VNeID.",
-  status: "Hoạt động",
-  plan: "Doanh nghiệp",
-  autoRenew: true,
-  quota: { used: 82400, total: 100000 },
-  calls30d: "248.512",
-  callsTrend: "+12%",
-  price: "18.000.000 đ",
-  pricePeriod: "12 tháng",
-  startDate: "15/08/2025",
-  expiry: "15/08/2026",
-  endpoint: "https://api.sandulieu.vn/v1/vneid/verify",
-  version: "v2.1.4",
-  sla: "99.9%",
-  avgLatency: "120ms",
-  errorRate: "0.02%",
+const defaultMeta = {
+  status: "Hoạt động", plan: "Tiêu chuẩn", autoRenew: true,
+  quota: { used: 5000, total: 50000 }, calls30d: "12.500", callsTrend: "+8%",
+  price: "9.500.000 đ", pricePeriod: "12 tháng",
+  startDate: "01/01/2026", expiry: "01/01/2027",
+  endpoint: "https://api.sandulieu.vn/v1/service", version: "v1.0.0",
+  sla: "99.5%", avgLatency: "200ms", errorRate: "0.05%",
+  contractId: "HD-2026-DEFAULT",
 };
 
 const callLogs = [
@@ -82,7 +48,10 @@ const callLogs = [
 const BuyerSubscriptionDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const sub = subscriptionData[id || ""] || defaultSub;
+  const meta = subscriptionMeta[id || ""] || { ...defaultMeta, contractId: `HD-2026-${id}` };
+  const svc = getServiceById(id || "");
+  const hasApi = svc.formats.includes("API");
+  const hasFileOrDb = svc.formats.includes("File") || svc.formats.includes("DB");
 
   return (
     <div className="flex min-h-screen bg-muted/30">
@@ -93,11 +62,10 @@ const BuyerSubscriptionDetail = () => {
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 mb-6">
             <Button variant="ghost" size="sm" onClick={() => navigate("/buyer/subscriptions")}>
-              <ArrowLeft className="h-4 w-4 mr-1" />
-              Dịch vụ đã đăng ký
+              <ArrowLeft className="h-4 w-4 mr-1" /> Dịch vụ đã đăng ký
             </Button>
             <span className="text-muted-foreground">/</span>
-            <span className="text-sm text-muted-foreground">{sub.id}</span>
+            <span className="text-sm text-muted-foreground">{svc.id}</span>
           </div>
 
           {/* Header */}
@@ -108,68 +76,68 @@ const BuyerSubscriptionDetail = () => {
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <h1 className="text-xl font-bold text-foreground">{sub.name}</h1>
-                  <Badge className="bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] border-[hsl(var(--success))]/30">
-                    {sub.status}
-                  </Badge>
-                  <Badge variant="default">{sub.plan}</Badge>
-                  {sub.autoRenew && (
-                    <Badge variant="outline" className="bg-[hsl(var(--info))]/10 text-[hsl(var(--info))] border-[hsl(var(--info))]/30">
-                      Tự động gia hạn
-                    </Badge>
+                  <h1 className="text-xl font-bold text-foreground">{svc.name}</h1>
+                  <Badge className="bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] border-[hsl(var(--success))]/30">{meta.status}</Badge>
+                  <Badge variant="default">{meta.plan}</Badge>
+                  {meta.autoRenew && (
+                    <Badge variant="outline" className="bg-[hsl(var(--info))]/10 text-[hsl(var(--info))] border-[hsl(var(--info))]/30">Tự động gia hạn</Badge>
                   )}
                 </div>
-                <p className="text-sm text-muted-foreground">{sub.provider}</p>
-                <p className="text-sm text-muted-foreground mt-1">{sub.description}</p>
+                <p className="text-sm text-muted-foreground">{svc.provider}</p>
+                <p className="text-sm text-muted-foreground mt-1">{svc.description}</p>
               </div>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={() => navigate(`/buyer/subscriptions/${sub.id}/settings`)}>
-                <Settings className="h-4 w-4 mr-1" />
-                Cài đặt
+              <Button variant="outline" size="sm" onClick={() => navigate(`/buyer/subscriptions/${svc.id}/settings`)}>
+                <Settings className="h-4 w-4 mr-1" /> Cài đặt
               </Button>
               <Button variant="outline" size="sm">
-                <ExternalLink className="h-4 w-4 mr-1" />
-                API Docs
+                <ExternalLink className="h-4 w-4 mr-1" /> API Docs
               </Button>
             </div>
           </div>
 
-          {/* Stat Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          {/* Subscription Stat Cards */}
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
             <Card className="p-4">
               <div className="flex items-center justify-between">
                 <p className="text-xs text-muted-foreground">Hạn mức tháng</p>
                 <Zap className="h-4 w-4 text-[hsl(var(--info))]" />
               </div>
               <p className="text-lg font-bold text-foreground mt-1">
-                {sub.quota.used.toLocaleString("vi-VN")} <span className="text-sm text-muted-foreground font-normal">/ {sub.quota.total.toLocaleString("vi-VN")}</span>
+                {meta.quota.used.toLocaleString("vi-VN")} <span className="text-sm text-muted-foreground font-normal">/ {meta.quota.total.toLocaleString("vi-VN")}</span>
               </p>
-              <Progress value={(sub.quota.used / sub.quota.total) * 100} className="h-1.5 mt-2" />
+              <Progress value={(meta.quota.used / meta.quota.total) * 100} className="h-1.5 mt-2" />
             </Card>
             <Card className="p-4">
               <div className="flex items-center justify-between">
                 <p className="text-xs text-muted-foreground">Lượt gọi 30 ngày</p>
                 <Activity className="h-4 w-4 text-[hsl(var(--success))]" />
               </div>
-              <p className="text-lg font-bold text-foreground mt-1">{sub.calls30d}</p>
-              <p className="text-xs text-[hsl(var(--success))] mt-1">↑ {sub.callsTrend} so với tháng trước</p>
+              <p className="text-lg font-bold text-foreground mt-1">{meta.calls30d}</p>
+              <p className="text-xs text-[hsl(var(--success))] mt-1">↑ {meta.callsTrend} so với tháng trước</p>
             </Card>
             <Card className="p-4">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-muted-foreground">Chi phí gói</p>
-                <DollarSign className="h-4 w-4 text-foreground" />
+                <p className="text-xs text-muted-foreground">Bắt đầu</p>
+                <Clock className="h-4 w-4 text-muted-foreground" />
               </div>
-              <p className="text-lg font-bold text-foreground mt-1">{sub.price}</p>
-              <p className="text-xs text-muted-foreground mt-1">{sub.pricePeriod}</p>
+              <p className="text-lg font-bold text-foreground mt-1">{meta.startDate}</p>
             </Card>
             <Card className="p-4">
               <div className="flex items-center justify-between">
                 <p className="text-xs text-muted-foreground">Hết hạn</p>
                 <Clock className="h-4 w-4 text-[hsl(var(--warning))]" />
               </div>
-              <p className="text-lg font-bold text-foreground mt-1">{sub.expiry}</p>
-              <p className="text-xs text-muted-foreground mt-1">Bắt đầu: {sub.startDate}</p>
+              <p className="text-lg font-bold text-foreground mt-1">{meta.expiry}</p>
+            </Card>
+            <Card className="p-4">
+              <div className="flex items-center justify-between">
+                <p className="text-xs text-muted-foreground">Phí dịch vụ</p>
+                <DollarSign className="h-4 w-4 text-foreground" />
+              </div>
+              <p className="text-lg font-bold text-foreground mt-1">{meta.price}</p>
+              <p className="text-xs text-muted-foreground mt-1">{meta.pricePeriod}</p>
             </Card>
           </div>
 
@@ -177,75 +145,144 @@ const BuyerSubscriptionDetail = () => {
           <Tabs defaultValue="overview" className="space-y-4">
             <TabsList>
               <TabsTrigger value="overview">Tổng quan</TabsTrigger>
-              <TabsTrigger value="logs">Nhật ký gọi API</TabsTrigger>
+              <TabsTrigger value="product">Thông tin sản phẩm</TabsTrigger>
+              {hasApi && <TabsTrigger value="logs">Nhật ký gọi API</TabsTrigger>}
               <TabsTrigger value="billing">Thanh toán</TabsTrigger>
             </TabsList>
 
+            {/* Overview Tab */}
             <TabsContent value="overview" className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* API Info */}
-                <Card className="p-5">
-                  <h3 className="font-semibold text-foreground mb-4">Thông tin API</h3>
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Endpoint</span>
-                      <div className="flex items-center gap-2">
-                        <code className="text-xs bg-muted px-2 py-1 rounded font-mono">{sub.endpoint}</code>
-                        <Button variant="ghost" size="icon" className="h-6 w-6">
-                          <Copy className="h-3 w-3" />
-                        </Button>
+              {/* Trạng thái sản phẩm */}
+              <Card className="p-5">
+                <h3 className="font-semibold text-foreground mb-4">Trạng thái sản phẩm</h3>
+                <div className="space-y-3">
+                  {[
+                    { label: "Trạng thái", value: svc.status, highlight: true },
+                    { label: "Ngày đăng", value: svc.ngayDang },
+                    { label: "Cập nhật lần cuối", value: svc.capNhatLanCuoi },
+                    { label: "Tần suất cập nhật", value: svc.tanSuatCapNhat },
+                    { label: "Số bản ghi", value: svc.soBanGhi },
+                  ].map((row) => (
+                    <div key={row.label} className="flex items-center justify-between py-1 border-b border-border last:border-0">
+                      <span className="text-sm text-muted-foreground">{row.label}</span>
+                      <span className={`text-sm font-medium ${row.highlight ? "text-success" : "text-foreground"}`}>
+                        {row.highlight && "● "}{row.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+
+              {/* Thông tin chung */}
+              <Card className="p-5">
+                <h3 className="font-semibold text-foreground mb-4">Thông tin sản phẩm</h3>
+                <div className="grid grid-cols-4 gap-4 mb-4">
+                  <div>
+                    <p className="text-xs text-muted-foreground">Lĩnh vực</p>
+                    <p className="text-sm font-semibold text-foreground">{svc.linhVuc}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Danh mục</p>
+                    <p className="text-sm font-semibold text-foreground">{svc.danhMuc}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Tag</p>
+                    <div className="flex gap-1 mt-0.5 flex-wrap">
+                      {svc.tags.map((t) => (
+                        <Badge key={t} variant="outline" className="text-xs">{t}</Badge>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Giá</p>
+                    <p className="text-sm font-bold text-primary">
+                      {svc.price}
+                      {svc.priceUnit && <span className="text-xs font-normal text-muted-foreground ml-1">({svc.priceUnit})</span>}
+                    </p>
+                  </div>
+                </div>
+                <Separator className="my-4" />
+                <div className="mb-4">
+                  <p className="text-sm font-semibold text-foreground mb-1">Tổng quan</p>
+                  <p className="text-sm text-muted-foreground">{svc.description}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-foreground mb-2">Nội dung bộ dữ liệu</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {svc.noiDung.map((item) => (
+                      <div key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
+                        {item}
                       </div>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Phiên bản</span>
-                      <Badge variant="secondary">{sub.version}</Badge>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Mã dịch vụ</span>
-                      <code className="text-xs bg-muted px-2 py-1 rounded font-mono">{sub.id}</code>
-                    </div>
+                    ))}
                   </div>
-                </Card>
+                </div>
+              </Card>
 
-                {/* Performance */}
+              {/* Chất lượng */}
+              <Card className="p-5">
+                <h3 className="font-semibold text-foreground mb-1">Chất lượng dữ liệu</h3>
+                <p className="text-sm text-muted-foreground mb-4">Điểm tổng: {svc.qualityScore}/100</p>
+                <div className="grid grid-cols-2 gap-x-8 gap-y-3">
+                  {svc.qualityDetails.map((q) => (
+                    <div key={q.label} className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-muted-foreground">{q.label}</span>
+                        <span className="text-sm font-bold text-foreground">{q.score}/100</span>
+                      </div>
+                      <Progress value={q.score} className="h-2" />
+                    </div>
+                  ))}
+                </div>
+              </Card>
+
+              {/* Đánh giá */}
+              {svc.reviews.length > 0 && (
                 <Card className="p-5">
-                  <h3 className="font-semibold text-foreground mb-4">Hiệu suất</h3>
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">SLA cam kết</span>
-                      <span className="text-sm font-semibold text-[hsl(var(--success))]">{sub.sla}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Độ trễ trung bình</span>
-                      <span className="text-sm font-semibold text-foreground">{sub.avgLatency}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Tỷ lệ lỗi</span>
-                      <span className="text-sm font-semibold text-foreground">{sub.errorRate}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Uptime 30 ngày</span>
-                      <span className="text-sm font-semibold text-[hsl(var(--success))]">99.97%</span>
-                    </div>
+                  <h3 className="font-semibold text-foreground mb-1">Đánh giá sản phẩm</h3>
+                  <p className="text-sm text-muted-foreground mb-4">{svc.reviews.length} đánh giá · Trung bình {svc.rating}/5</p>
+                  <div className="space-y-4">
+                    {svc.reviews.map((review, i) => (
+                      <div key={i} className="flex items-start gap-3 py-3 border-b border-border last:border-0">
+                        <div className="w-9 h-9 rounded-full bg-muted flex items-center justify-center shrink-0">
+                          <span className="text-sm font-bold text-foreground">{review.name.charAt(0)}</span>
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="text-sm font-semibold text-foreground">{review.name}</p>
+                              <p className="text-xs text-muted-foreground">{review.org}</p>
+                            </div>
+                            <span className="text-xs text-muted-foreground">{review.date}</span>
+                          </div>
+                          <div className="flex gap-0.5 my-1">
+                            {Array.from({ length: 5 }, (_, j) => (
+                              <Star key={j} className={`w-3.5 h-3.5 ${j < review.rating ? "text-warning fill-warning" : "text-muted"}`} />
+                            ))}
+                          </div>
+                          <p className="text-sm text-muted-foreground">{review.comment}</p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </Card>
-              </div>
+              )}
 
-              {/* Contract Info */}
+              {/* Hợp đồng */}
               <Card className="p-5">
                 <h3 className="font-semibold text-foreground mb-4">Thông tin hợp đồng</h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   <div>
                     <p className="text-xs text-muted-foreground">Mã hợp đồng</p>
-                    <p className="text-sm font-semibold text-foreground mt-1">HD-2025-{sub.id}</p>
+                    <p className="text-sm font-semibold text-foreground mt-1">{meta.contractId}</p>
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Ngày ký</p>
-                    <p className="text-sm font-semibold text-foreground mt-1">{sub.startDate}</p>
+                    <p className="text-sm font-semibold text-foreground mt-1">{meta.startDate}</p>
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Ngày hết hạn</p>
-                    <p className="text-sm font-semibold text-foreground mt-1">{sub.expiry}</p>
+                    <p className="text-sm font-semibold text-foreground mt-1">{meta.expiry}</p>
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Trạng thái</p>
@@ -256,8 +293,7 @@ const BuyerSubscriptionDetail = () => {
                   <Dialog>
                     <DialogTrigger asChild>
                       <Button variant="outline" size="sm">
-                        <FileText className="h-4 w-4 mr-1" />
-                        Xem hợp đồng
+                        <FileText className="h-4 w-4 mr-1" /> Xem hợp đồng
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
@@ -266,30 +302,30 @@ const BuyerSubscriptionDetail = () => {
                       </DialogHeader>
                       <div className="space-y-4 text-sm text-foreground">
                         <div className="grid grid-cols-2 gap-3 p-4 bg-muted/50 rounded-lg">
-                          <div><span className="text-muted-foreground">Mã hợp đồng:</span> <span className="font-semibold">HD-2025-{sub.id}</span></div>
-                          <div><span className="text-muted-foreground">Ngày ký:</span> <span className="font-semibold">{sub.startDate}</span></div>
-                          <div><span className="text-muted-foreground">Ngày hết hạn:</span> <span className="font-semibold">{sub.expiry}</span></div>
-                          <div><span className="text-muted-foreground">Bên cung cấp:</span> <span className="font-semibold">{sub.provider}</span></div>
+                          <div><span className="text-muted-foreground">Mã hợp đồng:</span> <span className="font-semibold">{meta.contractId}</span></div>
+                          <div><span className="text-muted-foreground">Ngày ký:</span> <span className="font-semibold">{meta.startDate}</span></div>
+                          <div><span className="text-muted-foreground">Ngày hết hạn:</span> <span className="font-semibold">{meta.expiry}</span></div>
+                          <div><span className="text-muted-foreground">Bên cung cấp:</span> <span className="font-semibold">{svc.provider}</span></div>
                         </div>
                         <div>
                           <h4 className="font-semibold mb-2">Điều 1: Phạm vi dịch vụ</h4>
-                          <p className="text-muted-foreground">Bên cung cấp cam kết cung cấp dịch vụ "{sub.name}" với đầy đủ các tính năng theo gói {sub.plan} bao gồm: truy cập API, hỗ trợ kỹ thuật, và bảo trì hệ thống theo tiêu chuẩn SLA {sub.sla}.</p>
+                          <p className="text-muted-foreground">Bên cung cấp cam kết cung cấp dịch vụ "{svc.name}" với đầy đủ các tính năng theo gói {meta.plan}.</p>
                         </div>
                         <div>
                           <h4 className="font-semibold mb-2">Điều 2: Hạn mức sử dụng</h4>
-                          <p className="text-muted-foreground">Hạn mức sử dụng tối đa: {sub.quota.total.toLocaleString("vi-VN")} lượt gọi/tháng. Khi vượt quá hạn mức, dịch vụ sẽ bị tạm ngưng cho đến khi bắt đầu chu kỳ mới hoặc bên sử dụng nâng cấp gói dịch vụ.</p>
+                          <p className="text-muted-foreground">Hạn mức sử dụng tối đa: {meta.quota.total.toLocaleString("vi-VN")} lượt gọi/tháng.</p>
                         </div>
                         <div>
                           <h4 className="font-semibold mb-2">Điều 3: Chi phí và thanh toán</h4>
-                          <p className="text-muted-foreground">Phí dịch vụ: {sub.price} / {sub.pricePeriod}. Thanh toán được thực hiện trước khi bắt đầu chu kỳ sử dụng. Hỗ trợ các phương thức: chuyển khoản ngân hàng, ví điện tử, và thanh toán theo hợp đồng.</p>
+                          <p className="text-muted-foreground">Phí dịch vụ: {meta.price} / {meta.pricePeriod}.</p>
                         </div>
                         <div>
                           <h4 className="font-semibold mb-2">Điều 4: Cam kết chất lượng dịch vụ (SLA)</h4>
-                          <p className="text-muted-foreground">Bên cung cấp cam kết uptime tối thiểu {sub.sla}, độ trễ trung bình không vượt quá {sub.avgLatency}. Trong trường hợp vi phạm SLA, bên sử dụng được bồi thường theo tỷ lệ thời gian gián đoạn.</p>
+                          <p className="text-muted-foreground">Bên cung cấp cam kết uptime tối thiểu {meta.sla}, độ trễ trung bình không vượt quá {meta.avgLatency}.</p>
                         </div>
                         <div>
                           <h4 className="font-semibold mb-2">Điều 5: Chấm dứt hợp đồng</h4>
-                          <p className="text-muted-foreground">Hai bên có quyền chấm dứt hợp đồng trước thời hạn với thông báo trước 30 ngày. Phí dịch vụ không được hoàn trả cho thời gian đã sử dụng.</p>
+                          <p className="text-muted-foreground">Hai bên có quyền chấm dứt hợp đồng trước thời hạn với thông báo trước 30 ngày.</p>
                         </div>
                       </div>
                     </DialogContent>
@@ -297,8 +333,7 @@ const BuyerSubscriptionDetail = () => {
                   <Dialog>
                     <DialogTrigger asChild>
                       <Button variant="outline" size="sm">
-                        <Shield className="h-4 w-4 mr-1" />
-                        Chính sách bảo mật
+                        <Shield className="h-4 w-4 mr-1" /> Chính sách bảo mật
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
@@ -309,33 +344,12 @@ const BuyerSubscriptionDetail = () => {
                         <Card className="p-4 bg-[hsl(var(--info))]/5 border-[hsl(var(--info))]/20">
                           <div className="flex items-start gap-2">
                             <Shield className="h-4 w-4 text-[hsl(var(--info))] mt-0.5 flex-shrink-0" />
-                            <p className="text-xs text-muted-foreground">Chính sách này tuân thủ Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân và các quy định pháp luật hiện hành.</p>
+                            <p className="text-xs text-muted-foreground">Chính sách tuân thủ Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</p>
                           </div>
                         </Card>
-                        <div>
-                          <h4 className="font-semibold mb-2">1. Thu thập dữ liệu</h4>
-                          <p className="text-muted-foreground">Dịch vụ chỉ thu thập các dữ liệu cần thiết cho việc xác thực và xử lý yêu cầu API. Không thu thập dữ liệu ngoài phạm vi đã cam kết trong hợp đồng.</p>
-                        </div>
-                        <div>
-                          <h4 className="font-semibold mb-2">2. Mã hóa và bảo vệ</h4>
-                          <p className="text-muted-foreground">Toàn bộ dữ liệu được mã hóa end-to-end (AES-256) trong quá trình truyền tải và lưu trữ. Hệ thống đạt chuẩn ISO 27001 và tuân thủ quy chuẩn an toàn thông tin quốc gia.</p>
-                        </div>
-                        <div>
-                          <h4 className="font-semibold mb-2">3. Quyền truy cập</h4>
-                          <p className="text-muted-foreground">Chỉ các nhân sự được ủy quyền mới có quyền truy cập dữ liệu. Mọi truy cập đều được ghi log và kiểm toán định kỳ.</p>
-                        </div>
-                        <div>
-                          <h4 className="font-semibold mb-2">4. Lưu trữ và xóa dữ liệu</h4>
-                          <p className="text-muted-foreground">Dữ liệu được lưu trữ tối đa 12 tháng kể từ ngày xử lý. Sau khi hết hạn hợp đồng, toàn bộ dữ liệu sẽ được xóa vĩnh viễn trong vòng 30 ngày.</p>
-                        </div>
-                        <div>
-                          <h4 className="font-semibold mb-2">5. Quyền của chủ thể dữ liệu</h4>
-                          <p className="text-muted-foreground">Chủ thể dữ liệu có quyền: yêu cầu truy cập, chỉnh sửa, xóa dữ liệu cá nhân; rút lại đồng ý; khiếu nại về việc xử lý dữ liệu.</p>
-                        </div>
-                        <div>
-                          <h4 className="font-semibold mb-2">6. Báo cáo sự cố</h4>
-                          <p className="text-muted-foreground">Trong trường hợp xảy ra sự cố bảo mật, bên cung cấp cam kết thông báo cho bên sử dụng trong vòng 72 giờ và phối hợp xử lý theo quy định pháp luật.</p>
-                        </div>
+                        <div><h4 className="font-semibold mb-2">1. Thu thập dữ liệu</h4><p className="text-muted-foreground">Chỉ thu thập dữ liệu cần thiết cho việc xác thực và xử lý yêu cầu API.</p></div>
+                        <div><h4 className="font-semibold mb-2">2. Mã hóa và bảo vệ</h4><p className="text-muted-foreground">Dữ liệu mã hóa end-to-end (AES-256), đạt chuẩn ISO 27001.</p></div>
+                        <div><h4 className="font-semibold mb-2">3. Quyền truy cập</h4><p className="text-muted-foreground">Chỉ nhân sự được ủy quyền có quyền truy cập dữ liệu.</p></div>
                       </div>
                     </DialogContent>
                   </Dialog>
@@ -343,54 +357,134 @@ const BuyerSubscriptionDetail = () => {
               </Card>
             </TabsContent>
 
-            <TabsContent value="logs">
+            {/* Product Info Tab */}
+            <TabsContent value="product" className="space-y-4">
               <Card className="p-5">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-semibold text-foreground">Nhật ký gọi API gần đây</h3>
-                  <Button variant="outline" size="sm">
-                    <RotateCcw className="h-4 w-4 mr-1" />
-                    Làm mới
-                  </Button>
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b border-border">
-                        <th className="text-left py-2 text-muted-foreground font-medium">Thời gian</th>
-                        <th className="text-left py-2 text-muted-foreground font-medium">Method</th>
-                        <th className="text-left py-2 text-muted-foreground font-medium">Endpoint</th>
-                        <th className="text-left py-2 text-muted-foreground font-medium">Status</th>
-                        <th className="text-left py-2 text-muted-foreground font-medium">Latency</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {callLogs.map((log, i) => (
-                        <tr key={i} className="border-b border-border/50">
-                          <td className="py-2 font-mono text-xs">{log.time}</td>
-                          <td className="py-2">
-                            <Badge variant="outline" className="text-xs">{log.method}</Badge>
-                          </td>
-                          <td className="py-2 font-mono text-xs">{log.endpoint}</td>
-                          <td className="py-2">
-                            <Badge className={log.status === 200 ? "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))]" : "bg-[hsl(var(--warning))]/10 text-[hsl(var(--warning))]"}>
-                              {log.status}
-                            </Badge>
-                          </td>
-                          <td className="py-2 text-xs">{log.latency}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                <h3 className="font-semibold text-foreground mb-4">Thông tin sản phẩm</h3>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between py-1 border-b border-border">
+                    <span className="text-sm text-muted-foreground">Định dạng</span>
+                    <div className="flex gap-1">
+                      {svc.formats.map(f => <Badge key={f} variant="outline" className="text-xs">{f}</Badge>)}
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between py-1 border-b border-border">
+                    <span className="text-sm text-muted-foreground">Tổng bản ghi</span>
+                    <span className="text-sm font-medium text-foreground">{svc.soBanGhi}</span>
+                  </div>
+                  {hasApi && (
+                    <div className="flex items-center justify-between py-1 border-b border-border">
+                      <span className="text-sm text-muted-foreground">API Endpoint</span>
+                      <div className="flex items-center gap-2">
+                        <code className="text-xs bg-muted px-2 py-1 rounded font-mono">{meta.endpoint}</code>
+                        <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => navigator.clipboard.writeText(meta.endpoint)}>
+                          <Copy className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                  <div className="flex items-center justify-between py-1 border-b border-border">
+                    <span className="text-sm text-muted-foreground">Data Dictionary</span>
+                    <Button variant="link" size="sm" className="text-xs h-auto p-0">Tải về</Button>
+                  </div>
+                  <div className="flex items-center justify-between py-1 border-b border-border">
+                    <span className="text-sm text-muted-foreground">Format bàn giao</span>
+                    <span className="text-sm font-medium text-foreground">{hasApi ? "JSON / REST API" : "CSV / Excel"}</span>
+                  </div>
+                  {hasFileOrDb && (
+                    <>
+                      <div className="flex items-center justify-between py-1 border-b border-border">
+                        <span className="text-sm text-muted-foreground">Schema định nghĩa</span>
+                        <Button variant="link" size="sm" className="text-xs h-auto p-0">Xem schema</Button>
+                      </div>
+                      <div className="flex items-center justify-between py-1 border-b border-border">
+                        <span className="text-sm text-muted-foreground">File dữ liệu mẫu</span>
+                        <Button variant="link" size="sm" className="text-xs h-auto p-0">Tải mẫu</Button>
+                      </div>
+                    </>
+                  )}
                 </div>
               </Card>
+
+              {/* Performance */}
+              {hasApi && (
+                <Card className="p-5">
+                  <h3 className="font-semibold text-foreground mb-4">Hiệu suất API</h3>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">SLA cam kết</span>
+                      <span className="text-sm font-semibold text-[hsl(var(--success))]">{meta.sla}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">Độ trễ trung bình</span>
+                      <span className="text-sm font-semibold text-foreground">{meta.avgLatency}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">Tỷ lệ lỗi</span>
+                      <span className="text-sm font-semibold text-foreground">{meta.errorRate}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">Phiên bản</span>
+                      <Badge variant="secondary">{meta.version}</Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">Uptime 30 ngày</span>
+                      <span className="text-sm font-semibold text-[hsl(var(--success))]">99.97%</span>
+                    </div>
+                  </div>
+                </Card>
+              )}
             </TabsContent>
 
+            {/* API Logs Tab */}
+            {hasApi && (
+              <TabsContent value="logs">
+                <Card className="p-5">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-semibold text-foreground">Nhật ký gọi API gần đây</h3>
+                    <Button variant="outline" size="sm">
+                      <RotateCcw className="h-4 w-4 mr-1" /> Làm mới
+                    </Button>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="border-b border-border">
+                          <th className="text-left py-2 text-muted-foreground font-medium">Thời gian</th>
+                          <th className="text-left py-2 text-muted-foreground font-medium">Method</th>
+                          <th className="text-left py-2 text-muted-foreground font-medium">Endpoint</th>
+                          <th className="text-left py-2 text-muted-foreground font-medium">Status</th>
+                          <th className="text-left py-2 text-muted-foreground font-medium">Latency</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {callLogs.map((log, i) => (
+                          <tr key={i} className="border-b border-border/50">
+                            <td className="py-2 font-mono text-xs">{log.time}</td>
+                            <td className="py-2"><Badge variant="outline" className="text-xs">{log.method}</Badge></td>
+                            <td className="py-2 font-mono text-xs">{log.endpoint}</td>
+                            <td className="py-2">
+                              <Badge className={log.status === 200 ? "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))]" : "bg-[hsl(var(--warning))]/10 text-[hsl(var(--warning))]"}>
+                                {log.status}
+                              </Badge>
+                            </td>
+                            <td className="py-2 text-xs">{log.latency}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </Card>
+              </TabsContent>
+            )}
+
+            {/* Billing Tab */}
             <TabsContent value="billing">
               <Card className="p-5">
                 <h3 className="font-semibold text-foreground mb-4">Lịch sử thanh toán</h3>
                 <div className="space-y-3">
                   {[
-                    { date: "15/08/2025", amount: "18.000.000 đ", status: "Đã thanh toán", method: "Chuyển khoản" },
+                    { date: "15/08/2025", amount: meta.price, status: "Đã thanh toán", method: "Chuyển khoản" },
                     { date: "15/08/2024", amount: "15.000.000 đ", status: "Đã thanh toán", method: "Ví điện tử" },
                   ].map((item, i) => (
                     <div key={i} className="flex items-center justify-between py-3 border-b border-border/50">
