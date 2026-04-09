@@ -18,13 +18,6 @@ import {
   DollarSign,
   CheckCircle2,
   AlertTriangle,
-  ShieldCheck,
-  Lock,
-  FileCheck,
-  AlertCircle,
-  Database,
-  Clock,
-  ShieldAlert,
 } from "lucide-react";
 
 const statCards = [
@@ -131,20 +124,6 @@ const alerts = [
   },
 ];
 
-const complianceItems = [
-  { label: "Đồng ý dữ liệu cá nhân", status: "Hợp lệ", icon: CheckCircle2, ok: true },
-  { label: "Xác thực 2FA", status: "Bật", icon: Lock, ok: true },
-  { label: "Giấy phép kinh doanh", status: "Xác minh", icon: FileCheck, ok: true },
-  { label: "Cam kết bảo mật", status: "Cần ký lại", icon: AlertCircle, ok: false },
-];
-
-const quickActions = [
-  { label: "Tìm dịch vụ mới", icon: Database, path: "/buyer/catalog" },
-  { label: "Lịch sử giao dịch", icon: Clock, path: "/buyer/transactions" },
-  { label: "Quản lý đồng ý", icon: ShieldAlert, path: "/buyer/consent" },
-  { label: "Tạo API Token", icon: Zap, path: "/buyer/api-keys" },
-];
-
 const BuyerDashboard = () => {
   const navigate = useNavigate();
   return (
@@ -199,7 +178,6 @@ const BuyerDashboard = () => {
 
           {/* API Traffic & Top Services */}
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
-            {/* API Traffic */}
             <Card className="xl:col-span-2">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
@@ -215,7 +193,6 @@ const BuyerDashboard = () => {
               <CardContent>
                 <p className="text-3xl font-bold text-foreground">248.512</p>
                 <p className="text-sm text-muted-foreground mb-4">calls · 30 ngày</p>
-                {/* Line chart */}
                 <div className="h-32 relative">
                   <svg viewBox="0 0 300 80" className="w-full h-full" preserveAspectRatio="none">
                     <defs>
@@ -257,7 +234,6 @@ const BuyerDashboard = () => {
               </CardContent>
             </Card>
 
-            {/* Top Services */}
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg">Dịch vụ sử dụng nhiều nhất</CardTitle>
@@ -284,7 +260,6 @@ const BuyerDashboard = () => {
 
           {/* Subscriptions & Alerts */}
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
-            {/* Subscriptions */}
             <Card className="xl:col-span-2">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
@@ -326,73 +301,22 @@ const BuyerDashboard = () => {
               </CardContent>
             </Card>
 
-            {/* Alerts */}
-            <div className="space-y-4">
-              <Card>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-lg flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4 text-destructive" />
-                    Cảnh báo & Thông báo
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2">
-                  {alerts.map((alert, i) => (
-                    <div key={i} className={`p-3 rounded-lg border ${alert.color}`}>
-                      <p className="text-sm font-semibold text-foreground">{alert.title}</p>
-                      <p className="text-xs text-muted-foreground">{alert.desc}</p>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-
-              {/* Compliance */}
-              <Card>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-lg flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-success" />
-                    Trạng thái tuân thủ
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2">
-                  {complianceItems.map((item) => (
-                    <div key={item.label} className="flex items-center justify-between text-sm py-1">
-                      <div className="flex items-center gap-2">
-                        <item.icon className={`w-4 h-4 ${item.ok ? "text-success" : "text-warning"}`} />
-                        <span className="text-foreground">{item.label}</span>
-                      </div>
-                      <Badge variant={item.ok ? "outline" : "destructive"} className={item.ok ? "text-success border-success/30 bg-success/10 text-[10px]" : "text-[10px]"}>
-                        {item.status}
-                      </Badge>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-
-          {/* Thao tác nhanh */}
-          <div>
-            <h2 className="text-lg font-bold text-foreground mb-1">Thao tác nhanh</h2>
-            <p className="text-sm text-muted-foreground mb-4">Các chức năng thường dùng</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-              {quickActions.map((action) => (
-                <Card
-                  key={action.label}
-                  className="cursor-pointer hover:shadow-md transition-shadow group"
-                  onClick={() => navigate(action.path)}
-                >
-                  <CardContent className="p-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-info/10 flex items-center justify-center">
-                        <action.icon className="w-5 h-5 text-info" />
-                      </div>
-                      <span className="font-medium text-foreground text-sm">{action.label}</span>
-                    </div>
-                    <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 text-destructive" />
+                  Cảnh báo & Thông báo
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {alerts.map((alert, i) => (
+                  <div key={i} className={`p-3 rounded-lg border ${alert.color}`}>
+                    <p className="text-sm font-semibold text-foreground">{alert.title}</p>
+                    <p className="text-xs text-muted-foreground">{alert.desc}</p>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
           </div>
         </main>
       </div>
