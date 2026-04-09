@@ -7,54 +7,24 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import {
   Search,
-  Filter,
   Download,
   Star,
-  BarChart3,
   ArrowRight,
-  Home,
-  Building2,
-  TrendingUp,
-  Heart,
-  Globe,
-  BookOpen,
-  MapPin,
   Database,
   X,
   SlidersHorizontal,
-  ChevronDown,
-  ChevronUp,
 } from "lucide-react";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
 } from "@/components/ui/sheet";
-
-const categories = [
-  { id: "dancu", label: "Dân cư", icon: Home, count: 124 },
-  { id: "doanhnghiep", label: "Doanh nghiệp", icon: Building2, count: 98 },
-  { id: "taichinh", label: "Tài chính", icon: TrendingUp, count: 76 },
-  { id: "yte", label: "Y tế", icon: Heart, count: 64 },
-  { id: "giaothong", label: "Giao thông", icon: Globe, count: 52 },
-  { id: "giaoduc", label: "Giáo dục", icon: BookOpen, count: 48 },
-  { id: "datdai", label: "Đất đai", icon: MapPin, count: 41 },
-  { id: "nangnuong", label: "Năng lượng", icon: BarChart3, count: 38 },
-];
+import { Checkbox } from "@/components/ui/checkbox";
 
 const popularTags = ["VNeID", "CCCD", "Mã số thuế", "Hộ khẩu", "BHXH", "Đăng ký xe"];
 
@@ -68,7 +38,7 @@ const services = [
     formats: ["API"],
     tags: ["Chính thống", "FAPI 2.0", "Real-time", "Yêu cầu consent"],
     rating: 4.9,
-    calls: "12.4K/ngày",
+    sold: 142,
     price: "200 đ",
     priceUnit: "/call",
   },
@@ -78,10 +48,10 @@ const services = [
     provider: "Cục Quản lý Đăng ký Kinh doanh",
     category: "Doanh nghiệp",
     categoryColor: "bg-warning",
-    formats: ["API + CSV"],
+    formats: ["API", "File"],
     tags: ["Chính thống", "Cập nhật hàng ngày"],
     rating: 4.8,
-    calls: "8.2K/ngày",
+    sold: 98,
     price: "500 đ",
     priceUnit: "/call",
   },
@@ -94,7 +64,7 @@ const services = [
     formats: ["API"],
     tags: ["Chính thống", "Consent bắt buộc", "Yêu cầu consent"],
     rating: 4.7,
-    calls: "15.5K/ngày",
+    sold: 215,
     price: "150 đ",
     priceUnit: "/call",
   },
@@ -107,7 +77,7 @@ const services = [
     formats: ["API"],
     tags: ["Consent bắt buộc", "PII", "Yêu cầu consent"],
     rating: 4.6,
-    calls: "3.8K/ngày",
+    sold: 76,
     price: "300 đ",
     priceUnit: "/call",
   },
@@ -117,10 +87,10 @@ const services = [
     provider: "Cục Đường bộ Việt Nam",
     category: "Giao thông",
     categoryColor: "bg-info",
-    formats: ["WebSocket + API"],
+    formats: ["API", "DB"],
     tags: ["Real-time", "Streaming"],
     rating: 4.5,
-    calls: "Streaming",
+    sold: 34,
     price: "5.000.000 đ",
     priceUnit: "/tháng",
   },
@@ -130,47 +100,60 @@ const services = [
     provider: "Bộ Giáo dục & Đào tạo",
     category: "Giáo dục",
     categoryColor: "bg-emerald-600",
-    formats: ["CSV + JSON"],
+    formats: ["File", "DB"],
     tags: ["Open Data", "DCAT-VN"],
     rating: 4.4,
-    calls: "Tải về",
+    sold: 52,
     price: "Miễn phí",
-    priceUnit: "/miễn phí",
+    priceUnit: "",
     free: true,
   },
 ];
 
-const formatOptions = ["API", "CSV", "JSON", "WebSocket", "Streaming"];
-const complianceOptions = ["FAPI 2.0", "ISO 27001", "GDPR", "Nghị định 13/2023"];
-const priceRanges = [
-  { label: "Miễn phí", value: "free" },
-  { label: "Dưới 200 đ/call", value: "under200" },
-  { label: "200 - 500 đ/call", value: "200-500" },
-  { label: "Trên 500 đ/call", value: "above500" },
-  { label: "Gói tháng", value: "monthly" },
-];
+const linhVucOptions = ["Dân cư", "Doanh nghiệp", "Tài chính", "Y tế", "Giao thông", "Giáo dục", "Đất đai", "Năng lượng"];
+const donViOptions = ["Cục Cảnh sát QLHC về TTXH", "Cục Quản lý Đăng ký Kinh doanh", "Tổng cục Thuế", "Bảo hiểm Xã hội Việt Nam", "Cục Đường bộ Việt Nam", "Bộ Giáo dục & Đào tạo"];
+const tanSuatOptions = ["Realtime", "Hàng giờ", "Hàng ngày", "Hàng tuần", "Hàng tháng", "Hàng quý", "Hàng năm"];
+const formatOptions = ["File", "DB", "API"];
+const ratingOptions = ["Chưa có đánh giá", "< 3.0", "3.0 - 4.0", "4.0 - 4.5", "4.5 - 5.0"];
+const sortOptions = ["Giá tăng dần", "Giá giảm dần", "Đánh giá tăng dần", "Đánh giá giảm dần"];
 
 const BuyerCatalog = () => {
   const navigate = useNavigate();
-  const [activeCategory, setActiveCategory] = useState("dancu");
   const [searchQuery, setSearchQuery] = useState("");
-  const [showFilters, setShowFilters] = useState(false);
-  const [selectedFormats, setSelectedFormats] = useState<string[]>([]);
-  const [selectedCompliance, setSelectedCompliance] = useState<string[]>([]);
-  const [selectedPriceRange, setSelectedPriceRange] = useState<string[]>([]);
-  const [minRating, setMinRating] = useState("");
+  const [filterOpen, setFilterOpen] = useState(false);
 
-  const toggleFilter = (list: string[], setList: (v: string[]) => void, value: string) => {
+  // Filter states
+  const [filterSearch, setFilterSearch] = useState("");
+  const [selectedLinhVuc, setSelectedLinhVuc] = useState<string[]>([]);
+  const [selectedDonVi, setSelectedDonVi] = useState<string[]>([]);
+  const [selectedTanSuat, setSelectedTanSuat] = useState<string[]>([]);
+  const [selectedFormats, setSelectedFormats] = useState<string[]>([]);
+  const [selectedRating, setSelectedRating] = useState("");
+  const [priceFrom, setPriceFrom] = useState("");
+  const [priceTo, setPriceTo] = useState("");
+  const [selectedSort, setSelectedSort] = useState("");
+
+  const toggleMulti = (list: string[], setList: (v: string[]) => void, value: string) => {
     setList(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
   };
 
-  const activeFilterCount = selectedFormats.length + selectedCompliance.length + selectedPriceRange.length + (minRating ? 1 : 0);
+  const activeFilterCount = selectedLinhVuc.length + selectedDonVi.length + selectedTanSuat.length + selectedFormats.length + (selectedRating ? 1 : 0) + (priceFrom || priceTo ? 1 : 0) + (selectedSort ? 1 : 0) + (filterSearch ? 1 : 0);
 
   const clearAllFilters = () => {
+    setFilterSearch("");
+    setSelectedLinhVuc([]);
+    setSelectedDonVi([]);
+    setSelectedTanSuat([]);
     setSelectedFormats([]);
-    setSelectedCompliance([]);
-    setSelectedPriceRange([]);
-    setMinRating("");
+    setSelectedRating("");
+    setPriceFrom("");
+    setPriceTo("");
+    setSelectedSort("");
+  };
+
+  const applyFilters = () => {
+    setFilterOpen(false);
+    toast.success(`Đã áp dụng ${activeFilterCount} điều kiện lọc`);
   };
 
   return (
@@ -181,33 +164,16 @@ const BuyerCatalog = () => {
         <main className="flex-1 p-6 overflow-auto">
           {/* Header */}
           <div className="flex items-center justify-between mb-1">
-            <h1 className="text-2xl font-bold text-foreground italic">Catalog dịch vụ dữ liệu</h1>
-            <div className="flex items-center gap-2">
-              <Button
-                variant={showFilters ? "default" : "outline"}
-                size="sm"
-                className="gap-1.5"
-                onClick={() => setShowFilters(!showFilters)}
-              >
-                <SlidersHorizontal className="w-4 h-4" />
-                Bộ lọc nâng cao
-                {activeFilterCount > 0 && (
-                  <Badge variant="secondary" className="ml-1 h-5 w-5 p-0 justify-center text-xs">
-                    {activeFilterCount}
-                  </Badge>
-                )}
-                {showFilters ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-              </Button>
-              <Button variant="default" size="sm" className="gap-1.5" onClick={() => toast.success("Đang xuất danh sách...")}>
-                <Download className="w-4 h-4" /> Xuất danh sách
-              </Button>
-            </div>
+            <h1 className="text-2xl font-bold text-foreground">Catalog dịch vụ dữ liệu</h1>
+            <Button variant="default" size="sm" className="gap-1.5" onClick={() => toast.success("Đang xuất danh sách...")}>
+              <Download className="w-4 h-4" /> Xuất danh sách
+            </Button>
           </div>
           <p className="text-sm text-muted-foreground mb-6">
             662 chỉ tiêu thống kê · 77 bộ dữ liệu · 18 lĩnh vực — cập nhật thời gian thực
           </p>
 
-          {/* Search */}
+          {/* Search + Filter button */}
           <Card className="mb-6">
             <CardContent className="p-4">
               <div className="flex gap-3">
@@ -231,6 +197,24 @@ const BuyerCatalog = () => {
                 <Button className="gap-1.5" onClick={() => toast.info("Đang tìm kiếm...")}>
                   <Search className="w-4 h-4" /> Tìm kiếm
                 </Button>
+                <Button
+                  variant={activeFilterCount > 0 ? "default" : "outline"}
+                  className="gap-1.5"
+                  onClick={() => setFilterOpen(true)}
+                >
+                  <SlidersHorizontal className="w-4 h-4" />
+                  Bộ lọc
+                  {activeFilterCount > 0 && (
+                    <Badge variant="secondary" className="ml-1 h-5 w-5 p-0 justify-center text-xs bg-primary-foreground text-primary">
+                      {activeFilterCount}
+                    </Badge>
+                  )}
+                </Button>
+                {activeFilterCount > 0 && (
+                  <Button variant="ghost" size="sm" onClick={clearAllFilters} className="text-destructive hover:text-destructive">
+                    <X className="w-4 h-4 mr-1" /> Xóa bộ lọc
+                  </Button>
+                )}
               </div>
               <div className="flex items-center gap-2 mt-3">
                 <span className="text-sm text-muted-foreground">Phổ biến:</span>
@@ -248,172 +232,151 @@ const BuyerCatalog = () => {
             </CardContent>
           </Card>
 
-          {/* Advanced Filters Panel */}
-          {showFilters && (
-            <Card className="mb-6">
-              <CardContent className="p-5">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-semibold text-foreground text-sm">Bộ lọc nâng cao</h3>
-                  {activeFilterCount > 0 && (
-                    <Button variant="ghost" size="sm" onClick={clearAllFilters} className="text-xs h-7">
-                      <X className="w-3 h-3 mr-1" />
-                      Xóa tất cả bộ lọc
-                    </Button>
-                  )}
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                  {/* Format */}
-                  <div>
-                    <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Định dạng</Label>
-                    <div className="space-y-2 mt-2">
-                      {formatOptions.map((f) => (
-                        <div key={f} className="flex items-center gap-2">
-                          <Checkbox
-                            id={`fmt-${f}`}
-                            checked={selectedFormats.includes(f)}
-                            onCheckedChange={() => toggleFilter(selectedFormats, setSelectedFormats, f)}
-                          />
-                          <label htmlFor={`fmt-${f}`} className="text-sm text-foreground cursor-pointer">{f}</label>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Price */}
-                  <div>
-                    <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Mức giá</Label>
-                    <div className="space-y-2 mt-2">
-                      {priceRanges.map((p) => (
-                        <div key={p.value} className="flex items-center gap-2">
-                          <Checkbox
-                            id={`price-${p.value}`}
-                            checked={selectedPriceRange.includes(p.value)}
-                            onCheckedChange={() => toggleFilter(selectedPriceRange, setSelectedPriceRange, p.value)}
-                          />
-                          <label htmlFor={`price-${p.value}`} className="text-sm text-foreground cursor-pointer">{p.label}</label>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Compliance */}
-                  <div>
-                    <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Tuân thủ</Label>
-                    <div className="space-y-2 mt-2">
-                      {complianceOptions.map((c) => (
-                        <div key={c} className="flex items-center gap-2">
-                          <Checkbox
-                            id={`comp-${c}`}
-                            checked={selectedCompliance.includes(c)}
-                            onCheckedChange={() => toggleFilter(selectedCompliance, setSelectedCompliance, c)}
-                          />
-                          <label htmlFor={`comp-${c}`} className="text-sm text-foreground cursor-pointer">{c}</label>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Rating */}
-                  <div>
-                    <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Đánh giá tối thiểu</Label>
-                    <div className="space-y-2 mt-2">
-                      {["4.5", "4.0", "3.5", "3.0"].map((r) => (
-                        <div key={r} className="flex items-center gap-2">
-                          <Checkbox
-                            id={`rating-${r}`}
-                            checked={minRating === r}
-                            onCheckedChange={() => setMinRating(minRating === r ? "" : r)}
-                          />
-                          <label htmlFor={`rating-${r}`} className="text-sm text-foreground cursor-pointer flex items-center gap-1">
-                            <Star className="w-3.5 h-3.5 text-[hsl(var(--warning))] fill-[hsl(var(--warning))]" /> ≥ {r}
-                          </label>
-                        </div>
-                      ))}
-                    </div>
+          {/* Filter Sheet (right side) */}
+          <Sheet open={filterOpen} onOpenChange={setFilterOpen}>
+            <SheetContent className="w-[420px] sm:w-[420px] overflow-y-auto">
+              <SheetHeader>
+                <SheetTitle>Bộ lọc nâng cao</SheetTitle>
+              </SheetHeader>
+              <div className="space-y-5 mt-4">
+                {/* Search in filter */}
+                <div>
+                  <Label className="text-sm font-medium">Tìm kiếm</Label>
+                  <div className="relative mt-1">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                    <Input
+                      placeholder="Tìm theo mã, tên, chỉ tiêu, cơ quan..."
+                      className="pl-9 pr-9"
+                      value={filterSearch}
+                      onChange={(e) => setFilterSearch(e.target.value)}
+                    />
+                    {filterSearch && (
+                      <button onClick={() => setFilterSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                        <X className="w-4 h-4" />
+                      </button>
+                    )}
                   </div>
                 </div>
 
-                {/* Active filter badges */}
-                {activeFilterCount > 0 && (
-                  <>
-                    <Separator className="my-4" />
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs text-muted-foreground">Đang lọc:</span>
-                      {selectedFormats.map((f) => (
-                        <Badge key={f} variant="secondary" className="text-xs gap-1">
-                          {f}
-                          <X className="w-3 h-3 cursor-pointer" onClick={() => toggleFilter(selectedFormats, setSelectedFormats, f)} />
-                        </Badge>
-                      ))}
-                      {selectedPriceRange.map((p) => (
-                        <Badge key={p} variant="secondary" className="text-xs gap-1">
-                          {priceRanges.find((pr) => pr.value === p)?.label}
-                          <X className="w-3 h-3 cursor-pointer" onClick={() => toggleFilter(selectedPriceRange, setSelectedPriceRange, p)} />
-                        </Badge>
-                      ))}
-                      {selectedCompliance.map((c) => (
-                        <Badge key={c} variant="secondary" className="text-xs gap-1">
-                          {c}
-                          <X className="w-3 h-3 cursor-pointer" onClick={() => toggleFilter(selectedCompliance, setSelectedCompliance, c)} />
-                        </Badge>
-                      ))}
-                      {minRating && (
-                        <Badge variant="secondary" className="text-xs gap-1">
-                          ★ ≥ {minRating}
-                          <X className="w-3 h-3 cursor-pointer" onClick={() => setMinRating("")} />
-                        </Badge>
-                      )}
-                    </div>
-                  </>
-                )}
-              </CardContent>
-            </Card>
-          )}
+                <Separator />
 
-          {/* Category Tabs */}
-          <div className="grid grid-cols-8 gap-3 mb-6">
-            {categories.map((cat) => {
-              const Icon = cat.icon;
-              const isActive = activeCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={`flex flex-col items-center gap-2 p-4 rounded-lg border-2 transition-all ${
-                    isActive
-                      ? "border-primary bg-primary/5 text-primary"
-                      : "border-border bg-card text-muted-foreground hover:border-primary/30"
-                  }`}
-                >
-                  <Icon className={`w-6 h-6 ${isActive ? "text-primary" : ""}`} />
-                  <span className={`text-sm font-medium ${isActive ? "text-primary" : ""}`}>{cat.label}</span>
-                  <span className="text-xs text-muted-foreground">{cat.count} DV</span>
-                </button>
-              );
-            })}
-          </div>
+                {/* Lĩnh vực */}
+                <MultiSelectFilter
+                  label="Lĩnh vực"
+                  options={linhVucOptions}
+                  selected={selectedLinhVuc}
+                  onToggle={(v) => toggleMulti(selectedLinhVuc, setSelectedLinhVuc, v)}
+                />
 
-          {/* Results header */}
-          <div className="flex items-center justify-between mb-4">
-            <p className="text-sm text-muted-foreground">
-              Hiển thị <span className="font-semibold text-foreground">1-6</span> trên{" "}
-              <span className="font-semibold text-foreground">124 dịch vụ</span> trong lĩnh vực "Dân cư"
-            </p>
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-muted-foreground">Sắp xếp:</span>
-              <Select defaultValue="popular">
-                <SelectTrigger className="w-[160px] h-9">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="popular">Phổ biến nhất</SelectItem>
-                  <SelectItem value="newest">Mới nhất</SelectItem>
-                  <SelectItem value="rating">Đánh giá cao</SelectItem>
-                  <SelectItem value="price-asc">Giá tăng dần</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
+                <Separator />
+
+                {/* Đơn vị chủ quản */}
+                <MultiSelectFilter
+                  label="Đơn vị chủ quản"
+                  options={donViOptions}
+                  selected={selectedDonVi}
+                  onToggle={(v) => toggleMulti(selectedDonVi, setSelectedDonVi, v)}
+                />
+
+                <Separator />
+
+                {/* Tần suất cập nhật */}
+                <MultiSelectFilter
+                  label="Tần suất cập nhật"
+                  options={tanSuatOptions}
+                  selected={selectedTanSuat}
+                  onToggle={(v) => toggleMulti(selectedTanSuat, setSelectedTanSuat, v)}
+                />
+
+                <Separator />
+
+                {/* Định dạng */}
+                <div>
+                  <Label className="text-sm font-medium">Định dạng</Label>
+                  <div className="flex gap-2 mt-2">
+                    {formatOptions.map((f) => (
+                      <Button
+                        key={f}
+                        variant={selectedFormats.includes(f) ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => toggleMulti(selectedFormats, setSelectedFormats, f)}
+                      >
+                        {f}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+
+                <Separator />
+
+                {/* Đánh giá */}
+                <div>
+                  <Label className="text-sm font-medium">Đánh giá</Label>
+                  <div className="space-y-2 mt-2">
+                    {ratingOptions.map((r) => (
+                      <div key={r} className="flex items-center gap-2">
+                        <Checkbox
+                          id={`rating-${r}`}
+                          checked={selectedRating === r}
+                          onCheckedChange={() => setSelectedRating(selectedRating === r ? "" : r)}
+                        />
+                        <label htmlFor={`rating-${r}`} className="text-sm text-foreground cursor-pointer flex items-center gap-1">
+                          {r !== "Chưa có đánh giá" && <Star className="w-3.5 h-3.5 text-[hsl(var(--warning))] fill-[hsl(var(--warning))]" />}
+                          {r}
+                        </label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <Separator />
+
+                {/* Giá */}
+                <div>
+                  <Label className="text-sm font-medium">Giá (VNĐ)</Label>
+                  <div className="flex items-center gap-2 mt-2">
+                    <Input placeholder="Từ" value={priceFrom} onChange={(e) => setPriceFrom(e.target.value)} className="flex-1" />
+                    <span className="text-muted-foreground">—</span>
+                    <Input placeholder="Đến" value={priceTo} onChange={(e) => setPriceTo(e.target.value)} className="flex-1" />
+                  </div>
+                </div>
+
+                <Separator />
+
+                {/* Sắp xếp */}
+                <div>
+                  <Label className="text-sm font-medium">Sắp xếp</Label>
+                  <div className="space-y-2 mt-2">
+                    {sortOptions.map((s) => (
+                      <div key={s} className="flex items-center gap-2">
+                        <Checkbox
+                          id={`sort-${s}`}
+                          checked={selectedSort === s}
+                          onCheckedChange={() => setSelectedSort(selectedSort === s ? "" : s)}
+                        />
+                        <label htmlFor={`sort-${s}`} className="text-sm text-foreground cursor-pointer">{s}</label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <Separator />
+
+                {/* Action buttons */}
+                <div className="flex gap-2 pt-2 pb-4">
+                  <Button className="flex-1" onClick={applyFilters}>
+                    Áp dụng
+                  </Button>
+                  <Button variant="outline" className="flex-1" onClick={() => setFilterOpen(false)}>
+                    Hủy
+                  </Button>
+                  <Button variant="ghost" onClick={clearAllFilters} className="text-destructive hover:text-destructive">
+                    Xóa bộ lọc
+                  </Button>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
 
           {/* Service Cards Grid */}
           <div className="grid grid-cols-2 gap-4">
@@ -461,18 +424,11 @@ const BuyerCatalog = () => {
                         <Star className="w-3.5 h-3.5 text-warning fill-warning" />
                         <span className="text-sm font-medium">{svc.rating}</span>
                       </div>
-                      <div className="flex items-center gap-1 text-muted-foreground">
-                        <BarChart3 className="w-3.5 h-3.5" />
-                        <span className="text-xs">{svc.calls}</span>
-                      </div>
+                      <span className="text-xs text-muted-foreground">{svc.sold} lượt bán</span>
                     </div>
-                    <div className="text-right">
-                      <span className="text-xs text-muted-foreground">Giá</span>
-                      <p className={`text-sm font-bold ${svc.free ? "text-destructive" : "text-primary"}`}>
-                        {svc.price}{" "}
-                        <span className="text-xs font-normal text-muted-foreground">{svc.free ? "/miễn phí" : svc.priceUnit}</span>
-                      </p>
-                    </div>
+                    <span className={`text-sm font-bold ${svc.free ? "text-destructive" : "text-primary"}`}>
+                      {svc.price}{svc.priceUnit ? ` ${svc.priceUnit}` : ""}
+                    </span>
                   </div>
 
                   {/* Action Buttons */}
@@ -480,7 +436,7 @@ const BuyerCatalog = () => {
                     <Button variant="outline" size="sm" className="w-full" onClick={() => navigate(`/buyer/catalog/${svc.id}`)}>
                       Xem chi tiết
                     </Button>
-                    <Button size="sm" className="w-full gap-1" onClick={() => navigate(`/buyer/catalog/${svc.id}/register`)}>
+                    <Button size="sm" className="w-full gap-1" onClick={() => navigate(`/buyer/catalog/${svc.id}`)}>
                       Đăng ký sử dụng <ArrowRight className="w-3.5 h-3.5" />
                     </Button>
                   </div>
@@ -517,5 +473,44 @@ const BuyerCatalog = () => {
     </div>
   );
 };
+
+// Reusable multi-select filter component
+const MultiSelectFilter = ({
+  label,
+  options,
+  selected,
+  onToggle,
+}: {
+  label: string;
+  options: string[];
+  selected: string[];
+  onToggle: (v: string) => void;
+}) => (
+  <div>
+    <Label className="text-sm font-medium">{label}</Label>
+    {selected.length > 0 && (
+      <div className="flex flex-wrap gap-1 mt-1.5">
+        {selected.map((v) => (
+          <Badge key={v} variant="secondary" className="text-xs gap-1">
+            {v}
+            <X className="w-3 h-3 cursor-pointer" onClick={() => onToggle(v)} />
+          </Badge>
+        ))}
+      </div>
+    )}
+    <div className="space-y-1.5 mt-2 max-h-36 overflow-y-auto">
+      {options.map((opt) => (
+        <div key={opt} className="flex items-center gap-2">
+          <Checkbox
+            id={`${label}-${opt}`}
+            checked={selected.includes(opt)}
+            onCheckedChange={() => onToggle(opt)}
+          />
+          <label htmlFor={`${label}-${opt}`} className="text-sm text-foreground cursor-pointer">{opt}</label>
+        </div>
+      ))}
+    </div>
+  </div>
+);
 
 export default BuyerCatalog;
