@@ -40,12 +40,14 @@ import BuyerSupport from "./pages/BuyerSupport.tsx";
 import BuyerSupportDetail from "./pages/BuyerSupportDetail.tsx";
 import BuyerDocs from "./pages/BuyerDocs.tsx";
 import BuyerSettings from "./pages/BuyerSettings.tsx";
+import { CartProvider } from "./contexts/CartContext.tsx";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
+      <CartProvider>
       <Toaster />
       <Sonner />
       <BrowserRouter>
