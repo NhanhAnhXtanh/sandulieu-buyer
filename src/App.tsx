@@ -26,6 +26,8 @@ import BuyerSandboxRegistration from "./pages/BuyerSandboxRegistration.tsx";
 import BuyerCart from "./pages/BuyerCart.tsx";
 import BuyerDemands from "./pages/BuyerDemands.tsx";
 import BuyerRfqDetail from "./pages/BuyerRfqDetail.tsx";
+import BuyerRfqCreate from "./pages/BuyerRfqCreate.tsx";
+import BuyerRfqEdit from "./pages/BuyerRfqEdit.tsx";
 import BuyerOrders from "./pages/BuyerOrders.tsx";
 import BuyerOrderDetail from "./pages/BuyerOrderDetail.tsx";
 import BuyerAuctions from "./pages/BuyerAuctions.tsx";
@@ -74,7 +76,9 @@ const App = () => (
           <Route path="/buyer/sandbox/:id" element={<BuyerSandboxDetail />} />
           <Route path="/buyer/cart" element={<BuyerCart />} />
           <Route path="/buyer/rfq" element={<BuyerDemands />} />
+          <Route path="/buyer/rfq/create" element={<BuyerRfqCreate />} />
           <Route path="/buyer/rfq/:id" element={<BuyerRfqDetail />} />
+          <Route path="/buyer/rfq/:id/edit" element={<BuyerRfqEdit />} />
           <Route path="/buyer/orders" element={<BuyerOrders />} />
           <Route path="/buyer/orders/:id" element={<BuyerOrderDetail />} />
           <Route path="/buyer/auctions" element={<BuyerAuctions />} />

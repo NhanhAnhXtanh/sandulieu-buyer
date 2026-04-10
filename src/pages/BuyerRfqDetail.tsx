@@ -86,6 +86,12 @@ const BuyerRfqDetail = () => {
   const [closeRfqOpen, setCloseRfqOpen] = useState(false);
   const [rfqStatus, setRfqStatus] = useState("Đang mở");
 
+  // Mock: RFQ has 8 offers, none all-rejected => not editable by default
+  // For demo: id "1" has active offers, id "3" has 0 offers (editable), id "5" expired + 0 offers
+  const mockOfferCount = id === "3" || id === "5" ? 0 : 8;
+  const mockAllRejected = id === "2";
+  const canEditRfq = mockOfferCount === 0 || mockAllRejected;
+
   const handleReject = () => {
     const offer = offers.find(o => o.id === rejectOfferId);
     toast.success(`Đã từ chối chào giá từ ${offer?.company || ""}`);
@@ -148,10 +154,12 @@ const BuyerRfqDetail = () => {
                 </div>
               </div>
               <div className="flex gap-2">
-                <Button size="sm" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-                  Chỉnh sửa
-                </Button>
-                <Button size="sm" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" onClick={() => setCloseRfqOpen(true)}>
+                {canEditRfq && (
+                  <Button size="sm" variant="outline" className="border-foreground/30 text-foreground bg-background hover:bg-muted" onClick={() => navigate(`/buyer/rfq/${id}/edit`)}>
+                    Chỉnh sửa
+                  </Button>
+                )}
+                <Button size="sm" variant="outline" className="border-foreground/30 text-foreground bg-background hover:bg-muted" onClick={() => setCloseRfqOpen(true)}>
                   Đóng RFQ
                 </Button>
               </div>
