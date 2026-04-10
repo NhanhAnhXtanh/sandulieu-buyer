@@ -34,6 +34,7 @@ const registrations: AuctionReg[] = [
   { id: "DK-AUC-003", auctionId: "AUC-2026-0412", auctionTitle: "Bộ dữ liệu lịch sử giao dịch CK 2020-2025", seller: "CTCP Dữ liệu Tài chính Việt", registeredAt: "01/04/2026", depositAmount: "50.000.000 đ", depositStatus: "paid", status: "approved", auctionDate: "01/04 - 10/04/2026" },
   { id: "DK-AUC-004", auctionId: "AUC-2026-0401", auctionTitle: "Dữ liệu giao dịch thẻ tín dụng 2024-2025", seller: "Ngân hàng TMCP Á Châu", registeredAt: "10/03/2026", depositAmount: "100.000.000 đ", depositStatus: "refunded", status: "approved", auctionDate: "15/03 - 22/03/2026" },
   { id: "DK-AUC-005", auctionId: "AUC-2026-0425", auctionTitle: "Dữ liệu thị trường BĐS Hà Nội 2025", seller: "Bộ Xây dựng", registeredAt: "08/04/2026", depositAmount: "80.000.000 đ", depositStatus: "pending", status: "draft", auctionDate: "20/04 - 27/04/2026" },
+  { id: "DK-AUC-006", auctionId: "AUC-2026-0418", auctionTitle: "Báo cáo tín dụng SME toàn quốc Q1/2026", seller: "CTCP Dữ liệu Tài chính Việt", registeredAt: "05/04/2026", depositAmount: "Không yêu cầu", depositStatus: "paid", status: "approved", auctionDate: "03/04 - 10/04/2026" },
 ];
 
 const statusConfig: Record<string, { label: string; className: string }> = {

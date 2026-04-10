@@ -194,7 +194,7 @@ const policyTabs = [
       <div className="space-y-5 text-sm text-foreground">
         <div><h3 className="font-bold text-base mb-2">1. Quy định chung</h3><p>Phiên đấu giá dữ liệu được tổ chức trên nền tảng nhằm đảm bảo tính minh bạch, công bằng và hiệu quả cho tất cả các bên tham gia.</p></div>
         <div><h3 className="font-bold text-base mb-2">2. Điều kiện tham gia</h3><ul className="list-disc pl-5 space-y-1"><li>Người tham gia phải có tài khoản đã xác minh trên nền tảng.</li><li>Đối với phiên có yêu cầu đặt cọc, phải thực hiện đặt cọc trước khi tham gia.</li></ul></div>
-        <div><h3 className="font-bold text-base mb-2">3. Quy định về đặt cọc</h3><ul className="list-disc pl-5 space-y-1"><li>Số tiền đặt cọc sẽ được trừ từ ví khi xác nhận tham gia.</li><li>Hoàn trả nếu không đặt giá hoặc không phải người chiến thắng.</li><li>Khấu trừ vào tổng thanh toán nếu chiến thắng.</li><li>Chủ phiên không phải đặt cọc.</li></ul></div>
+        <div><h3 className="font-bold text-base mb-2">3. Quy định về đăng ký & đặt cọc</h3><ul className="list-disc pl-5 space-y-1"><li>Phiên đang/sắp diễn ra cần đăng ký tham gia và được chủ phiên duyệt.</li><li>Phiên yêu cầu đặt cọc: tiền cọc trừ từ ví khi chủ phiên duyệt đăng ký.</li><li>Phiên không yêu cầu đặt cọc: không bị trừ tiền.</li><li>Hủy đăng ký trước khi phiên diễn ra → hoàn cọc về ví (nếu đã trừ).</li><li>Không thắng hoặc không đặt giá → tự động hoàn cọc về ví.</li><li>Khấu trừ vào tổng thanh toán nếu chiến thắng.</li></ul></div>
         <div><h3 className="font-bold text-base mb-2">4. Quy định đặt giá</h3><ul className="list-disc pl-5 space-y-1"><li>Mỗi lần đặt giá phải cao hơn giá hiện tại và tuân theo bước giá.</li><li>Không thể rút lại sau khi đã đặt.</li></ul></div>
       </div>
     ),
@@ -238,30 +238,34 @@ const policyTabs = [
 const guideContent = (
   <div className="space-y-5 text-sm text-foreground">
     <div>
-      <h3 className="font-bold text-base mb-2">📋 Bước 1: Chuẩn bị ví & đặt cọc</h3>
+      <h3 className="font-bold text-base mb-2">📋 Bước 1: Đăng ký tham gia</h3>
       <ul className="list-disc pl-5 space-y-1">
-        <li><strong>Nạp tiền:</strong> Ví → Nạp tiền → chọn phương thức → xác nhận.</li>
-        <li><strong>Rút tiền:</strong> Ví → Rút tiền → nhập tài khoản → xác nhận.</li>
-        <li><strong>Đặt cọc:</strong> Tự động trừ từ ví khi xác nhận tham gia phiên có yêu cầu.</li>
+        <li><strong>Đăng ký:</strong> Chọn phiên → Click "Đăng ký tham gia" → Gửi đăng ký.</li>
+        <li><strong>Chờ duyệt:</strong> Chủ phiên xem xét và duyệt đăng ký của bạn.</li>
+        <li><strong>Hủy đăng ký:</strong> Có thể hủy trước khi phiên diễn ra.</li>
       </ul>
     </div>
     <div>
-      <h3 className="font-bold text-base mb-2">🔨 Bước 2: Đặt giá</h3>
+      <h3 className="font-bold text-base mb-2">💰 Bước 2: Đặt cọc (nếu có)</h3>
       <ul className="list-disc pl-5 space-y-1">
-        <li>Click "Đặt giá" → dùng +/- hoặc nhập trực tiếp → Xác nhận.</li>
+        <li>Phiên yêu cầu đặt cọc: tiền cọc tự động trừ từ ví khi chủ phiên <strong>duyệt đăng ký</strong>.</li>
+        <li>Phiên không yêu cầu đặt cọc: không bị trừ tiền.</li>
+        <li>Hủy đăng ký trước khi phiên diễn ra → <strong>hoàn cọc về ví</strong>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 className="font-bold text-base mb-2">🔨 Bước 3: Đặt giá</h3>
+      <ul className="list-disc pl-5 space-y-1">
+        <li>Sau khi được duyệt → vào phiên đấu giá → Click "Đặt giá".</li>
         <li>Số tiền phải là bội số bước giá và lớn hơn giá hiện tại.</li>
       </ul>
     </div>
     <div>
-      <h3 className="font-bold text-base mb-2">👤 Bước 3: Thanh toán</h3>
+      <h3 className="font-bold text-base mb-2">👤 Bước 4: Thanh toán & Hoàn cọc</h3>
       <ul className="list-disc pl-5 space-y-1">
-        <li>Chiến thắng → đơn hàng tự động tạo trạng thái "Chờ thanh toán".</li>
-        <li>Thanh toán = Giá đặt - Đặt cọc.</li>
+        <li>Chiến thắng → đơn hàng tự động tạo, thanh toán = Giá đặt − Đặt cọc.</li>
+        <li>Không thắng / không đặt giá → <strong>tự động hoàn cọc về ví</strong>.</li>
       </ul>
-    </div>
-    <div>
-      <h3 className="font-bold text-base mb-2">💰 Hoàn đặt cọc</h3>
-      <p>Tự động hoàn vào ví khi phiên kết thúc nếu bạn không chiến thắng.</p>
     </div>
   </div>
 );
