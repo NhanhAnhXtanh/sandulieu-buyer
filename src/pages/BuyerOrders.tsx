@@ -23,6 +23,7 @@ import {
   Printer,
   Search,
   X,
+  CreditCard,
 } from "lucide-react";
 import { useState } from "react";
 
