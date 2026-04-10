@@ -32,6 +32,7 @@ import BuyerOrders from "./pages/BuyerOrders.tsx";
 import BuyerOrderDetail from "./pages/BuyerOrderDetail.tsx";
 import BuyerAuctions from "./pages/BuyerAuctions.tsx";
 import BuyerAuctionDetail from "./pages/BuyerAuctionDetail.tsx";
+import BuyerAuctionRegistration from "./pages/BuyerAuctionRegistration.tsx";
 import BuyerSubscriptionDetail from "./pages/BuyerSubscriptionDetail.tsx";
 import BuyerSubscriptionSettings from "./pages/BuyerSubscriptionSettings.tsx";
 import BuyerSubscriptionNew from "./pages/BuyerSubscriptionNew.tsx";
@@ -42,6 +43,12 @@ import BuyerSupport from "./pages/BuyerSupport.tsx";
 import BuyerSupportDetail from "./pages/BuyerSupportDetail.tsx";
 import BuyerDocs from "./pages/BuyerDocs.tsx";
 import BuyerSettings from "./pages/BuyerSettings.tsx";
+import BuyerTransactionHistory from "./pages/BuyerTransactionHistory.tsx";
+import BuyerReconciliation from "./pages/BuyerReconciliation.tsx";
+import BuyerServiceAgreements from "./pages/BuyerServiceAgreements.tsx";
+import BuyerQualityAssessment from "./pages/BuyerQualityAssessment.tsx";
+import BuyerFaq from "./pages/BuyerFaq.tsx";
+import BuyerViolations from "./pages/BuyerViolations.tsx";
 import { CartProvider } from "./contexts/CartContext.tsx";
 
 const queryClient = new QueryClient();
@@ -82,6 +89,7 @@ const App = () => (
           <Route path="/buyer/orders" element={<BuyerOrders />} />
           <Route path="/buyer/orders/:id" element={<BuyerOrderDetail />} />
           <Route path="/buyer/auctions" element={<BuyerAuctions />} />
+          <Route path="/buyer/auctions/registration" element={<BuyerAuctionRegistration />} />
           <Route path="/buyer/auctions/:id" element={<BuyerAuctionDetail />} />
           <Route path="/buyer/analytics" element={<BuyerAnalytics />} />
           <Route path="/buyer/wallet" element={<BuyerWallet />} />
@@ -92,6 +100,12 @@ const App = () => (
           <Route path="/buyer/support/:id" element={<BuyerSupportDetail />} />
           <Route path="/buyer/docs" element={<BuyerDocs />} />
           <Route path="/buyer/settings" element={<BuyerSettings />} />
+          <Route path="/buyer/transactions" element={<BuyerTransactionHistory />} />
+          <Route path="/buyer/reconciliation" element={<BuyerReconciliation />} />
+          <Route path="/buyer/agreements" element={<BuyerServiceAgreements />} />
+          <Route path="/buyer/quality-assessment" element={<BuyerQualityAssessment />} />
+          <Route path="/buyer/faq" element={<BuyerFaq />} />
+          <Route path="/buyer/violations" element={<BuyerViolations />} />
           <Route path="/buyer/*" element={<BuyerDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
