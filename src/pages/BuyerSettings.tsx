@@ -172,84 +172,283 @@ const roleColor = (role: string) => {
   }
 };
 
+const modules = [
+  { id: "dashboard", label: "Dashboard" },
+  { id: "catalog", label: "Danh mục dịch vụ" },
+  { id: "orders", label: "Đơn hàng & Hợp đồng" },
+  { id: "subscriptions", label: "Dịch vụ đã đăng ký" },
+  { id: "demands", label: "Nhu cầu mua (RFQ)" },
+  { id: "auctions", label: "Đấu giá" },
+  { id: "sandbox", label: "Sandbox" },
+  { id: "apikeys", label: "API Keys" },
+  { id: "wallet", label: "Ví & Thanh toán" },
+  { id: "transactions", label: "Lịch sử giao dịch" },
+  { id: "reconciliation", label: "Đối soát" },
+  { id: "analytics", label: "Thống kê & Báo cáo" },
+  { id: "quality", label: "Thẩm định chất lượng" },
+  { id: "support", label: "Hỗ trợ & Phản ánh" },
+  { id: "settings", label: "Cài đặt tài khoản" },
+];
+
+const permissionTypes = ["Xem", "Tạo mới", "Chỉnh sửa", "Xóa", "Xuất dữ liệu"];
+
+const defaultRolePermissions: Record<string, Record<string, boolean[]>> = {
+  Admin: Object.fromEntries(modules.map(m => [m.id, [true, true, true, true, true]])),
+  Billing: Object.fromEntries(modules.map(m => [m.id, 
+    ["wallet", "transactions", "reconciliation", "orders"].includes(m.id) 
+      ? [true, true, true, false, true] 
+      : ["dashboard", "analytics"].includes(m.id) 
+        ? [true, false, false, false, true] 
+        : [false, false, false, false, false]
+  ])),
+  Developer: Object.fromEntries(modules.map(m => [m.id, 
+    ["apikeys", "sandbox", "catalog", "subscriptions"].includes(m.id) 
+      ? [true, true, true, false, false] 
+      : ["dashboard", "analytics"].includes(m.id)
+        ? [true, false, false, false, false]
+        : [false, false, false, false, false]
+  ])),
+  Viewer: Object.fromEntries(modules.map(m => [m.id, [true, false, false, false, false]])),
+};
+
 const MembersTab = () => {
   const { toast } = useToast();
+  const [subTab, setSubTab] = useState<"members" | "roles">("members");
+  const [editingRole, setEditingRole] = useState<string | null>(null);
+  const [permissions, setPermissions] = useState(defaultRolePermissions);
+  const [showAddRole, setShowAddRole] = useState(false);
+  const [newRoleName, setNewRoleName] = useState("");
+
+  const togglePermission = (role: string, moduleId: string, permIdx: number) => {
+    setPermissions(prev => {
+      const updated = { ...prev };
+      const rolePerms = { ...updated[role] };
+      const modPerms = [...rolePerms[moduleId]];
+      modPerms[permIdx] = !modPerms[permIdx];
+      rolePerms[moduleId] = modPerms;
+      updated[role] = rolePerms;
+      return updated;
+    });
+  };
+
+  const handleAddRole = () => {
+    if (!newRoleName.trim()) return;
+    setPermissions(prev => ({
+      ...prev,
+      [newRoleName]: Object.fromEntries(modules.map(m => [m.id, [false, false, false, false, false]])),
+    }));
+    toast({ title: `Đã tạo vai trò "${newRoleName}"` });
+    setNewRoleName("");
+    setShowAddRole(false);
+  };
+
+  const handleDeleteRole = (role: string) => {
+    if (role === "Admin") { toast({ title: "Không thể xóa vai trò Admin" }); return; }
+    setPermissions(prev => { const u = { ...prev }; delete u[role]; return u; });
+    toast({ title: `Đã xóa vai trò "${role}"` });
+  };
+
   return (
     <div className="space-y-6">
-      <Card className="border">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle className="flex items-center gap-2 text-lg">
-                <Users className="h-5 w-5" /> Thành viên ({membersData.length}/10)
-              </CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">Gói Doanh nghiệp cho phép tối đa 10 thành viên</p>
-            </div>
-            <Button onClick={() => toast({ title: "Mời thành viên mới" })}>
-              <Plus className="h-4 w-4 mr-2" /> Mời thành viên
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b">
-                <th className="text-left py-3 font-semibold text-muted-foreground uppercase text-xs">Thành viên</th>
-                <th className="text-left py-3 font-semibold text-muted-foreground uppercase text-xs">Vai trò</th>
-                <th className="text-left py-3 font-semibold text-muted-foreground uppercase text-xs">Hoạt động gần nhất</th>
-                <th className="text-left py-3 font-semibold text-muted-foreground uppercase text-xs">Trạng thái</th>
-                <th className="py-3"></th>
-              </tr>
-            </thead>
-            <tbody>
-              {membersData.map((m) => (
-                <tr key={m.email} className="border-b last:border-0">
-                  <td className="py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold text-xs">{m.avatar}</div>
-                      <div>
-                        <p className="font-semibold text-sm text-foreground">{m.name}</p>
-                        <p className="text-xs text-muted-foreground">{m.email}</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="py-4">
-                    <Badge variant="outline" className={`text-xs ${roleColor(m.role)}`}>{m.role}</Badge>
-                  </td>
-                  <td className="py-4 text-sm text-muted-foreground">{m.activity}</td>
-                  <td className="py-4">
-                    <Badge variant="outline" className={`text-xs ${m.status === "Đang hoạt động" ? "bg-green-100 text-green-700 border-green-200" : "bg-yellow-100 text-yellow-700 border-yellow-200"}`}>
-                      {m.status}
-                    </Badge>
-                  </td>
-                  <td className="py-4 text-right">
-                    <div className="flex items-center justify-end gap-2">
-                      <button className="text-muted-foreground hover:text-foreground"><Pencil className="h-4 w-4" /></button>
-                      <button className="text-muted-foreground hover:text-destructive"><Trash2 className="h-4 w-4" /></button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </CardContent>
-      </Card>
+      {/* Sub-tabs */}
+      <div className="flex gap-2 border-b pb-2">
+        <button
+          onClick={() => setSubTab("members")}
+          className={`px-4 py-2 text-sm font-medium rounded-t-lg transition-colors ${subTab === "members" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+        >
+          Thành viên
+        </button>
+        <button
+          onClick={() => setSubTab("roles")}
+          className={`px-4 py-2 text-sm font-medium rounded-t-lg transition-colors ${subTab === "roles" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+        >
+          Quản lý vai trò & Phân quyền
+        </button>
+      </div>
 
-      <Card className="border">
-        <CardHeader>
-          <CardTitle className="text-base">Định nghĩa vai trò</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {roleDefinitions.map((r) => (
-              <div key={r.role} className="border rounded-lg p-4">
-                <Badge variant="outline" className={`text-xs mb-2 ${r.color}`}>{r.role}</Badge>
-                <p className="text-sm text-muted-foreground">{r.desc}</p>
+      {subTab === "members" && (
+        <>
+          <Card className="border">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2 text-lg">
+                    <Users className="h-5 w-5" /> Thành viên ({membersData.length}/10)
+                  </CardTitle>
+                  <p className="text-sm text-muted-foreground mt-1">Gói Doanh nghiệp cho phép tối đa 10 thành viên</p>
+                </div>
+                <Button onClick={() => toast({ title: "Mời thành viên mới" })}>
+                  <Plus className="h-4 w-4 mr-2" /> Mời thành viên
+                </Button>
               </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+            </CardHeader>
+            <CardContent>
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b">
+                    <th className="text-left py-3 font-semibold text-muted-foreground uppercase text-xs">Thành viên</th>
+                    <th className="text-left py-3 font-semibold text-muted-foreground uppercase text-xs">Vai trò</th>
+                    <th className="text-left py-3 font-semibold text-muted-foreground uppercase text-xs">Hoạt động gần nhất</th>
+                    <th className="text-left py-3 font-semibold text-muted-foreground uppercase text-xs">Trạng thái</th>
+                    <th className="py-3"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {membersData.map((m) => (
+                    <tr key={m.email} className="border-b last:border-0">
+                      <td className="py-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold text-xs">{m.avatar}</div>
+                          <div>
+                            <p className="font-semibold text-sm text-foreground">{m.name}</p>
+                            <p className="text-xs text-muted-foreground">{m.email}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="py-4">
+                        <Badge variant="outline" className={`text-xs ${roleColor(m.role)}`}>{m.role}</Badge>
+                      </td>
+                      <td className="py-4 text-sm text-muted-foreground">{m.activity}</td>
+                      <td className="py-4">
+                        <Badge variant="outline" className={`text-xs ${m.status === "Đang hoạt động" ? "bg-green-100 text-green-700 border-green-200" : "bg-yellow-100 text-yellow-700 border-yellow-200"}`}>
+                          {m.status}
+                        </Badge>
+                      </td>
+                      <td className="py-4 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          <button className="text-muted-foreground hover:text-foreground"><Pencil className="h-4 w-4" /></button>
+                          <button className="text-muted-foreground hover:text-destructive"><Trash2 className="h-4 w-4" /></button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </CardContent>
+          </Card>
+
+          <Card className="border">
+            <CardHeader>
+              <CardTitle className="text-base">Định nghĩa vai trò</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {Object.keys(permissions).map((role) => {
+                  const def = roleDefinitions.find(r => r.role === role);
+                  const color = def?.color || "bg-gray-100 text-gray-700 border-gray-200";
+                  return (
+                    <div key={role} className="border rounded-lg p-4">
+                      <Badge variant="outline" className={`text-xs mb-2 ${color}`}>{role}</Badge>
+                      <p className="text-sm text-muted-foreground">{def?.desc || "Vai trò tùy chỉnh"}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </CardContent>
+          </Card>
+        </>
+      )}
+
+      {subTab === "roles" && (
+        <Card className="border">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="flex items-center gap-2 text-lg">
+                  <Shield className="h-5 w-5" /> Quản lý vai trò & Phân quyền chi tiết
+                </CardTitle>
+                <p className="text-sm text-muted-foreground mt-1">Phân quyền chi tiết tới từng module cho mỗi vai trò trong tổ chức</p>
+              </div>
+              <div className="flex gap-2">
+                {editingRole && (
+                  <Button onClick={() => { setEditingRole(null); toast({ title: "Đã lưu phân quyền" }); }}>
+                    Lưu thay đổi
+                  </Button>
+                )}
+                <Button variant="outline" onClick={() => setShowAddRole(true)}>
+                  <Plus className="h-4 w-4 mr-2" /> Thêm vai trò
+                </Button>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent>
+            {showAddRole && (
+              <div className="flex gap-3 mb-4 p-4 border rounded-lg bg-muted/50">
+                <Input
+                  placeholder="Tên vai trò mới (VD: Manager, Auditor...)"
+                  value={newRoleName}
+                  onChange={e => setNewRoleName(e.target.value)}
+                  className="max-w-xs"
+                />
+                <Button size="sm" onClick={handleAddRole}>Tạo</Button>
+                <Button size="sm" variant="outline" onClick={() => { setShowAddRole(false); setNewRoleName(""); }}>Hủy</Button>
+              </div>
+            )}
+
+            {/* Role tabs */}
+            <div className="flex flex-wrap gap-2 mb-4">
+              {Object.keys(permissions).map(role => (
+                <button
+                  key={role}
+                  onClick={() => setEditingRole(role)}
+                  className={`px-3 py-1.5 text-sm rounded-md border transition-colors ${editingRole === role ? "bg-primary text-primary-foreground border-primary" : "bg-background text-foreground border-border hover:bg-accent"}`}
+                >
+                  {role}
+                </button>
+              ))}
+            </div>
+
+            {editingRole ? (
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="font-semibold text-foreground">Phân quyền cho vai trò: <span className="text-primary">{editingRole}</span></h3>
+                  {editingRole !== "Admin" && (
+                    <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={() => { handleDeleteRole(editingRole); setEditingRole(null); }}>
+                      <Trash2 className="h-4 w-4 mr-1" /> Xóa vai trò
+                    </Button>
+                  )}
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm border rounded-lg overflow-hidden">
+                    <thead>
+                      <tr className="bg-muted">
+                        <th className="text-left py-3 px-4 font-semibold text-muted-foreground text-xs uppercase w-56">Module</th>
+                        {permissionTypes.map(p => (
+                          <th key={p} className="text-center py-3 px-3 font-semibold text-muted-foreground text-xs uppercase">{p}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {modules.map(mod => (
+                        <tr key={mod.id} className="border-t">
+                          <td className="py-3 px-4 font-medium text-foreground">{mod.label}</td>
+                          {permissionTypes.map((_, idx) => (
+                            <td key={idx} className="text-center py-3 px-3">
+                              <Checkbox
+                                checked={permissions[editingRole]?.[mod.id]?.[idx] || false}
+                                onCheckedChange={() => togglePermission(editingRole, mod.id, idx)}
+                                disabled={editingRole === "Admin"}
+                              />
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {editingRole === "Admin" && (
+                  <p className="text-xs text-muted-foreground mt-2">⚠ Vai trò Admin có toàn quyền và không thể chỉnh sửa</p>
+                )}
+              </div>
+            ) : (
+              <div className="text-center py-10 text-muted-foreground">
+                <Shield className="w-10 h-10 mx-auto mb-3 opacity-30" />
+                <p className="text-sm">Chọn một vai trò ở trên để xem và chỉnh sửa phân quyền chi tiết</p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 };

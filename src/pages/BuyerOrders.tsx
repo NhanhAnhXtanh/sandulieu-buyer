@@ -23,6 +23,7 @@ import {
   Printer,
   Search,
   X,
+  CreditCard,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -293,6 +294,15 @@ const BuyerOrders = () => {
                           <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => { window.print(); }}>
                             <Printer className="w-4 h-4" />
                           </Button>
+                          {order.status === "Đang xử lý" && (
+                            <Button size="sm" className="h-8 ml-1 gap-1" onClick={() => {
+                              toast.success("Đang chuyển đến thanh toán đơn hàng " + order.code);
+                              navigate(`/buyer/orders/${order.id}`);
+                            }}>
+                              <CreditCard className="w-3.5 h-3.5" />
+                              Thanh toán
+                            </Button>
+                          )}
                         </div>
                       </TableCell>
                     </TableRow>

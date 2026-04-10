@@ -115,14 +115,15 @@ const BuyerOrderDetail = () => {
                 </p>
               </div>
               <div className="flex gap-2">
-                <Button variant="outline" size="sm" className="gap-1 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                <Button variant="secondary" size="sm" className="gap-1">
                   <Printer className="w-4 h-4" />
+                  In
                 </Button>
-                <Button variant="outline" size="sm" className="gap-1 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                <Button variant="secondary" size="sm" className="gap-1">
                   <Download className="w-4 h-4" />
                   Tải PDF
                 </Button>
-                <Button variant="outline" size="sm" className="gap-1 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                <Button variant="secondary" size="sm" className="gap-1">
                   <Mail className="w-4 h-4" />
                   Gửi email
                 </Button>
