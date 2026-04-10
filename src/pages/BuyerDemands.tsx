@@ -5,14 +5,14 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  Megaphone,
-  Users,
-  CheckCircle2,
-  DollarSign,
-  Eye,
-  Plus,
+  Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import {
+  Megaphone, Users, CheckCircle2, DollarSign, Eye, Plus, Pencil, Clock,
 } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
 const statCards = [
   { label: "Đang mở", value: "3", icon: Megaphone, color: "text-[hsl(var(--info))]" },
@@ -35,6 +35,7 @@ interface RfqItem {
   remaining: string;
   budget: string;
   offers: number;
+  allRejected: boolean;
   topMatch: string;
   deadline: string;
 }
@@ -52,6 +53,7 @@ const rfqItems: RfqItem[] = [
     remaining: "Còn 10 ngày",
     budget: "2.500.000.000 đ",
     offers: 8,
+    allRejected: false,
     topMatch: "95%",
     deadline: "15/04/2026",
   },
@@ -67,6 +69,7 @@ const rfqItems: RfqItem[] = [
     remaining: "Còn 15 ngày",
     budget: "800.000.000 đ",
     offers: 4,
+    allRejected: true,
     topMatch: "82%",
     deadline: "20/04/2026",
   },
@@ -81,8 +84,9 @@ const rfqItems: RfqItem[] = [
     postedAt: "Đăng 2 ngày trước",
     remaining: "Còn 20 ngày",
     budget: "600.000.000 đ",
-    offers: 3,
-    topMatch: "78%",
+    offers: 0,
+    allRejected: false,
+    topMatch: "—",
     deadline: "25/04/2026",
   },
   {
@@ -97,6 +101,7 @@ const rfqItems: RfqItem[] = [
     remaining: "",
     budget: "1.200.000.000 đ",
     offers: 12,
+    allRejected: false,
     topMatch: "92%",
     deadline: "—",
   },
@@ -112,8 +117,9 @@ const rfqItems: RfqItem[] = [
     remaining: "",
     budget: "450.000.000 đ",
     offers: 0,
+    allRejected: false,
     topMatch: "—",
-    deadline: "—",
+    deadline: "30/03/2026",
   },
 ];
 
@@ -124,13 +130,31 @@ const tabs: { label: string; status: RfqStatus | "all"; count: number }[] = [
   { label: "Đã hết hạn", status: "Đã hết hạn", count: 1 },
 ];
 
+const canEdit = (rfq: RfqItem) => rfq.offers === 0 || rfq.allRejected;
+
 const BuyerDemands = () => {
   const [activeTab, setActiveTab] = useState<RfqStatus | "all">("all");
   const navigate = useNavigate();
 
+  // Extend dialog
+  const [extendOpen, setExtendOpen] = useState(false);
+  const [extendRfqId, setExtendRfqId] = useState<string | null>(null);
+  const [extendDate, setExtendDate] = useState("");
+
   const filtered = activeTab === "all"
     ? rfqItems
     : rfqItems.filter((r) => r.status === activeTab);
+
+  const handleExtend = () => {
+    if (!extendDate) {
+      toast.error("Vui lòng chọn ngày gia hạn");
+      return;
+    }
+    toast.success("Đã gia hạn nhu cầu mua thành công!");
+    setExtendOpen(false);
+    setExtendRfqId(null);
+    setExtendDate("");
+  };
 
   return (
     <div className="min-h-screen flex bg-background">
@@ -146,7 +170,7 @@ const BuyerDemands = () => {
                 Đăng yêu cầu dữ liệu để bên bán chủ động chào giá · Tự động ghép cặp với bên bán phù hợp
               </p>
             </div>
-            <Button size="sm" className="gap-1" onClick={() => alert("Mở form đăng nhu cầu mới")}>
+            <Button size="sm" className="gap-1" onClick={() => navigate("/buyer/rfq/create")}>
               <Plus className="w-4 h-4" />
               Đăng nhu cầu mới
             </Button>
@@ -240,20 +264,75 @@ const BuyerDemands = () => {
                   </div>
                 </div>
 
-                {/* Action button - only Xem chi tiết */}
-                <div className="border-t">
+                {/* Action buttons */}
+                <div className="border-t flex divide-x">
                   <Button
                     variant="ghost"
-                    className="rounded-none gap-2 py-3 text-sm text-muted-foreground hover:text-foreground w-full"
+                    className="rounded-none gap-2 py-3 text-sm text-muted-foreground hover:text-foreground flex-1"
                     onClick={() => navigate(`/buyer/rfq/${rfq.id}`)}
                   >
                     <Eye className="w-4 h-4" />
                     Xem chi tiết
                   </Button>
+                  {canEdit(rfq) && rfq.status !== "Đã hết hạn" && (
+                    <Button
+                      variant="ghost"
+                      className="rounded-none gap-2 py-3 text-sm text-muted-foreground hover:text-foreground flex-1"
+                      onClick={() => navigate(`/buyer/rfq/${rfq.id}/edit`)}
+                    >
+                      <Pencil className="w-4 h-4" />
+                      Chỉnh sửa
+                    </Button>
+                  )}
+                  {rfq.status === "Đã hết hạn" && (
+                    <>
+                      {canEdit(rfq) && (
+                        <Button
+                          variant="ghost"
+                          className="rounded-none gap-2 py-3 text-sm text-muted-foreground hover:text-foreground flex-1"
+                          onClick={() => navigate(`/buyer/rfq/${rfq.id}/edit`)}
+                        >
+                          <Pencil className="w-4 h-4" />
+                          Chỉnh sửa
+                        </Button>
+                      )}
+                      <Button
+                        variant="ghost"
+                        className="rounded-none gap-2 py-3 text-sm text-[hsl(var(--warning))] hover:text-foreground flex-1"
+                        onClick={() => { setExtendRfqId(rfq.id); setExtendOpen(true); }}
+                      >
+                        <Clock className="w-4 h-4" />
+                        Gia hạn
+                      </Button>
+                    </>
+                  )}
                 </div>
               </Card>
             ))}
           </div>
+
+          {/* Extend Dialog */}
+          <Dialog open={extendOpen} onOpenChange={setExtendOpen}>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle className="flex items-center gap-2">
+                  <Clock className="w-5 h-5 text-[hsl(var(--warning))]" />
+                  Gia hạn thời gian chào giá
+                </DialogTitle>
+                <DialogDescription>
+                  Chọn ngày hạn chốt mới cho nhu cầu mua này
+                </DialogDescription>
+              </DialogHeader>
+              <div className="space-y-3">
+                <label className="text-sm text-muted-foreground">Hạn chốt mới</label>
+                <Input type="date" value={extendDate} onChange={e => setExtendDate(e.target.value)} />
+              </div>
+              <DialogFooter>
+                <Button variant="outline" onClick={() => setExtendOpen(false)}>Hủy</Button>
+                <Button onClick={handleExtend}>Xác nhận gia hạn</Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
         </main>
       </div>
     </div>
