@@ -13,13 +13,16 @@ import { useToast } from "@/hooks/use-toast";
 import {
   Building2, Users, Shield, Bell, Eye,
   Upload, Trash2, Plus, Smartphone, Mail, Key, Fingerprint,
-  Monitor, Moon, Sun, Globe, XCircle, Pencil
+  Monitor, Moon, Sun, Globe, XCircle, Pencil, CreditCard, FileText, PenTool
 } from "lucide-react";
 
 const tabs = [
   { id: "org", label: "Tổ chức", icon: Building2 },
   { id: "members", label: "Thành viên & Phân quyền", icon: Users },
   { id: "security", label: "Bảo mật", icon: Shield },
+  { id: "payment", label: "Thanh toán", icon: CreditCard },
+  { id: "invoice", label: "Hóa đơn", icon: FileText },
+  { id: "signature", label: "Ký số", icon: PenTool },
   { id: "notifications", label: "Thông báo", icon: Bell },
   { id: "display", label: "Hiển thị & Ngôn ngữ", icon: Eye },
 ];
@@ -78,6 +81,9 @@ const BuyerSettings = () => {
               {activeTab === "org" && <OrgTab onSave={handleSave} />}
               {activeTab === "members" && <MembersTab />}
               {activeTab === "security" && <SecurityTab />}
+              {activeTab === "payment" && <PaymentTab />}
+              {activeTab === "invoice" && <InvoiceTab />}
+              {activeTab === "signature" && <SignatureTab />}
               {activeTab === "notifications" && <NotificationsTab />}
               {activeTab === "display" && <DisplayTab />}
             </div>
@@ -433,6 +439,198 @@ const NotificationsTab = () => {
           <Button variant="outline" size="sm" onClick={() => toast({ title: "Thêm endpoint mới" })}>
             <Plus className="h-4 w-4 mr-2" /> Thêm endpoint
           </Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+/* ==================== Thanh toán ==================== */
+const PaymentTab = () => {
+  const { toast } = useToast();
+  return (
+    <div className="space-y-6">
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg"><CreditCard className="h-5 w-5" /> Phương thức thanh toán</CardTitle>
+          <p className="text-sm text-muted-foreground">Quản lý các phương thức thanh toán đã đăng ký</p>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {[
+            { type: "Thẻ Visa", last4: "****4589", exp: "12/2027", primary: true },
+            { type: "Thẻ Mastercard", last4: "****7823", exp: "06/2028", primary: false },
+            { type: "Chuyển khoản NH", last4: "Vietcombank - ****1234", exp: "", primary: false },
+          ].map((card, i) => (
+            <div key={i} className="flex items-center justify-between p-4 border rounded-lg">
+              <div className="flex items-center gap-3">
+                <CreditCard className="h-5 w-5 text-muted-foreground" />
+                <div>
+                  <p className="text-sm font-medium text-foreground">{card.type} · {card.last4}</p>
+                  {card.exp && <p className="text-xs text-muted-foreground">Hết hạn: {card.exp}</p>}
+                </div>
+                {card.primary && <Badge className="bg-primary/10 text-primary text-xs border-primary/20">Mặc định</Badge>}
+              </div>
+              <div className="flex gap-2">
+                {!card.primary && <Button variant="outline" size="sm" onClick={() => toast({ title: "Đã đặt làm mặc định" })}>Đặt mặc định</Button>}
+                <button className="text-muted-foreground hover:text-destructive"><Trash2 className="h-4 w-4" /></button>
+              </div>
+            </div>
+          ))}
+          <Button variant="outline" size="sm" onClick={() => toast({ title: "Thêm phương thức thanh toán mới" })}>
+            <Plus className="h-4 w-4 mr-2" /> Thêm phương thức
+          </Button>
+        </CardContent>
+      </Card>
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="text-lg">Lịch sử thanh toán</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <table className="w-full text-sm">
+            <thead><tr className="border-b">
+              <th className="text-left py-3 text-xs text-muted-foreground uppercase font-semibold">Ngày</th>
+              <th className="text-left py-3 text-xs text-muted-foreground uppercase font-semibold">Mô tả</th>
+              <th className="text-left py-3 text-xs text-muted-foreground uppercase font-semibold">Số tiền</th>
+              <th className="text-left py-3 text-xs text-muted-foreground uppercase font-semibold">Trạng thái</th>
+            </tr></thead>
+            <tbody>
+              {[
+                { date: "05/04/2026", desc: "Gia hạn DV-DC-001", amount: "18.000.000 đ", status: "Thành công" },
+                { date: "01/04/2026", desc: "Mua DV-TC-118", amount: "9.500.000 đ", status: "Thành công" },
+                { date: "15/03/2026", desc: "Đặt cọc AUC-2026-0401", amount: "100.000.000 đ", status: "Đã hoàn" },
+              ].map((tx, i) => (
+                <tr key={i} className="border-b last:border-0">
+                  <td className="py-3 text-muted-foreground">{tx.date}</td>
+                  <td className="py-3 font-medium text-foreground">{tx.desc}</td>
+                  <td className="py-3 font-semibold text-foreground">{tx.amount}</td>
+                  <td className="py-3"><Badge variant="outline" className="bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] text-xs">{tx.status}</Badge></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+/* ==================== Hóa đơn ==================== */
+const InvoiceTab = () => {
+  const { toast } = useToast();
+  return (
+    <div className="space-y-6">
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg"><FileText className="h-5 w-5" /> Thông tin xuất hóa đơn</CardTitle>
+          <p className="text-sm text-muted-foreground">Thông tin này sẽ được sử dụng khi xuất hóa đơn GTGT</p>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><Label>Tên công ty *</Label><Input defaultValue="Công ty TNHH FinTech Việt" className="mt-1.5" /></div>
+            <div><Label>Mã số thuế *</Label><Input defaultValue="0108234567" className="mt-1.5" /></div>
+            <div className="col-span-2"><Label>Địa chỉ xuất hóa đơn *</Label><Input defaultValue="Tầng 15, Tòa nhà Việt Tower, 88 Láng Hạ, Đống Đa, Hà Nội" className="mt-1.5" /></div>
+            <div><Label>Email nhận hóa đơn *</Label><Input defaultValue="billing@fintech.vn" className="mt-1.5" /></div>
+            <div><Label>Người nhận</Label><Input defaultValue="Phòng Kế toán" className="mt-1.5" /></div>
+          </div>
+          <div className="flex justify-end gap-3 pt-2">
+            <Button variant="outline">Hủy</Button>
+            <Button onClick={() => toast({ title: "Đã lưu thông tin hóa đơn" })}>Lưu thay đổi</Button>
+          </div>
+        </CardContent>
+      </Card>
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="text-lg">Hóa đơn đã xuất</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <table className="w-full text-sm">
+            <thead><tr className="border-b">
+              <th className="text-left py-3 text-xs text-muted-foreground uppercase font-semibold">Số hóa đơn</th>
+              <th className="text-left py-3 text-xs text-muted-foreground uppercase font-semibold">Ngày xuất</th>
+              <th className="text-left py-3 text-xs text-muted-foreground uppercase font-semibold">Số tiền</th>
+              <th className="text-left py-3 text-xs text-muted-foreground uppercase font-semibold">Trạng thái</th>
+              <th className="py-3"></th>
+            </tr></thead>
+            <tbody>
+              {[
+                { id: "HD-2026-001", date: "05/04/2026", amount: "19.800.000 đ", status: "Đã gửi" },
+                { id: "HD-2026-002", date: "01/04/2026", amount: "10.450.000 đ", status: "Đã gửi" },
+              ].map((inv) => (
+                <tr key={inv.id} className="border-b last:border-0">
+                  <td className="py-3 font-mono text-foreground">{inv.id}</td>
+                  <td className="py-3 text-muted-foreground">{inv.date}</td>
+                  <td className="py-3 font-semibold text-foreground">{inv.amount}</td>
+                  <td className="py-3"><Badge variant="outline" className="bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] text-xs">{inv.status}</Badge></td>
+                  <td className="py-3 text-right">
+                    <Button variant="ghost" size="sm" onClick={() => toast({ title: "Tải hóa đơn " + inv.id })}>Tải về</Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+/* ==================== Ký số ==================== */
+const SignatureTab = () => {
+  const { toast } = useToast();
+  return (
+    <div className="space-y-6">
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg"><PenTool className="h-5 w-5" /> Chứng thư số</CardTitle>
+          <p className="text-sm text-muted-foreground">Quản lý chứng thư số để ký hợp đồng điện tử và giao dịch</p>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {[
+            { name: "VNPT-CA", serial: "01A2B3C4D5E6", issuer: "VNPT-CA", expiry: "15/12/2027", status: "active" },
+          ].map((cert, i) => (
+            <div key={i} className="flex items-center justify-between p-4 border rounded-lg">
+              <div>
+                <p className="text-sm font-medium text-foreground">{cert.name}</p>
+                <p className="text-xs text-muted-foreground">Serial: {cert.serial} · Nhà cung cấp: {cert.issuer}</p>
+                <p className="text-xs text-muted-foreground">Hết hạn: {cert.expiry}</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Badge variant="outline" className="bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] text-xs">Đang hoạt động</Badge>
+                <button className="text-muted-foreground hover:text-destructive"><Trash2 className="h-4 w-4" /></button>
+              </div>
+            </div>
+          ))}
+          <Button variant="outline" size="sm" onClick={() => toast({ title: "Đăng ký chứng thư số mới" })}>
+            <Plus className="h-4 w-4 mr-2" /> Đăng ký chứng thư số
+          </Button>
+        </CardContent>
+      </Card>
+      <Card className="border">
+        <CardHeader>
+          <CardTitle className="text-lg">Cấu hình ký số</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between p-4 border rounded-lg">
+            <div>
+              <p className="font-medium text-sm text-foreground">Tự động ký hợp đồng dưới 50 triệu</p>
+              <p className="text-xs text-muted-foreground">Các hợp đồng có giá trị dưới 50 triệu đ sẽ được tự động ký</p>
+            </div>
+            <Checkbox defaultChecked />
+          </div>
+          <div className="flex items-center justify-between p-4 border rounded-lg">
+            <div>
+              <p className="font-medium text-sm text-foreground">Xác thực 2FA trước khi ký</p>
+              <p className="text-xs text-muted-foreground">Yêu cầu xác thực 2 yếu tố trước mỗi lần ký số</p>
+            </div>
+            <Checkbox defaultChecked />
+          </div>
+          <div className="flex items-center justify-between p-4 border rounded-lg">
+            <div>
+              <p className="font-medium text-sm text-foreground">Thông báo khi chứng thư sắp hết hạn</p>
+              <p className="text-xs text-muted-foreground">Gửi thông báo 30 ngày trước khi chứng thư hết hạn</p>
+            </div>
+            <Checkbox defaultChecked />
+          </div>
         </CardContent>
       </Card>
     </div>
