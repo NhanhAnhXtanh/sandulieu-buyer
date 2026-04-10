@@ -10,29 +10,24 @@ import {
   CheckCircle2,
   DollarSign,
   Eye,
-  MoreVertical,
   Plus,
-  Edit,
-  FileText,
 } from "lucide-react";
 import { useState } from "react";
 
 const statCards = [
   { label: "Đang mở", value: "3", icon: Megaphone, color: "text-[hsl(var(--info))]" },
   { label: "Tổng offers nhận", value: "27", icon: Users, color: "text-[hsl(var(--warning))]" },
-  { label: "Đã ký kết deal", value: "8", icon: CheckCircle2, color: "text-[hsl(var(--success))]" },
+  { label: "Đã đóng", value: "8", icon: CheckCircle2, color: "text-[hsl(var(--success))]" },
   { label: "Tổng budget 2026", value: "8.450.000.000 đ", icon: DollarSign, color: "text-[hsl(var(--info))]" },
 ];
 
-type RfqStatus = "Đang mở" | "Đang đàm phán" | "Đã ký" | "Bản nháp";
+type RfqStatus = "Đang mở" | "Đóng" | "Đã hết hạn";
 
 interface RfqItem {
   id: string;
   code: string;
   category: string;
   categoryColor: string;
-  visibility: string;
-  visibilityColor: string;
   status: RfqStatus;
   statusColor: string;
   title: string;
@@ -50,8 +45,6 @@ const rfqItems: RfqItem[] = [
     code: "RFQ-2026-04-0148",
     category: "Tài chính",
     categoryColor: "bg-[hsl(var(--primary))] text-primary-foreground",
-    visibility: "Công khai",
-    visibilityColor: "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))]",
     status: "Đang mở",
     statusColor: "bg-[hsl(var(--info))]/10 text-[hsl(var(--info))]",
     title: "Cần dữ liệu giao dịch thẻ tín dụng 2023-2025",
@@ -67,10 +60,8 @@ const rfqItems: RfqItem[] = [
     code: "RFQ-2026-04-0142",
     category: "Y tế",
     categoryColor: "bg-[hsl(var(--primary))] text-primary-foreground",
-    visibility: "Công khai",
-    visibilityColor: "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))]",
-    status: "Đang đàm phán",
-    statusColor: "bg-[hsl(var(--warning))]/10 text-[hsl(var(--warning))]",
+    status: "Đang mở",
+    statusColor: "bg-[hsl(var(--info))]/10 text-[hsl(var(--info))]",
     title: "Bộ dữ liệu y tế cộng đồng 63 tỉnh thành",
     postedAt: "Đăng 1 ngày trước",
     remaining: "Còn 15 ngày",
@@ -84,8 +75,6 @@ const rfqItems: RfqItem[] = [
     code: "RFQ-2026-04-0138",
     category: "Giao thông",
     categoryColor: "bg-[hsl(var(--primary))] text-primary-foreground",
-    visibility: "Riêng tư (mời)",
-    visibilityColor: "bg-muted text-muted-foreground",
     status: "Đang mở",
     statusColor: "bg-[hsl(var(--info))]/10 text-[hsl(var(--info))]",
     title: "Dữ liệu giao thông & mật độ dân cư Hà Nội",
@@ -101,9 +90,7 @@ const rfqItems: RfqItem[] = [
     code: "RFQ-2026-04-0124",
     category: "Tài chính",
     categoryColor: "bg-[hsl(var(--primary))] text-primary-foreground",
-    visibility: "Công khai",
-    visibilityColor: "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))]",
-    status: "Đã ký",
+    status: "Đóng",
     statusColor: "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))]",
     title: "Báo cáo tín dụng SME theo ngành nghề",
     postedAt: "Đăng 1 tuần trước",
@@ -118,12 +105,10 @@ const rfqItems: RfqItem[] = [
     code: "RFQ-2026-04-0112",
     category: "Giao thông",
     categoryColor: "bg-[hsl(var(--primary))] text-primary-foreground",
-    visibility: "Công khai",
-    visibilityColor: "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))]",
-    status: "Bản nháp",
+    status: "Đã hết hạn",
     statusColor: "bg-muted text-muted-foreground",
     title: "Dữ liệu logistics nội địa 2025",
-    postedAt: "Đăng bản nháp",
+    postedAt: "Đã hết hạn",
     remaining: "",
     budget: "450.000.000 đ",
     offers: 0,
@@ -134,15 +119,13 @@ const rfqItems: RfqItem[] = [
 
 const tabs: { label: string; status: RfqStatus | "all"; count: number }[] = [
   { label: "Tất cả", status: "all", count: 5 },
-  { label: "Đang mở", status: "Đang mở", count: 2 },
-  { label: "Đang đàm phán", status: "Đang đàm phán", count: 1 },
-  { label: "Đã ký kết", status: "Đã ký", count: 1 },
-  { label: "Bản nháp", status: "Bản nháp", count: 1 },
+  { label: "Đang mở", status: "Đang mở", count: 3 },
+  { label: "Đóng", status: "Đóng", count: 1 },
+  { label: "Đã hết hạn", status: "Đã hết hạn", count: 1 },
 ];
 
 const BuyerDemands = () => {
   const [activeTab, setActiveTab] = useState<RfqStatus | "all">("all");
-
   const navigate = useNavigate();
 
   const filtered = activeTab === "all"
@@ -163,15 +146,10 @@ const BuyerDemands = () => {
                 Đăng yêu cầu dữ liệu để bên bán chủ động chào giá · Tự động ghép cặp với bên bán phù hợp
               </p>
             </div>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={() => setActiveTab("Bản nháp")}>
-                Bản nháp (1)
-              </Button>
-              <Button size="sm" className="gap-1" onClick={() => alert("Mở form đăng nhu cầu mới")}>
-                <Plus className="w-4 h-4" />
-                Đăng nhu cầu mới
-              </Button>
-            </div>
+            <Button size="sm" className="gap-1" onClick={() => alert("Mở form đăng nhu cầu mới")}>
+              <Plus className="w-4 h-4" />
+              Đăng nhu cầu mới
+            </Button>
           </div>
 
           {/* Stat Cards */}
@@ -226,9 +204,6 @@ const BuyerDemands = () => {
                           <Badge className={`${rfq.categoryColor} border-0 text-xs`}>
                             {rfq.category}
                           </Badge>
-                          <Badge className={`${rfq.visibilityColor} border-0 text-xs`}>
-                            {rfq.visibility}
-                          </Badge>
                           <Badge className={`${rfq.statusColor} border-0 text-xs`}>
                             {rfq.status}
                           </Badge>
@@ -240,9 +215,6 @@ const BuyerDemands = () => {
                         </p>
                       </div>
                     </div>
-                    <Button variant="ghost" size="icon" className="shrink-0">
-                      <MoreVertical className="w-4 h-4" />
-                    </Button>
                   </div>
 
                   {/* Stats grid */}
@@ -268,38 +240,16 @@ const BuyerDemands = () => {
                   </div>
                 </div>
 
-                {/* Action buttons */}
-                <div className="border-t grid grid-cols-2 divide-x">
+                {/* Action button - only Xem chi tiết */}
+                <div className="border-t">
                   <Button
                     variant="ghost"
-                    className="rounded-none gap-2 py-3 text-sm text-muted-foreground hover:text-foreground"
+                    className="rounded-none gap-2 py-3 text-sm text-muted-foreground hover:text-foreground w-full"
                     onClick={() => navigate(`/buyer/rfq/${rfq.id}`)}
                   >
                     <Eye className="w-4 h-4" />
-                    Xem chi tiết & offers
+                    Xem chi tiết
                   </Button>
-                  {rfq.status === "Bản nháp" ? (
-                    <Button
-                      className="rounded-none gap-2 py-3 text-sm bg-[hsl(var(--primary))] text-primary-foreground hover:bg-[hsl(var(--primary))]/90"
-                      onClick={() => navigate(`/buyer/rfq/${rfq.id}`)}
-                    >
-                      <Edit className="w-4 h-4" />
-                      Tiếp tục chỉnh sửa
-                    </Button>
-                  ) : rfq.offers > 0 ? (
-                    <Button
-                      className="rounded-none gap-2 py-3 text-sm bg-[hsl(var(--primary))] text-primary-foreground hover:bg-[hsl(var(--primary))]/90"
-                      onClick={() => navigate(`/buyer/rfq/${rfq.id}`)}
-                    >
-                      <FileText className="w-4 h-4" />
-                      Xem {rfq.offers} offers
-                    </Button>
-                  ) : (
-                    <Button variant="ghost" className="rounded-none gap-2 py-3 text-sm text-muted-foreground hover:text-foreground" disabled>
-                      <FileText className="w-4 h-4" />
-                      Chưa có offers
-                    </Button>
-                  )}
                 </div>
               </Card>
             ))}
