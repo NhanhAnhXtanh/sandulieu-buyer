@@ -42,7 +42,14 @@ const sidebarSections: SidebarSection[] = [
           { label: "Đăng ký sử dụng", path: "/buyer/sandbox/registration" },
         ],
       },
-      { icon: Gavel, label: "Đấu giá dữ liệu", path: "/buyer/auctions", badge: "3" },
+      {
+        icon: Gavel, label: "Đấu giá dữ liệu", path: "/buyer/auctions",
+        badge: "3",
+        children: [
+          { label: "Phiên đấu giá", path: "/buyer/auctions" },
+          { label: "Đăng ký đấu giá", path: "/buyer/auctions/registration" },
+        ],
+      },
     ],
   },
   {
@@ -55,10 +62,21 @@ const sidebarSections: SidebarSection[] = [
     ],
   },
   {
+    label: "QUẢN LÝ CHẤT LƯỢNG",
+    items: [
+      { icon: Shield, label: "Thẩm định chất lượng", path: "/buyer/quality-assessment" },
+      { icon: FileText, label: "Thỏa thuận dịch vụ", path: "/buyer/agreements" },
+      { icon: BarChart3, label: "Lịch sử giao dịch", path: "/buyer/transactions" },
+      { icon: FileText, label: "Đối soát", path: "/buyer/reconciliation" },
+    ],
+  },
+  {
     label: "QUẢN LÝ CÁ NHÂN",
     items: [
       { icon: ShieldCheck, label: "Đồng ý & Quyền riêng tư", path: "/buyer/privacy" },
       { icon: HelpCircle, label: "Hỗ trợ & Khiếu nại", path: "/buyer/support" },
+      { icon: HelpCircle, label: "Câu hỏi thường gặp", path: "/buyer/faq" },
+      { icon: ShieldCheck, label: "Tra cứu vi phạm", path: "/buyer/violations" },
       { icon: BookOpen, label: "Tài liệu & API Docs", path: "/buyer/docs" },
       { icon: Settings, label: "Cài đặt tài khoản", path: "/buyer/settings" },
     ],
