@@ -80,7 +80,7 @@ const BuyerProducts = () => {
   const navigate = useNavigate();
   const [products] = useState<Product[]>(initialProducts);
   const [search, setSearch] = useState("");
-  const [, setAppliedSearch] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
   const [statusTab, setStatusTab] = useState<"all" | ProductStatus>("all");
 
