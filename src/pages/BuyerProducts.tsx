@@ -80,11 +80,28 @@ const sortOptions = ["Giá tăng dần", "Giá giảm dần", "Đánh giá tăng
 
 const BuyerProducts = () => {
   const navigate = useNavigate();
+  const { addItem, isInCart } = useCart();
   const [products] = useState<Product[]>(initialProducts);
   const [search, setSearch] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
-  const [statusTab, setStatusTab] = useState<"all" | ProductStatus>("all");
+
+  const handleAddToCart = (e: React.MouseEvent, code: string, name: string) => {
+    e.stopPropagation();
+    const svc = getServiceById(code);
+    if (!svc) { toast.error("Sản phẩm chưa sẵn sàng đặt mua"); return; }
+    if (isInCart(svc.id)) { toast.info("Sản phẩm đã có trong giỏ hàng"); return; }
+    addItem(svc);
+    toast.success("Đã thêm vào giỏ hàng", { description: name });
+  };
+
+  const handleBuyNow = (e: React.MouseEvent, code: string, name: string) => {
+    e.stopPropagation();
+    const svc = getServiceById(code);
+    if (!svc) { toast.error("Sản phẩm chưa sẵn sàng đặt mua"); return; }
+    if (!isInCart(svc.id)) addItem(svc);
+    navigate("/buyer/cart");
+  };
 
   const [advSearch, setAdvSearch] = useState("");
   const [advProductTypes, setAdvProductTypes] = useState<string[]>([]);
