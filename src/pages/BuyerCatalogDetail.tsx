@@ -34,9 +34,13 @@ const BuyerCatalogDetail = () => {
           <Card className="p-6 mb-6">
             <div className="flex items-start justify-between">
               <div className="flex items-start gap-4">
-                <div className="h-14 w-14 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <FileText className="h-7 w-7 text-primary" />
-                </div>
+                {svc.thumbnail ? (
+                  <img src={svc.thumbnail} alt={svc.name} className="h-20 w-28 rounded-xl object-cover border border-border shrink-0" />
+                ) : (
+                  <div className="h-14 w-14 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <FileText className="h-7 w-7 text-primary" />
+                  </div>
+                )}
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-xs font-mono text-muted-foreground">{svc.id}</span>
