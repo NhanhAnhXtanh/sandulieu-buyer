@@ -49,6 +49,8 @@ import BuyerServiceAgreements from "./pages/BuyerServiceAgreements.tsx";
 import BuyerQualityAssessment from "./pages/BuyerQualityAssessment.tsx";
 import BuyerFaq from "./pages/BuyerFaq.tsx";
 import BuyerViolations from "./pages/BuyerViolations.tsx";
+import BuyerProducts from "./pages/BuyerProducts.tsx";
+import BuyerProductDetail from "./pages/BuyerProductDetail.tsx";
 import { CartProvider } from "./contexts/CartContext.tsx";
 
 const queryClient = new QueryClient();
@@ -106,6 +108,8 @@ const App = () => (
           <Route path="/buyer/quality-assessment" element={<BuyerQualityAssessment />} />
           <Route path="/buyer/faq" element={<BuyerFaq />} />
           <Route path="/buyer/violations" element={<BuyerViolations />} />
+          <Route path="/buyer/products" element={<BuyerProducts />} />
+          <Route path="/buyer/products/:id" element={<BuyerProductDetail />} />
           <Route path="/buyer/*" element={<BuyerDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
