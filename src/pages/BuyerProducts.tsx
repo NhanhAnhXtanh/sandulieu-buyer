@@ -155,8 +155,10 @@ const BuyerProducts = () => {
   };
 
   const visibleProducts = useMemo(() => {
+    // Mặc định chỉ hiển thị sản phẩm đang bán (nếu user không chọn lọc trạng thái cụ thể)
     let list = products;
-    if (statusTab !== "all") list = list.filter(p => p.status === statusTab);
+    const hasStatusFilter = appliedFilters && appliedFilters.statuses.length > 0;
+    if (!hasStatusFilter) list = list.filter(p => p.status === "Đang bán");
 
     const q = appliedSearch.trim().toLowerCase();
     if (q) list = list.filter(p => p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q));
@@ -190,7 +192,7 @@ const BuyerProducts = () => {
       }
     }
     return list;
-  }, [products, statusTab, appliedSearch, appliedFilters]);
+  }, [products, appliedSearch, appliedFilters]);
 
   return (
     <div className="flex min-h-screen bg-muted/30">
