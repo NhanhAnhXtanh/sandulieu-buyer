@@ -50,7 +50,7 @@ import { services } from "@/data/services";
 const defaultItems: CartItem[] = [
   svcToCartItem(services[0]),
   svcToCartItem(services[1]),
-  svcToCartItem(services[5]),
+  svcToCartItem(services[2]),
 ];
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
