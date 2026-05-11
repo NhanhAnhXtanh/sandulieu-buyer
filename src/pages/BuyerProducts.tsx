@@ -3,11 +3,14 @@ import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { services } from "@/data/services";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Filter, Star, Search, X, Trash2, Image as ImageIcon } from "lucide-react";
+import { Filter, Star, Search, X, Trash2, Image as ImageIcon, ShoppingCart, CreditCard } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useCart } from "@/contexts/CartContext";
+const findService = (code: string) => services.find(s => s.id === code);
+import { toast } from "sonner";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -78,11 +81,28 @@ const sortOptions = ["Giá tăng dần", "Giá giảm dần", "Đánh giá tăng
 
 const BuyerProducts = () => {
   const navigate = useNavigate();
+  const { addItem, isInCart } = useCart();
   const [products] = useState<Product[]>(initialProducts);
   const [search, setSearch] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
-  const [statusTab, setStatusTab] = useState<"all" | ProductStatus>("all");
+
+  const handleAddToCart = (e: React.MouseEvent, code: string, name: string) => {
+    e.stopPropagation();
+    const svc = findService(code);
+    if (!svc) { toast.error("Sản phẩm chưa sẵn sàng đặt mua"); return; }
+    if (isInCart(svc.id)) { toast.info("Sản phẩm đã có trong giỏ hàng"); return; }
+    addItem(svc);
+    toast.success("Đã thêm vào giỏ hàng", { description: name });
+  };
+
+  const handleBuyNow = (e: React.MouseEvent, code: string, name: string) => {
+    e.stopPropagation();
+    const svc = findService(code);
+    if (!svc) { toast.error("Sản phẩm chưa sẵn sàng đặt mua"); return; }
+    if (!isInCart(svc.id)) addItem(svc);
+    navigate("/buyer/cart");
+  };
 
   const [advSearch, setAdvSearch] = useState("");
   const [advProductTypes, setAdvProductTypes] = useState<string[]>([]);
@@ -153,8 +173,10 @@ const BuyerProducts = () => {
   };
 
   const visibleProducts = useMemo(() => {
+    // Mặc định chỉ hiển thị sản phẩm đang bán (nếu user không chọn lọc trạng thái cụ thể)
     let list = products;
-    if (statusTab !== "all") list = list.filter(p => p.status === statusTab);
+    const hasStatusFilter = appliedFilters && appliedFilters.statuses.length > 0;
+    if (!hasStatusFilter) list = list.filter(p => p.status === "Đang bán");
 
     const q = appliedSearch.trim().toLowerCase();
     if (q) list = list.filter(p => p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q));
@@ -188,7 +210,7 @@ const BuyerProducts = () => {
       }
     }
     return list;
-  }, [products, statusTab, appliedSearch, appliedFilters]);
+  }, [products, appliedSearch, appliedFilters]);
 
   return (
     <div className="flex min-h-screen bg-muted/30">
@@ -236,14 +258,6 @@ const BuyerProducts = () => {
             </CardContent>
           </Card>
 
-          <Tabs value={statusTab} onValueChange={(v) => setStatusTab(v as typeof statusTab)}>
-            <TabsList className="flex-wrap h-auto">
-              <TabsTrigger value="all">Tất cả ({statusCounts.all})</TabsTrigger>
-              {allStatuses.map(s => (
-                <TabsTrigger key={s} value={s}>{s} ({statusCounts[s] || 0})</TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
 
           <Sheet open={filterOpen} onOpenChange={setFilterOpen}>
             <SheetContent className="w-[400px] sm:w-[440px] overflow-y-auto">
@@ -407,6 +421,22 @@ const BuyerProducts = () => {
                       </p>
                     </div>
                   </div>
+                  {product.status === "Đang bán" && (
+                    <div className="flex items-center gap-2 mt-4 pt-4 border-t">
+                      <Button size="sm" className="gap-1.5" onClick={(e) => handleBuyNow(e, product.code, product.name)}>
+                        <CreditCard className="w-4 h-4" /> Mua hàng
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant={findService(product.code) && isInCart(product.code) ? "secondary" : "outline"}
+                        className="gap-1.5"
+                        onClick={(e) => handleAddToCart(e, product.code, product.name)}
+                      >
+                        <ShoppingCart className="w-4 h-4" />
+                        {findService(product.code) && isInCart(product.code) ? "Đã thêm vào giỏ" : "Thêm vào giỏ hàng"}
+                      </Button>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             ))}
