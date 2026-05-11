@@ -214,54 +214,58 @@ const BuyerCatalog = () => {
             {services.map((svc) => (
               <Card key={svc.id} className="hover:shadow-md transition-shadow overflow-hidden">
                 <CardContent className="p-5">
-                  <div className="flex items-start gap-3 mb-3">
+                  <div className="flex items-start gap-4 mb-3">
                     {svc.thumbnail ? (
                       <img
                         src={svc.thumbnail}
                         alt={svc.name}
-                        className="w-20 h-16 rounded-lg object-cover shrink-0 border border-border"
+                        className="w-32 h-24 rounded-lg object-cover shrink-0 border border-border"
                         loading="lazy"
                       />
                     ) : (
-                      <div className="w-20 h-16 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                        <Database className="w-6 h-6 text-primary" />
+                      <div className="w-32 h-24 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                        <Database className="w-8 h-8 text-primary" />
                       </div>
                     )}
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1 flex-wrap">
+                      <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                         <span className="text-xs text-muted-foreground font-mono">{svc.id}</span>
                         {svc.productType && (
                           <Badge variant="outline" className="text-[10px] px-1.5 py-0 text-info border-info/30 bg-info/5">{svc.productType}</Badge>
                         )}
                         <Badge className={`${svc.categoryColor} text-white text-[10px] px-1.5 py-0`}>{svc.category}</Badge>
-                        {svc.formats.map((f) => (
-                          <Badge key={f} variant="outline" className="text-[10px] px-1.5 py-0">{f}</Badge>
+                      </div>
+                      <h3 className="font-semibold text-foreground text-base leading-snug mb-1">{svc.name}</h3>
+                      <p className="text-xs text-muted-foreground line-clamp-2">{svc.description}</p>
+                      <div className="flex flex-wrap gap-1.5 mt-2">
+                        {svc.tags.map((tag) => (
+                          <Badge key={tag} variant="outline" className="text-[10px] px-2 py-0.5 text-info border-info/30 bg-info/5">
+                            {tag}
+                          </Badge>
                         ))}
                       </div>
-                      <h3 className="font-semibold text-foreground text-sm">{svc.name}</h3>
-                      <p className="text-xs text-muted-foreground">{svc.provider}</p>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 mb-3">
-                    {svc.tags.map((tag) => (
-                      <Badge key={tag} variant="outline" className="text-[10px] px-2 py-0.5 text-info border-info/30 bg-info/5">
-                        ⓘ {tag}
-                      </Badge>
-                    ))}
-                  </div>
+                  <Separator className="my-3" />
 
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-3">
+                  <div className="grid grid-cols-3 gap-3 mb-4">
+                    <div>
+                      <div className="text-xs text-muted-foreground mb-0.5">Giá</div>
+                      <div className={`text-base font-bold ${svc.free ? "text-destructive" : "text-success"}`}>{svc.price}</div>
+                      {svc.priceUnit && <div className="text-[11px] text-muted-foreground">/{svc.priceUnit.replace(/^VND\//, "")}</div>}
+                    </div>
+                    <div>
+                      <div className="text-xs text-muted-foreground mb-0.5">Đã bán</div>
+                      <div className="text-base font-semibold text-foreground">{svc.sold} lượt</div>
+                    </div>
+                    <div>
+                      <div className="text-xs text-muted-foreground mb-0.5">Đánh giá</div>
                       <div className="flex items-center gap-1">
+                        <span className="text-base font-semibold text-foreground">{svc.rating}</span>
                         <Star className="w-3.5 h-3.5 text-warning fill-warning" />
-                        <span className="text-sm font-medium">{svc.rating}</span>
                       </div>
-                      <span className="text-xs text-muted-foreground">{svc.sold} lượt bán</span>
                     </div>
-                    <span className={`text-sm font-bold ${svc.free ? "text-destructive" : "text-primary"}`}>
-                      {svc.price}{svc.priceUnit ? ` (${svc.priceUnit})` : ""}
-                    </span>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2">
