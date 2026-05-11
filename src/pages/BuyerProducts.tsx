@@ -89,7 +89,7 @@ const BuyerProducts = () => {
 
   const handleAddToCart = (e: React.MouseEvent, code: string, name: string) => {
     e.stopPropagation();
-    const svc = getServiceById(code);
+    const svc = findService(code);
     if (!svc) { toast.error("Sản phẩm chưa sẵn sàng đặt mua"); return; }
     if (isInCart(svc.id)) { toast.info("Sản phẩm đã có trong giỏ hàng"); return; }
     addItem(svc);
@@ -98,7 +98,7 @@ const BuyerProducts = () => {
 
   const handleBuyNow = (e: React.MouseEvent, code: string, name: string) => {
     e.stopPropagation();
-    const svc = getServiceById(code);
+    const svc = findService(code);
     if (!svc) { toast.error("Sản phẩm chưa sẵn sàng đặt mua"); return; }
     if (!isInCart(svc.id)) addItem(svc);
     navigate("/buyer/cart");
