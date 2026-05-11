@@ -238,14 +238,6 @@ const BuyerProducts = () => {
             </CardContent>
           </Card>
 
-          <Tabs value={statusTab} onValueChange={(v) => setStatusTab(v as typeof statusTab)}>
-            <TabsList className="flex-wrap h-auto">
-              <TabsTrigger value="all">Tất cả ({statusCounts.all})</TabsTrigger>
-              {allStatuses.map(s => (
-                <TabsTrigger key={s} value={s}>{s} ({statusCounts[s] || 0})</TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
 
           <Sheet open={filterOpen} onOpenChange={setFilterOpen}>
             <SheetContent className="w-[400px] sm:w-[440px] overflow-y-auto">
