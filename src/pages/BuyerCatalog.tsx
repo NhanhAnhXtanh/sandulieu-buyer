@@ -212,15 +212,27 @@ const BuyerCatalog = () => {
           {/* Service Cards Grid */}
           <div className="grid grid-cols-2 gap-4">
             {services.map((svc) => (
-              <Card key={svc.id} className="hover:shadow-md transition-shadow">
+              <Card key={svc.id} className="hover:shadow-md transition-shadow overflow-hidden">
                 <CardContent className="p-5">
                   <div className="flex items-start gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                      <Database className="w-5 h-5 text-primary" />
-                    </div>
+                    {svc.thumbnail ? (
+                      <img
+                        src={svc.thumbnail}
+                        alt={svc.name}
+                        className="w-20 h-16 rounded-lg object-cover shrink-0 border border-border"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-20 h-16 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                        <Database className="w-6 h-6 text-primary" />
+                      </div>
+                    )}
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
+                      <div className="flex items-center gap-2 mb-1 flex-wrap">
                         <span className="text-xs text-muted-foreground font-mono">{svc.id}</span>
+                        {svc.productType && (
+                          <Badge variant="outline" className="text-[10px] px-1.5 py-0 text-info border-info/30 bg-info/5">{svc.productType}</Badge>
+                        )}
                         <Badge className={`${svc.categoryColor} text-white text-[10px] px-1.5 py-0`}>{svc.category}</Badge>
                         {svc.formats.map((f) => (
                           <Badge key={f} variant="outline" className="text-[10px] px-1.5 py-0">{f}</Badge>
