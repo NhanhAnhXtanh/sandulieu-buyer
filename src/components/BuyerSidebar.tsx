@@ -30,6 +30,12 @@ const sidebarSections: SidebarSection[] = [
     ],
   },
   {
+    label: "SẢN PHẨM DỮ LIỆU",
+    items: [
+      { icon: Package, label: "Sản phẩm của tôi", path: "/buyer/products", badge: "9" },
+    ],
+  },
+  {
     label: "KHAI THÁC DỮ LIỆU",
     items: [
       { icon: Search, label: "Catalog dịch vụ", path: "/buyer/catalog", badge: "662" },
