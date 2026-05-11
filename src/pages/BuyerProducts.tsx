@@ -80,7 +80,7 @@ const BuyerProducts = () => {
   const navigate = useNavigate();
   const [products] = useState<Product[]>(initialProducts);
   const [search, setSearch] = useState("");
-  const [, setAppliedSearch] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
   const [statusTab, setStatusTab] = useState<"all" | ProductStatus>("all");
 
@@ -143,7 +143,52 @@ const BuyerProducts = () => {
     return counts;
   }, [products]);
 
-  const visibleProducts = useMemo(() => products.filter(p => statusTab === "all" || p.status === statusTab), [products, statusTab]);
+  const parsePrice = (s: string) => Number(s.replace(/[^\d]/g, "")) || 0;
+  const parseRatingRange = (r: string): [number, number] => {
+    if (r === "4.5 - 5") return [4.5, 5];
+    if (r === "4.0 - 4.5") return [4.0, 4.499];
+    if (r === "3.0 - 4.0") return [3.0, 3.999];
+    if (r === "< 3.0") return [0, 2.999];
+    return [-1, -1];
+  };
+
+  const visibleProducts = useMemo(() => {
+    let list = products;
+    if (statusTab !== "all") list = list.filter(p => p.status === statusTab);
+
+    const q = appliedSearch.trim().toLowerCase();
+    if (q) list = list.filter(p => p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q));
+
+    if (appliedFilters) {
+      const f = appliedFilters;
+      const fq = f.search.trim().toLowerCase();
+      if (fq) list = list.filter(p => p.name.toLowerCase().includes(fq) || p.code.toLowerCase().includes(fq));
+      if (f.productTypes.length) list = list.filter(p => f.productTypes.includes(p.productType));
+      if (f.categories.length) list = list.filter(p => f.categories.includes(p.category));
+      if (f.statuses.length) list = list.filter(p => f.statuses.includes(p.status));
+      if (f.tags.length) list = list.filter(p => p.tags.some(t => f.tags.includes(t)));
+      const pf = parsePrice(f.priceFrom); const pt = parsePrice(f.priceTo);
+      if (f.priceFrom) list = list.filter(p => parsePrice(p.price) >= pf);
+      if (f.priceTo) list = list.filter(p => parsePrice(p.price) <= pt);
+      if (f.rating) {
+        if (f.rating === "Chưa có đánh giá") list = list.filter(p => p.rating == null);
+        else { const [lo, hi] = parseRatingRange(f.rating); list = list.filter(p => p.rating != null && p.rating >= lo && p.rating <= hi); }
+      }
+      if (f.sort) {
+        const sorted = [...list];
+        switch (f.sort) {
+          case "Giá tăng dần": sorted.sort((a,b)=>parsePrice(a.price)-parsePrice(b.price)); break;
+          case "Giá giảm dần": sorted.sort((a,b)=>parsePrice(b.price)-parsePrice(a.price)); break;
+          case "Đánh giá tăng dần": sorted.sort((a,b)=>(a.rating??0)-(b.rating??0)); break;
+          case "Đánh giá giảm dần": sorted.sort((a,b)=>(b.rating??0)-(a.rating??0)); break;
+          case "Lượt bán tăng dần": sorted.sort((a,b)=>parsePrice(a.sold)-parsePrice(b.sold)); break;
+          case "Lượt bán giảm dần": sorted.sort((a,b)=>parsePrice(b.sold)-parsePrice(a.sold)); break;
+        }
+        list = sorted;
+      }
+    }
+    return list;
+  }, [products, statusTab, appliedSearch, appliedFilters]);
 
   return (
     <div className="flex min-h-screen bg-muted/30">
@@ -152,7 +197,7 @@ const BuyerProducts = () => {
         <BuyerHeader />
         <main className="flex-1 overflow-y-auto p-6 space-y-6">
           <div className="flex items-center justify-between">
-            <h1 className="text-3xl font-bold text-foreground">Sản phẩm của tôi</h1>
+            <h1 className="text-3xl font-bold text-foreground">Sản phẩm</h1>
           </div>
 
           <Card>
