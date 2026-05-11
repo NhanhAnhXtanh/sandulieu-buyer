@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Filter, Star, Search, X, Trash2, Image as ImageIcon, ShoppingCart, CreditCard } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
-import { getServiceById } from "@/data/services";
+const findService = (code: string) => services.find(s => s.id === code);
 import { toast } from "sonner";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Label } from "@/components/ui/label";
