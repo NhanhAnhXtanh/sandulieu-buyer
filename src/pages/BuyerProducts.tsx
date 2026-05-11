@@ -197,7 +197,7 @@ const BuyerProducts = () => {
         <BuyerHeader />
         <main className="flex-1 overflow-y-auto p-6 space-y-6">
           <div className="flex items-center justify-between">
-            <h1 className="text-3xl font-bold text-foreground">Sản phẩm của tôi</h1>
+            <h1 className="text-3xl font-bold text-foreground">Sản phẩm</h1>
           </div>
 
           <Card>
