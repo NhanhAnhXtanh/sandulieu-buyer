@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import {
   LayoutDashboard, BarChart3, Bell, Search, ShoppingCart, Key, Box, Gavel,
-  MessageSquare, FileText, Wallet, ShieldCheck, HelpCircle, BookOpen, Settings, Shield, Package, ChevronDown, Ticket,
+  MessageSquare, FileText, Wallet, ShieldCheck, HelpCircle, BookOpen, Settings, Shield, Package, ChevronDown, Ticket, FileSignature,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
