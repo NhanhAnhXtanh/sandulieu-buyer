@@ -3,41 +3,15 @@ import PublicLayout from "@/components/PublicLayout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Database, Gavel, FileText, ShieldAlert, ArrowRight, LogIn, Sparkles } from "lucide-react";
+import { Database, Gavel, Newspaper, Megaphone, HelpCircle, MessageSquare, ArrowRight, LogIn, Sparkles } from "lucide-react";
 
 const features = [
-  {
-    icon: Database,
-    title: "Catalog dịch vụ dữ liệu",
-    desc: "Khám phá hơn 77 bộ dữ liệu thuộc 18 lĩnh vực do các cơ quan nhà nước cung cấp.",
-    to: "/public/catalog",
-    badge: "Khả dụng",
-    available: true,
-  },
-  {
-    icon: Gavel,
-    title: "Phiên đấu giá",
-    desc: "Theo dõi các phiên đấu giá đang diễn ra và kết quả các phiên đã đóng (chỉ xem).",
-    to: "/public/auctions",
-    badge: "Sắp ra mắt",
-    available: false,
-  },
-  {
-    icon: FileText,
-    title: "Pháp lý & Mẫu biểu",
-    desc: "Tải về các hợp đồng mẫu, hợp đồng khung và biểu mẫu chuẩn dưới dạng PDF.",
-    to: "/public/legal",
-    badge: "Sắp ra mắt",
-    available: false,
-  },
-  {
-    icon: ShieldAlert,
-    title: "Tra cứu vi phạm",
-    desc: "Danh sách tổ chức/cá nhân bị khóa hoặc cảnh cáo trên sàn để tăng tính minh bạch.",
-    to: "/public/violations",
-    badge: "Sắp ra mắt",
-    available: false,
-  },
+  { icon: Newspaper, title: "Tin tức & Thông báo", desc: "Cập nhật mới nhất về chính sách, sự kiện và hướng dẫn sử dụng Sàn.", to: "/public/news", badge: "Khả dụng", available: true },
+  { icon: Database, title: "Catalog dịch vụ dữ liệu", desc: "Khám phá hơn 77 bộ dữ liệu thuộc 18 lĩnh vực do các cơ quan nhà nước cung cấp.", to: "/public/catalog", badge: "Khả dụng", available: true },
+  { icon: Gavel, title: "Phiên đấu giá", desc: "Theo dõi minh bạch các phiên đấu giá đang diễn ra và kết quả các phiên đã đóng.", to: "/public/auctions", badge: "Khả dụng", available: true },
+  { icon: Megaphone, title: "Nhu cầu mua / bán", desc: "Bảng tin công khai các yêu cầu chào giá (RFQ) và chào bán dữ liệu trên Sàn.", to: "/public/demands", badge: "Khả dụng", available: true },
+  { icon: HelpCircle, title: "Câu hỏi thường gặp", desc: "Tìm câu trả lời nhanh cho các thắc mắc phổ biến về tài khoản, API, thanh toán.", to: "/public/faq", badge: "Khả dụng", available: true },
+  { icon: MessageSquare, title: "Liên hệ", desc: "Kênh hỗ trợ qua tổng đài 24/7, email, và form liên hệ trực tuyến.", to: "/public/contact", badge: "Khả dụng", available: true },
 ];
 
 const PublicLanding = () => {
@@ -93,9 +67,9 @@ const PublicLanding = () => {
       <section className="container mx-auto px-4 py-12 md:py-16">
         <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Bạn có thể xem gì?</h2>
-          <p className="text-sm text-muted-foreground">Truy cập miễn phí 4 khu vực thông tin công khai dưới đây.</p>
+          <p className="text-sm text-muted-foreground">Truy cập miễn phí 6 khu vực thông tin công khai dưới đây.</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {features.map((f) => {
             const Icon = f.icon;
             return (
