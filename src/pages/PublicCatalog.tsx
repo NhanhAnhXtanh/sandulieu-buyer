@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Search, Star, ArrowRight, Database, X, Eye, LogIn, SlidersHorizontal, Building2 } from "lucide-react";
 import { services } from "@/data/services";
 
@@ -24,6 +25,15 @@ const PublicCatalog = () => {
   const [selectedProductTypes, setSelectedProductTypes] = useState<string[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [selectedStatuses, setSelectedStatuses] = useState<string[]>([]);
+  const [selectedFrequencies, setSelectedFrequencies] = useState<string[]>([]);
+  const [selectedFormats, setSelectedFormats] = useState<string[]>([]);
+  const [priceFrom, setPriceFrom] = useState("");
+  const [priceTo, setPriceTo] = useState("");
+  const [ratingRange, setRatingRange] = useState<string>("");
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+  const [sortBy, setSortBy] = useState<string>("");
 
   const productTypeOptions = useMemo(
     () => Array.from(new Set(services.map((s) => s.productType).filter(Boolean))) as string[],
@@ -37,28 +47,63 @@ const PublicCatalog = () => {
     () => Array.from(new Set(services.flatMap((s) => s.tags))),
     []
   );
+  const statusOptions = ["Nháp", "Chờ thẩm định", "Đang bán", "Từ chối", "Ngừng bán"];
+  const frequencyOptions = ["Realtime", "Hàng giờ", "Hàng ngày", "Hàng tuần", "Hàng tháng", "Hàng quý", "Hàng năm"];
+  const formatOptions = ["DB", "File", "API"];
 
   const toggle = (list: string[], setList: (v: string[]) => void, value: string) => {
     setList(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
+  };
+
+  const parsePrice = (p: string) => Number((p || "").replace(/[^\d]/g, "")) || 0;
+  const parseDMY = (d: string) => {
+    // accepts dd/mm/yyyy or yyyy-mm-dd
+    if (!d) return 0;
+    if (d.includes("/")) {
+      const [dd, mm, yyyy] = d.split("/");
+      return new Date(`${yyyy}-${mm}-${dd}`).getTime();
+    }
+    return new Date(d).getTime();
   };
 
   const activeFilterCount =
     selectedProductTypes.length +
     selectedCategories.length +
     selectedTags.length +
-    (filterSearch ? 1 : 0);
+    selectedStatuses.length +
+    selectedFrequencies.length +
+    selectedFormats.length +
+    (filterSearch ? 1 : 0) +
+    (priceFrom || priceTo ? 1 : 0) +
+    (ratingRange ? 1 : 0) +
+    (dateFrom || dateTo ? 1 : 0) +
+    (sortBy ? 1 : 0);
 
   const clearAllFilters = () => {
     setFilterSearch("");
     setSelectedProductTypes([]);
     setSelectedCategories([]);
     setSelectedTags([]);
+    setSelectedStatuses([]);
+    setSelectedFrequencies([]);
+    setSelectedFormats([]);
+    setPriceFrom("");
+    setPriceTo("");
+    setRatingRange("");
+    setDateFrom("");
+    setDateTo("");
+    setSortBy("");
   };
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const fq = filterSearch.trim().toLowerCase();
-    return services.filter((s) => {
+    const pFrom = priceFrom ? Number(priceFrom) : null;
+    const pTo = priceTo ? Number(priceTo) : null;
+    const dFrom = dateFrom ? new Date(dateFrom).getTime() : null;
+    const dTo = dateTo ? new Date(dateTo).getTime() : null;
+
+    let result = services.filter((s) => {
       if (q) {
         const match =
           s.name.toLowerCase().includes(q) ||
@@ -78,9 +123,42 @@ const PublicCatalog = () => {
       if (selectedProductTypes.length && !selectedProductTypes.includes(s.productType || "")) return false;
       if (selectedCategories.length && !selectedCategories.includes(s.category)) return false;
       if (selectedTags.length && !s.tags.some((t) => selectedTags.includes(t))) return false;
+      if (selectedStatuses.length && !selectedStatuses.includes(s.status)) return false;
+      if (selectedFrequencies.length && !selectedFrequencies.includes(s.tanSuatCapNhat)) return false;
+      if (selectedFormats.length && !s.formats.some((f) => selectedFormats.includes(f))) return false;
+
+      const price = parsePrice(s.price);
+      if (pFrom !== null && price < pFrom) return false;
+      if (pTo !== null && price > pTo) return false;
+
+      if (ratingRange) {
+        const [lo, hi] = ratingRange.split("-").map(Number);
+        if (s.rating < lo || s.rating > hi) return false;
+      }
+
+      const created = parseDMY(s.ngayDang);
+      if (dFrom !== null && created < dFrom) return false;
+      if (dTo !== null && created > dTo) return false;
+
       return true;
     });
-  }, [searchQuery, filterSearch, selectedProductTypes, selectedCategories, selectedTags]);
+
+    if (sortBy) {
+      result = [...result].sort((a, b) => {
+        switch (sortBy) {
+          case "newest": return parseDMY(b.ngayDang) - parseDMY(a.ngayDang);
+          case "oldest": return parseDMY(a.ngayDang) - parseDMY(b.ngayDang);
+          case "price_asc": return parsePrice(a.price) - parsePrice(b.price);
+          case "price_desc": return parsePrice(b.price) - parsePrice(a.price);
+          case "rating_desc": return b.rating - a.rating;
+          case "sold_desc": return b.sold - a.sold;
+          default: return 0;
+        }
+      });
+    }
+
+    return result;
+  }, [searchQuery, filterSearch, selectedProductTypes, selectedCategories, selectedTags, selectedStatuses, selectedFrequencies, selectedFormats, priceFrom, priceTo, ratingRange, dateFrom, dateTo, sortBy]);
 
   return (
     <PublicLayout>
