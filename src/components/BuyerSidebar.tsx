@@ -3,8 +3,9 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import {
   LayoutDashboard, BarChart3, Bell, Search, ShoppingCart, Key, Box, Gavel,
-  MessageSquare, FileText, Wallet, ShieldCheck, HelpCircle, BookOpen, Settings, Shield, Package, ChevronDown, Ticket, FileSignature,
+  MessageSquare, FileText, Wallet, ShieldCheck, HelpCircle, BookOpen, Settings, Shield, Package, ChevronDown, Ticket, FileSignature, LogOut,
 } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
 
 interface SidebarItem {
@@ -194,6 +195,16 @@ const BuyerSidebar = () => {
           <p className="text-sm font-medium truncate">Nguyễn Văn An</p>
           <p className="text-xs opacity-60 truncate">Công ty TNHH FinTec...</p>
         </div>
+        <button
+          onClick={() => {
+            toast({ title: "Đã đăng xuất", description: "Hẹn gặp lại bạn." });
+            navigate("/login");
+          }}
+          title="Đăng xuất"
+          className="p-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors"
+        >
+          <LogOut className="w-4 h-4" />
+        </button>
       </div>
     </aside>
   );
