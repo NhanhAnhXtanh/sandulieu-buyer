@@ -91,9 +91,11 @@ const BuyerProducts = () => {
     e.stopPropagation();
     const svc = findService(code);
     if (!svc) { toast.error("Sản phẩm chưa sẵn sàng đặt mua"); return; }
-    if (isInCart(svc.id)) { toast.info("Sản phẩm đã có trong giỏ hàng"); return; }
-    addItem(svc);
-    toast.success("Đã thêm vào giỏ hàng", { description: name });
+    if (!isInCart(svc.id)) {
+      addItem(svc);
+      toast.success("Đã thêm vào giỏ hàng", { description: name });
+    }
+    navigate("/buyer/cart");
   };
 
   const handleBuyNow = (e: React.MouseEvent, code: string, name: string) => {
@@ -101,7 +103,7 @@ const BuyerProducts = () => {
     const svc = findService(code);
     if (!svc) { toast.error("Sản phẩm chưa sẵn sàng đặt mua"); return; }
     if (!isInCart(svc.id)) addItem(svc);
-    navigate("/buyer/cart");
+    navigate("/buyer/cart?mode=buy");
   };
 
   const [advSearch, setAdvSearch] = useState("");
@@ -402,6 +404,21 @@ const BuyerProducts = () => {
                         </div>
                       )}
                     </div>
+                    {product.status === "Đang bán" && (
+                      <div className="flex flex-col items-end gap-2 shrink-0 ml-auto">
+                        <Button size="sm" className="gap-1.5 w-full" onClick={(e) => handleBuyNow(e, product.code, product.name)}>
+                          <CreditCard className="w-4 h-4" /> Mua hàng
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="gap-1.5 w-full"
+                          onClick={(e) => handleAddToCart(e, product.code, product.name)}
+                        >
+                          <ShoppingCart className="w-4 h-4" /> Thêm vào giỏ hàng
+                        </Button>
+                      </div>
+                    )}
                   </div>
                   <div className="grid grid-cols-3 gap-4 mt-4">
                     <div>
@@ -421,22 +438,6 @@ const BuyerProducts = () => {
                       </p>
                     </div>
                   </div>
-                  {product.status === "Đang bán" && (
-                    <div className="flex items-center gap-2 mt-4 pt-4 border-t">
-                      <Button size="sm" className="gap-1.5" onClick={(e) => handleBuyNow(e, product.code, product.name)}>
-                        <CreditCard className="w-4 h-4" /> Mua hàng
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant={findService(product.code) && isInCart(product.code) ? "secondary" : "outline"}
-                        className="gap-1.5"
-                        onClick={(e) => handleAddToCart(e, product.code, product.name)}
-                      >
-                        <ShoppingCart className="w-4 h-4" />
-                        {findService(product.code) && isInCart(product.code) ? "Đã thêm vào giỏ" : "Thêm vào giỏ hàng"}
-                      </Button>
-                    </div>
-                  )}
                 </CardContent>
               </Card>
             ))}

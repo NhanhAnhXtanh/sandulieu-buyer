@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card } from "@/components/ui/card";
@@ -32,6 +32,8 @@ const bankAccounts = [
 
 const BuyerCart = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isBuyMode = searchParams.get("mode") === "buy";
   const { items, removeItem, clearAll, addItem, isInCart } = useCart();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [currentStep, setCurrentStep] = useState(1); // 1=cart, 2=summary, 3=payment, 4=consent
@@ -96,7 +98,7 @@ const BuyerCart = () => {
         <BuyerHeader />
         <main className="flex-1 p-6 overflow-auto">
           <div className="mb-6">
-            <h1 className="text-2xl font-bold text-foreground">Giỏ hàng</h1>
+            <h1 className="text-2xl font-bold text-foreground">{isBuyMode ? "Mua hàng" : "Giỏ hàng"}</h1>
             <p className="text-muted-foreground mt-1">Xem xét và thanh toán các dịch vụ dữ liệu bạn đã chọn</p>
           </div>
 
