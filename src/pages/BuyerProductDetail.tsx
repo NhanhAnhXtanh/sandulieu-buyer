@@ -37,8 +37,38 @@ const BuyerProductDetail = () => {
   const { addItem, isInCart } = useCart();
 
   const [status] = useState<ProductStatus>(initialStatus);
-  const [reviews] = useState(initialReviews);
+  const [reviews, setReviews] = useState(initialReviews);
   const [changelog] = useState(initialChangelog);
+  const [reviewContent, setReviewContent] = useState("");
+  const [reviewStars, setReviewStars] = useState(0);
+  const [hoverStars, setHoverStars] = useState(0);
+  const [reviewFiles, setReviewFiles] = useState<File[]>([]);
+
+  const handleFilePick = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files) return;
+    setReviewFiles(prev => [...prev, ...Array.from(e.target.files!)]);
+    e.target.value = "";
+  };
+  const removeFile = (idx: number) => setReviewFiles(prev => prev.filter((_, i) => i !== idx));
+
+  const submitReview = () => {
+    if (reviewStars === 0) { toast.error("Vui lòng chọn số sao đánh giá"); return; }
+    if (!reviewContent.trim()) { toast.error("Vui lòng nhập nội dung đánh giá"); return; }
+    const newReview = {
+      id: Date.now(),
+      author: "Bạn",
+      org: "Khách hàng",
+      date: new Date().toLocaleDateString("vi-VN"),
+      stars: reviewStars,
+      content: reviewContent.trim(),
+      replies: [] as { id: number; author: string; date: string; content: string }[],
+    };
+    setReviews(prev => [newReview, ...prev]);
+    setReviewContent("");
+    setReviewStars(0);
+    setReviewFiles([]);
+    toast.success("Đã gửi đánh giá", { description: `${reviewStars} sao · ${reviewFiles.length} file đính kèm` });
+  };
 
   const productCode = id || "SP-TC-001";
   const productName = "Báo cáo tín dụng doanh nghiệp toàn diện";
