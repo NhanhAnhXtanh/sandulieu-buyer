@@ -289,6 +289,89 @@ const PublicCatalog = () => {
                 onToggle={(v) => toggle(selectedTags, setSelectedTags, v)}
               />
               <Separator />
+              <CheckboxGroup
+                label="Trạng thái"
+                options={statusOptions}
+                selected={selectedStatuses}
+                onToggle={(v) => toggle(selectedStatuses, setSelectedStatuses, v)}
+              />
+              <Separator />
+              <div>
+                <Label className="text-sm font-medium">Giá (đ)</Label>
+                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 mt-2">
+                  <Input
+                    type="number"
+                    placeholder="Từ"
+                    value={priceFrom}
+                    onChange={(e) => setPriceFrom(e.target.value)}
+                  />
+                  <span className="text-muted-foreground">—</span>
+                  <Input
+                    type="number"
+                    placeholder="Đến"
+                    value={priceTo}
+                    onChange={(e) => setPriceTo(e.target.value)}
+                  />
+                </div>
+              </div>
+              <Separator />
+              <div>
+                <Label className="text-sm font-medium">Đánh giá</Label>
+                <Select value={ratingRange} onValueChange={(v) => setRatingRange(v === "_all" ? "" : v)}>
+                  <SelectTrigger className="mt-2">
+                    <SelectValue placeholder="Chọn khoảng đánh giá" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="_all">Tất cả</SelectItem>
+                    <SelectItem value="4.5-5">4.5 ★ trở lên</SelectItem>
+                    <SelectItem value="4-5">4 ★ trở lên</SelectItem>
+                    <SelectItem value="3-5">3 ★ trở lên</SelectItem>
+                    <SelectItem value="0-3">Dưới 3 ★</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <Separator />
+              <CheckboxGroup
+                label="Tần suất cập nhật"
+                options={frequencyOptions}
+                selected={selectedFrequencies}
+                onToggle={(v) => toggle(selectedFrequencies, setSelectedFrequencies, v)}
+              />
+              <Separator />
+              <CheckboxGroup
+                label="Định dạng"
+                options={formatOptions}
+                selected={selectedFormats}
+                onToggle={(v) => toggle(selectedFormats, setSelectedFormats, v)}
+              />
+              <Separator />
+              <div>
+                <Label className="text-sm font-medium">Ngày tạo</Label>
+                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 mt-2">
+                  <Input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} />
+                  <span className="text-muted-foreground">—</span>
+                  <Input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
+                </div>
+              </div>
+              <Separator />
+              <div>
+                <Label className="text-sm font-medium">Sắp xếp</Label>
+                <Select value={sortBy} onValueChange={(v) => setSortBy(v === "_none" ? "" : v)}>
+                  <SelectTrigger className="mt-2">
+                    <SelectValue placeholder="Chọn cách sắp xếp" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="_none">Mặc định</SelectItem>
+                    <SelectItem value="newest">Mới nhất</SelectItem>
+                    <SelectItem value="oldest">Cũ nhất</SelectItem>
+                    <SelectItem value="price_asc">Giá tăng dần</SelectItem>
+                    <SelectItem value="price_desc">Giá giảm dần</SelectItem>
+                    <SelectItem value="rating_desc">Đánh giá cao nhất</SelectItem>
+                    <SelectItem value="sold_desc">Bán chạy nhất</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <Separator />
               <div className="flex gap-2 pt-2 pb-4">
                 <Button className="flex-1" onClick={() => setFilterOpen(false)}>Áp dụng</Button>
                 <Button variant="outline" className="flex-1" onClick={() => setFilterOpen(false)}>Hủy</Button>
