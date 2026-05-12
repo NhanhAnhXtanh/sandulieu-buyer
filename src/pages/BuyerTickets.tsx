@@ -15,7 +15,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { Search, List, LayoutGrid, Ticket as TicketIcon, CalendarIcon } from "lucide-react";
+import { Search, List, LayoutGrid, Ticket as TicketIcon, CalendarIcon, X } from "lucide-react";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 
