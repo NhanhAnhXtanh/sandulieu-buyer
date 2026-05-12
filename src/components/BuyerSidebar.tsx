@@ -64,6 +64,7 @@ const sidebarSections: SidebarSection[] = [
       { icon: ShoppingCart, label: "Giỏ hàng", path: "/buyer/cart", badge: "3" },
       { icon: MessageSquare, label: "Nhu cầu mua của tôi", path: "/buyer/rfq", badge: "5" },
       { icon: FileText, label: "Đơn hàng & Hợp đồng", path: "/buyer/orders" },
+      { icon: FileSignature, label: "Hợp đồng điện tử", path: "/buyer/e-contracts", badge: "13" },
       { icon: Wallet, label: "Ví & Thanh toán", path: "/buyer/wallet" },
       { icon: Ticket, label: "Quản lý ticket", path: "/buyer/tickets", badge: "2" },
     ],
