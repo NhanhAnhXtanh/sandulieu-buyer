@@ -58,6 +58,11 @@ import BuyerEContractDetail from "./pages/BuyerEContractDetail.tsx";
 import PublicLanding from "./pages/PublicLanding.tsx";
 import PublicCatalog from "./pages/PublicCatalog.tsx";
 import PublicCatalogDetail from "./pages/PublicCatalogDetail.tsx";
+import PublicNews from "./pages/PublicNews.tsx";
+import PublicAuctions from "./pages/PublicAuctions.tsx";
+import PublicDemands from "./pages/PublicDemands.tsx";
+import PublicFaq from "./pages/PublicFaq.tsx";
+import PublicContact from "./pages/PublicContact.tsx";
 import { CartProvider } from "./contexts/CartContext.tsx";
 
 const queryClient = new QueryClient();
@@ -74,6 +79,11 @@ const App = () => (
           <Route path="/public" element={<PublicLanding />} />
           <Route path="/public/catalog" element={<PublicCatalog />} />
           <Route path="/public/catalog/:id" element={<PublicCatalogDetail />} />
+          <Route path="/public/news" element={<PublicNews />} />
+          <Route path="/public/auctions" element={<PublicAuctions />} />
+          <Route path="/public/demands" element={<PublicDemands />} />
+          <Route path="/public/faq" element={<PublicFaq />} />
+          <Route path="/public/contact" element={<PublicContact />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
