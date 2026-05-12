@@ -1,0 +1,151 @@
+import { useNavigate } from "react-router-dom";
+import PublicLayout from "@/components/PublicLayout";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Database, Gavel, FileText, ShieldAlert, ArrowRight, LogIn, Sparkles } from "lucide-react";
+
+const features = [
+  {
+    icon: Database,
+    title: "Catalog dịch vụ dữ liệu",
+    desc: "Khám phá hơn 77 bộ dữ liệu thuộc 18 lĩnh vực do các cơ quan nhà nước cung cấp.",
+    to: "/public/catalog",
+    badge: "Khả dụng",
+    available: true,
+  },
+  {
+    icon: Gavel,
+    title: "Phiên đấu giá",
+    desc: "Theo dõi các phiên đấu giá đang diễn ra và kết quả các phiên đã đóng (chỉ xem).",
+    to: "/public/auctions",
+    badge: "Sắp ra mắt",
+    available: false,
+  },
+  {
+    icon: FileText,
+    title: "Pháp lý & Mẫu biểu",
+    desc: "Tải về các hợp đồng mẫu, hợp đồng khung và biểu mẫu chuẩn dưới dạng PDF.",
+    to: "/public/legal",
+    badge: "Sắp ra mắt",
+    available: false,
+  },
+  {
+    icon: ShieldAlert,
+    title: "Tra cứu vi phạm",
+    desc: "Danh sách tổ chức/cá nhân bị khóa hoặc cảnh cáo trên sàn để tăng tính minh bạch.",
+    to: "/public/violations",
+    badge: "Sắp ra mắt",
+    available: false,
+  },
+];
+
+const PublicLanding = () => {
+  const navigate = useNavigate();
+  return (
+    <PublicLayout>
+      {/* Hero */}
+      <section className="bg-gradient-to-br from-primary via-primary to-primary/80 text-primary-foreground">
+        <div className="container mx-auto px-4 py-16 md:py-24">
+          <div className="max-w-3xl">
+            <Badge className="bg-warning text-warning-foreground mb-4 gap-1">
+              <Sparkles className="w-3.5 h-3.5" /> Khu vực công khai
+            </Badge>
+            <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-4">
+              Sàn Dữ liệu Quốc gia
+            </h1>
+            <p className="text-base md:text-lg text-primary-foreground/85 mb-8 max-w-2xl">
+              Cổng thông tin minh bạch về dịch vụ dữ liệu, phiên đấu giá, hợp đồng mẫu và danh sách vi phạm.
+              Tham khảo miễn phí — đăng nhập để giao dịch.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Button size="lg" variant="secondary" className="gap-2" onClick={() => navigate("/public/catalog")}>
+                Khám phá Catalog <ArrowRight className="w-4 h-4" />
+              </Button>
+              <Button size="lg" variant="outline" className="gap-2 bg-transparent border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground" onClick={() => navigate("/login")}>
+                <LogIn className="w-4 h-4" /> Đăng nhập để giao dịch
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="container mx-auto px-4 -mt-10 relative z-10">
+        <Card className="shadow-lg">
+          <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-6 p-6">
+            {[
+              { v: "77", l: "Bộ dữ liệu" },
+              { v: "18", l: "Lĩnh vực" },
+              { v: "662", l: "Chỉ tiêu thống kê" },
+              { v: "24/7", l: "Cập nhật thời gian thực" },
+            ].map((s) => (
+              <div key={s.l} className="text-center">
+                <div className="text-2xl md:text-3xl font-bold text-primary">{s.v}</div>
+                <div className="text-xs md:text-sm text-muted-foreground mt-1">{s.l}</div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* Features */}
+      <section className="container mx-auto px-4 py-12 md:py-16">
+        <div className="text-center mb-10">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Bạn có thể xem gì?</h2>
+          <p className="text-sm text-muted-foreground">Truy cập miễn phí 4 khu vực thông tin công khai dưới đây.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {features.map((f) => {
+            const Icon = f.icon;
+            return (
+              <Card
+                key={f.title}
+                className={`hover:shadow-md transition-all cursor-pointer ${!f.available && "opacity-70"}`}
+                onClick={() => f.available && navigate(f.to)}
+              >
+                <CardContent className="p-6 flex items-start gap-4">
+                  <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                    <Icon className="h-6 w-6 text-primary" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="font-semibold text-foreground">{f.title}</h3>
+                      <Badge variant={f.available ? "default" : "outline"} className="text-[10px]">{f.badge}</Badge>
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-3">{f.desc}</p>
+                    <Button variant="ghost" size="sm" className="px-0 h-auto text-primary gap-1" disabled={!f.available}>
+                      Truy cập <ArrowRight className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="container mx-auto px-4 pb-16">
+        <Card className="bg-muted/40 border-dashed">
+          <CardContent className="p-8 text-center">
+            <h3 className="text-xl font-bold text-foreground mb-2">Sẵn sàng giao dịch dữ liệu?</h3>
+            <p className="text-sm text-muted-foreground mb-5">
+              Đăng nhập để đăng ký dịch vụ, tham gia đấu giá, ký hợp đồng điện tử và quản lý API key.
+            </p>
+            <div className="flex justify-center gap-3">
+              <Button onClick={() => navigate("/login")} className="gap-2">
+                <LogIn className="w-4 h-4" /> Đăng nhập
+              </Button>
+              <Button variant="outline" onClick={() => navigate("/register")}>
+                Tạo tài khoản mới
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+    </PublicLayout>
+  );
+};
+
+export default PublicLanding;
