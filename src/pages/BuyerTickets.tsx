@@ -185,6 +185,14 @@ const BuyerTickets = () => {
                 </Select>
               </div>
             </CardContent>
+            {hasActiveFilters && (
+              <div className="flex items-center justify-between border-t px-4 py-2 bg-muted/30">
+                <span className="text-xs text-muted-foreground">Đang lọc · {filtered.length} kết quả</span>
+                <Button variant="ghost" size="sm" className="gap-1 text-destructive hover:text-destructive" onClick={clearFilters}>
+                  <X className="w-4 h-4" /> Xoá bộ lọc
+                </Button>
+              </div>
+            )}
           </Card>
 
           {view === "list" ? (
