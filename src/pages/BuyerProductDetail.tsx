@@ -107,16 +107,6 @@ const BuyerProductDetail = () => {
                   </div>
                 </div>
               </div>
-              {status === "Đang bán" && (
-                <div className="flex flex-col gap-2 shrink-0">
-                  <Button size="sm" className="gap-1.5 bg-gold text-navy hover:bg-gold/90" onClick={handleBuyNow}>
-                    <CreditCard className="w-4 h-4" /> Mua hàng
-                  </Button>
-                  <Button size="sm" variant="outline" className="gap-1.5 bg-transparent border-white/40 text-primary-foreground hover:bg-white/10 hover:text-primary-foreground" onClick={handleAddToCart}>
-                    <ShoppingCart className="w-4 h-4" /> Thêm vào giỏ hàng
-                  </Button>
-                </div>
-              )}
             </div>
           </div>
 
