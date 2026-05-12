@@ -32,6 +32,8 @@ const bankAccounts = [
 
 const BuyerCart = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isBuyMode = searchParams.get("mode") === "buy";
   const { items, removeItem, clearAll, addItem, isInCart } = useCart();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [currentStep, setCurrentStep] = useState(1); // 1=cart, 2=summary, 3=payment, 4=consent
