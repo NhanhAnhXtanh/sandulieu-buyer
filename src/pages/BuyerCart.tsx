@@ -16,7 +16,7 @@ import {
   Plus, Search, Database, X, Check, Copy, QrCode, ArrowRight, ArrowLeft,
   ChevronRight, AlertCircle,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { useCart, CartItem } from "@/contexts/CartContext";
 import { services } from "@/data/services";
@@ -34,9 +34,18 @@ const BuyerCart = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const isBuyMode = searchParams.get("mode") === "buy";
+  const buySid = searchParams.get("sid");
   const { items, removeItem, clearAll, addItem, isInCart } = useCart();
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [currentStep, setCurrentStep] = useState(1); // 1=cart, 2=summary, 3=payment, 4=consent
+  const [selectedIds, setSelectedIds] = useState<string[]>(buySid ? [buySid] : []);
+  const [currentStep, setCurrentStep] = useState(isBuyMode && buySid ? 2 : 1); // 1=cart, 2=summary, 3=payment, 4=consent
+
+  useEffect(() => {
+    if (isBuyMode && buySid && !selectedIds.includes(buySid)) {
+      setSelectedIds([buySid]);
+      setCurrentStep((s) => (s === 1 ? 2 : s));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isBuyMode, buySid]);
   const [addServiceOpen, setAddServiceOpen] = useState(false);
   const [serviceSearch, setServiceSearch] = useState("");
 
