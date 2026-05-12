@@ -94,6 +94,11 @@ const BuyerTickets = () => {
   const [dateTo, setDateTo] = useState<Date | undefined>();
 
   const assignees = useMemo(() => Array.from(new Set(ticketsSeed.map(t => t.assignee))), []);
+  const hasActiveFilters = !!search || status !== "all" || priority !== "all" || assignee !== "all" || !!dateFrom || !!dateTo;
+  const clearFilters = () => {
+    setSearch(""); setStatus("all"); setPriority("all"); setAssignee("all");
+    setDateFrom(undefined); setDateTo(undefined);
+  };
 
   const filtered = ticketsSeed.filter(t => {
     if (search) {
