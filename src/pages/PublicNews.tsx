@@ -1,0 +1,159 @@
+import { useState, useMemo } from "react";
+import PublicLayout from "@/components/PublicLayout";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Search, Newspaper, Calendar, Eye, ArrowRight, Info } from "lucide-react";
+
+interface NewsItem {
+  id: string;
+  category: "Thông báo" | "Chính sách" | "Sự kiện" | "Hướng dẫn";
+  title: string;
+  excerpt: string;
+  publishedAt: string;
+  views: number;
+  pinned?: boolean;
+}
+
+const newsList: NewsItem[] = [
+  {
+    id: "N-2026-051",
+    category: "Thông báo",
+    title: "Nâng cấp hệ thống đấu giá phiên bản 2.5 - Hỗ trợ ký số HSM",
+    excerpt: "Từ 15/05/2026, toàn bộ phiên đấu giá sẽ tích hợp ký số HSM theo chuẩn quốc gia, tăng cường bảo mật và minh bạch giao dịch.",
+    publishedAt: "10/05/2026",
+    views: 1248,
+    pinned: true,
+  },
+  {
+    id: "N-2026-050",
+    category: "Chính sách",
+    title: "Ban hành Thông tư 05/2026 hướng dẫn quản lý dữ liệu cá nhân trên Sàn",
+    excerpt: "Bộ TTTT ban hành Thông tư mới quy định về phân loại, mã hóa và xử lý dữ liệu cá nhân khi giao dịch trên Sàn Dữ liệu Quốc gia.",
+    publishedAt: "08/05/2026",
+    views: 892,
+  },
+  {
+    id: "N-2026-049",
+    category: "Sự kiện",
+    title: "Hội thảo \"Thị trường dữ liệu Việt Nam 2026\" - Đăng ký tham dự",
+    excerpt: "Hội thảo quy mô quốc gia với sự tham dự của 200+ tổ chức, diễn ra ngày 25/05/2026 tại Trung tâm Hội nghị Quốc gia.",
+    publishedAt: "05/05/2026",
+    views: 2103,
+  },
+  {
+    id: "N-2026-048",
+    category: "Hướng dẫn",
+    title: "Hướng dẫn đăng ký tài khoản tổ chức bằng VNeID doanh nghiệp",
+    excerpt: "Quy trình 5 bước giúp tổ chức của bạn xác thực và mở tài khoản giao dịch trong vòng 24 giờ.",
+    publishedAt: "02/05/2026",
+    views: 1567,
+  },
+  {
+    id: "N-2026-047",
+    category: "Thông báo",
+    title: "Bổ sung 12 bộ dữ liệu mới thuộc lĩnh vực Y tế và Giao thông",
+    excerpt: "Sàn vừa cập nhật 12 bộ dữ liệu công cộng từ Bộ Y tế và Cục Đường bộ, sẵn sàng cho khai thác từ tháng 5/2026.",
+    publishedAt: "28/04/2026",
+    views: 945,
+  },
+  {
+    id: "N-2026-046",
+    category: "Chính sách",
+    title: "Cập nhật biểu phí giao dịch Q2/2026",
+    excerpt: "Áp dụng biểu phí mới với mức ưu đãi cho các tổ chức khoa học - giáo dục, có hiệu lực từ 01/06/2026.",
+    publishedAt: "25/04/2026",
+    views: 678,
+  },
+];
+
+const categoryColor: Record<NewsItem["category"], string> = {
+  "Thông báo": "bg-[hsl(var(--info))]/10 text-[hsl(var(--info))]",
+  "Chính sách": "bg-[hsl(var(--warning))]/10 text-[hsl(var(--warning))]",
+  "Sự kiện": "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))]",
+  "Hướng dẫn": "bg-primary/10 text-primary",
+};
+
+const PublicNews = () => {
+  const [search, setSearch] = useState("");
+  const [activeCat, setActiveCat] = useState<string>("all");
+
+  const cats = ["all", "Thông báo", "Chính sách", "Sự kiện", "Hướng dẫn"];
+
+  const filtered = useMemo(() => {
+    return newsList.filter((n) => {
+      if (activeCat !== "all" && n.category !== activeCat) return false;
+      if (search && !n.title.toLowerCase().includes(search.toLowerCase()) && !n.excerpt.toLowerCase().includes(search.toLowerCase())) return false;
+      return true;
+    });
+  }, [search, activeCat]);
+
+  return (
+    <PublicLayout>
+      <div className="container mx-auto px-4 py-8">
+        <div className="flex items-center gap-3 mb-2">
+          <Newspaper className="w-6 h-6 text-primary" />
+          <h1 className="text-2xl md:text-3xl font-bold text-foreground">Tin tức &amp; Thông báo</h1>
+        </div>
+        <p className="text-sm text-muted-foreground mb-6">Cập nhật mới nhất từ Sàn Dữ liệu Quốc gia</p>
+
+        <Card className="mb-4 bg-[hsl(var(--info))]/5 border-[hsl(var(--info))]/30">
+          <CardContent className="p-3 flex items-center gap-2 text-xs text-[hsl(var(--info))]">
+            <Info className="w-4 h-4 shrink-0" />
+            <span>Bạn đang ở chế độ khách. Một số nội dung chi tiết yêu cầu đăng nhập.</span>
+          </CardContent>
+        </Card>
+
+        <div className="flex flex-col md:flex-row gap-3 mb-6">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input placeholder="Tìm kiếm tin tức..." className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)} />
+          </div>
+          <div className="flex gap-1 flex-wrap">
+            {cats.map((c) => (
+              <Button
+                key={c}
+                size="sm"
+                variant={activeCat === c ? "default" : "outline"}
+                onClick={() => setActiveCat(c)}
+              >
+                {c === "all" ? "Tất cả" : c}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {filtered.map((n) => (
+            <Card key={n.id} className="hover:shadow-md transition-all cursor-pointer">
+              <CardContent className="p-5">
+                <div className="flex items-center gap-2 mb-3">
+                  <Badge className={categoryColor[n.category]}>{n.category}</Badge>
+                  {n.pinned && <Badge variant="outline" className="text-[10px]">Ghim</Badge>}
+                </div>
+                <h3 className="font-semibold text-foreground mb-2 line-clamp-2">{n.title}</h3>
+                <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{n.excerpt}</p>
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <div className="flex items-center gap-3">
+                    <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {n.publishedAt}</span>
+                    <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {n.views.toLocaleString()}</span>
+                  </div>
+                  <Button variant="ghost" size="sm" className="h-auto px-0 text-primary gap-1">
+                    Đọc thêm <ArrowRight className="w-3 h-3" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {filtered.length === 0 && (
+          <div className="text-center py-16 text-muted-foreground">Không tìm thấy tin tức phù hợp</div>
+        )}
+      </div>
+    </PublicLayout>
+  );
+};
+
+export default PublicNews;
