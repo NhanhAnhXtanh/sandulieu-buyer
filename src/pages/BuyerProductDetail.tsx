@@ -261,8 +261,69 @@ const BuyerProductDetail = () => {
               <p className="text-sm text-muted-foreground">{reviews.length} đánh giá · Trung bình 4,9/5</p>
             </CardHeader>
             <CardContent className="space-y-5">
+              <div className="p-4 border rounded-lg bg-muted/20 space-y-3">
+                <p className="text-sm font-semibold">Viết đánh giá của bạn</p>
+                <div>
+                  <p className="text-xs text-muted-foreground mb-1">Đánh giá sao</p>
+                  <div className="flex items-center gap-1">
+                    {Array.from({ length: 5 }).map((_, i) => {
+                      const v = i + 1;
+                      const active = v <= (hoverStars || reviewStars);
+                      return (
+                        <button
+                          key={i}
+                          type="button"
+                          onMouseEnter={() => setHoverStars(v)}
+                          onMouseLeave={() => setHoverStars(0)}
+                          onClick={() => setReviewStars(v)}
+                          className="p-0.5"
+                          aria-label={`${v} sao`}
+                        >
+                          <Star className={`w-6 h-6 transition-colors ${active ? "text-warning fill-warning" : "text-muted-foreground"}`} />
+                        </button>
+                      );
+                    })}
+                    {reviewStars > 0 && <span className="ml-2 text-sm font-medium">{reviewStars}/5</span>}
+                  </div>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground mb-1">Nội dung</p>
+                  <Textarea
+                    value={reviewContent}
+                    onChange={(e) => setReviewContent(e.target.value)}
+                    placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm này..."
+                    maxLength={1000}
+                    className="min-h-[96px]"
+                  />
+                  <p className="text-xs text-muted-foreground mt-1 text-right">{reviewContent.length}/1000</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground mb-1">File đính kèm (tuỳ chọn)</p>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <label className="inline-flex items-center gap-2 px-3 py-1.5 text-sm border rounded-md cursor-pointer hover:bg-muted">
+                      <Paperclip className="w-4 h-4" /> Chọn file
+                      <input type="file" multiple className="hidden" onChange={handleFilePick} />
+                    </label>
+                    {reviewFiles.map((f, i) => (
+                      <Badge key={i} variant="outline" className="gap-1 pr-1">
+                        <Paperclip className="w-3 h-3" />
+                        <span className="max-w-[160px] truncate">{f.name}</span>
+                        <button type="button" onClick={() => removeFile(i)} className="ml-1 hover:bg-muted rounded p-0.5">
+                          <X className="w-3 h-3" />
+                        </button>
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex justify-end">
+                  <Button onClick={submitReview} className="gap-2">
+                    <Send className="w-4 h-4" /> Gửi đánh giá
+                  </Button>
+                </div>
+              </div>
+
               {reviews.map((r, i) => (
-                <div key={r.id} className={i > 0 ? "pt-4 border-t" : ""}>
+                <div key={r.id} className="pt-4 border-t">
                   <div className="flex items-center justify-between mb-1">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground">{r.author.charAt(0)}</div>
