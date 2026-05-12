@@ -16,7 +16,7 @@ import {
   Plus, Search, Database, X, Check, Copy, QrCode, ArrowRight, ArrowLeft,
   ChevronRight, AlertCircle,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { useCart, CartItem } from "@/contexts/CartContext";
 import { services } from "@/data/services";
