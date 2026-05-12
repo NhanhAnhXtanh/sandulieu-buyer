@@ -75,24 +75,18 @@ const BuyerProductDetail = () => {
             <ArrowLeft className="w-4 h-4" /> Quay lại Sản phẩm
           </Link>
 
-          <div className="bg-warning/10 border border-warning/30 rounded-lg p-3">
-            <p className="text-sm text-warning font-medium flex items-center gap-2">
-              <Eye className="w-4 h-4" /> Đang xem ở chế độ khách hàng (tab xem trước)
-            </p>
-          </div>
-
           <div className="bg-gradient-to-br from-navy to-navy-dark rounded-xl p-8 text-primary-foreground relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-white/5 -translate-y-1/2 translate-x-1/2" />
             <div className="relative z-10 flex items-start gap-5">
               <div className="w-16 h-16 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
                 <Database className="w-8 h-8 text-gold" />
               </div>
-              <div>
+              <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap mb-2">
-                  <span className="text-sm opacity-80">{id || "SP-TC-001"}</span>
+                  <span className="text-sm opacity-80">{productCode}</span>
                   <Badge className={statusBadgeClass[status]}>{status}</Badge>
                 </div>
-                <h1 className="text-3xl font-bold mb-1">Báo cáo tín dụng doanh nghiệp toàn diện</h1>
+                <h1 className="text-3xl font-bold mb-1">{productName}</h1>
                 <p className="text-base opacity-80 max-w-2xl">
                   Phân tích tín dụng 360° cho doanh nghiệp · 842.000 DN trong CSDL · Cập nhật hàng tuần.
                 </p>
@@ -113,6 +107,16 @@ const BuyerProductDetail = () => {
                   </div>
                 </div>
               </div>
+              {status === "Đang bán" && (
+                <div className="flex flex-col gap-2 shrink-0">
+                  <Button size="sm" className="gap-1.5 bg-gold text-navy hover:bg-gold/90" onClick={handleBuyNow}>
+                    <CreditCard className="w-4 h-4" /> Mua hàng
+                  </Button>
+                  <Button size="sm" variant="outline" className="gap-1.5 bg-transparent border-white/40 text-primary-foreground hover:bg-white/10 hover:text-primary-foreground" onClick={handleAddToCart}>
+                    <ShoppingCart className="w-4 h-4" /> Thêm vào giỏ hàng
+                  </Button>
+                </div>
+              )}
             </div>
           </div>
 
