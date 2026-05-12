@@ -404,6 +404,21 @@ const BuyerProducts = () => {
                         </div>
                       )}
                     </div>
+                    {product.status === "Đang bán" && (
+                      <div className="flex flex-col items-end gap-2 shrink-0 ml-auto">
+                        <Button size="sm" className="gap-1.5 w-full" onClick={(e) => handleBuyNow(e, product.code, product.name)}>
+                          <CreditCard className="w-4 h-4" /> Mua hàng
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="gap-1.5 w-full"
+                          onClick={(e) => handleAddToCart(e, product.code, product.name)}
+                        >
+                          <ShoppingCart className="w-4 h-4" /> Thêm vào giỏ hàng
+                        </Button>
+                      </div>
+                    )}
                   </div>
                   <div className="grid grid-cols-3 gap-4 mt-4">
                     <div>
@@ -423,22 +438,6 @@ const BuyerProducts = () => {
                       </p>
                     </div>
                   </div>
-                  {product.status === "Đang bán" && (
-                    <div className="flex items-center gap-2 mt-4 pt-4 border-t">
-                      <Button size="sm" className="gap-1.5" onClick={(e) => handleBuyNow(e, product.code, product.name)}>
-                        <CreditCard className="w-4 h-4" /> Mua hàng
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant={findService(product.code) && isInCart(product.code) ? "secondary" : "outline"}
-                        className="gap-1.5"
-                        onClick={(e) => handleAddToCart(e, product.code, product.name)}
-                      >
-                        <ShoppingCart className="w-4 h-4" />
-                        {findService(product.code) && isInCart(product.code) ? "Đã thêm vào giỏ" : "Thêm vào giỏ hàng"}
-                      </Button>
-                    </div>
-                  )}
                 </CardContent>
               </Card>
             ))}
