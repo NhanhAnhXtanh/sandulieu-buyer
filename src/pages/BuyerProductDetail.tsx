@@ -6,8 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   ArrowLeft, DollarSign, Star, CheckCircle, Database,
-  History, MessageSquare, FileText, Shield, RefreshCcw, Tag, CreditCard, ShoppingCart
+  History, MessageSquare, FileText, Shield, RefreshCcw, Tag, CreditCard, ShoppingCart, Paperclip, X, Send
 } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
 import { Link, useParams, useSearchParams, useNavigate } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { services } from "@/data/services";
