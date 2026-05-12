@@ -3,8 +3,9 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import {
   LayoutDashboard, BarChart3, Bell, Search, ShoppingCart, Key, Box, Gavel,
-  MessageSquare, FileText, Wallet, ShieldCheck, HelpCircle, BookOpen, Settings, Shield, Package, ChevronDown, Ticket, FileSignature,
+  MessageSquare, FileText, Wallet, ShieldCheck, HelpCircle, BookOpen, Settings, Shield, Package, ChevronDown, Ticket, FileSignature, LogOut,
 } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
 
 interface SidebarItem {
