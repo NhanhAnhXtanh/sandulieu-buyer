@@ -91,9 +91,11 @@ const BuyerProducts = () => {
     e.stopPropagation();
     const svc = findService(code);
     if (!svc) { toast.error("Sản phẩm chưa sẵn sàng đặt mua"); return; }
-    if (isInCart(svc.id)) { toast.info("Sản phẩm đã có trong giỏ hàng"); return; }
-    addItem(svc);
-    toast.success("Đã thêm vào giỏ hàng", { description: name });
+    if (!isInCart(svc.id)) {
+      addItem(svc);
+      toast.success("Đã thêm vào giỏ hàng", { description: name });
+    }
+    navigate("/buyer/cart");
   };
 
   const handleBuyNow = (e: React.MouseEvent, code: string, name: string) => {
@@ -101,7 +103,7 @@ const BuyerProducts = () => {
     const svc = findService(code);
     if (!svc) { toast.error("Sản phẩm chưa sẵn sàng đặt mua"); return; }
     if (!isInCart(svc.id)) addItem(svc);
-    navigate("/buyer/cart");
+    navigate("/buyer/cart?mode=buy");
   };
 
   const [advSearch, setAdvSearch] = useState("");
