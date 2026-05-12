@@ -195,6 +195,16 @@ const BuyerSidebar = () => {
           <p className="text-sm font-medium truncate">Nguyễn Văn An</p>
           <p className="text-xs opacity-60 truncate">Công ty TNHH FinTec...</p>
         </div>
+        <button
+          onClick={() => {
+            toast({ title: "Đã đăng xuất", description: "Hẹn gặp lại bạn." });
+            navigate("/login");
+          }}
+          title="Đăng xuất"
+          className="p-2 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors"
+        >
+          <LogOut className="w-4 h-4" />
+        </button>
       </div>
     </aside>
   );
