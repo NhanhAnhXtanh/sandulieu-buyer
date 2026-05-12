@@ -103,7 +103,7 @@ const BuyerProducts = () => {
     const svc = findService(code);
     if (!svc) { toast.error("Sản phẩm chưa sẵn sàng đặt mua"); return; }
     if (!isInCart(svc.id)) addItem(svc);
-    navigate("/buyer/cart?mode=buy");
+    navigate(`/buyer/cart?mode=buy&sid=${encodeURIComponent(svc.id)}`);
   };
 
   const [advSearch, setAdvSearch] = useState("");
