@@ -32,6 +32,9 @@ interface Product {
   rating: number | null;
   tags: string[];
   thumbnail?: string;
+  purchased?: boolean;
+  purchasedAt?: string;
+  orderCode?: string;
 }
 
 const productTypes: ProductType[] = ["Gói sản phẩm", "Dịch vụ khai thác dữ liệu (API)", "Dịch vụ phân tích dữ liệu"];
@@ -61,15 +64,16 @@ const categoryBadgeStyles: Record<string, string> = {
 };
 
 const initialProducts: Product[] = [
-  { code: "SP-TC-001", category: "Tài chính", status: "Đang bán", productType: "Gói sản phẩm", name: "Báo cáo tín dụng doanh nghiệp toàn diện", shortDesc: "Báo cáo tín dụng 200K SME · cập nhật hàng quý · phù hợp cho ngân hàng & tổ chức cho vay.", price: "48.000.000 ₫", unit: "/bộ/quý", sold: "142 lượt", rating: 4.9, tags: ["Credit Scoring", "SME", "Ngân hàng"], thumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=120&h=80&fit=crop" },
-  { code: "SP-TC-002", category: "Tài chính", status: "Đang bán", productType: "Dịch vụ khai thác dữ liệu (API)", name: "Chỉ số thị trường chứng khoán realtime", shortDesc: "API streaming chỉ số thị trường realtime · 50ms latency · phục vụ trading & risk monitoring.", price: "15.000.000 ₫", unit: "/tháng", sold: "89 lượt", rating: 4.8, tags: ["Realtime", "Chứng khoán"], thumbnail: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=120&h=80&fit=crop" },
-  { code: "SP-TC-003", category: "Tài chính", status: "Đang bán", productType: "Dịch vụ khai thác dữ liệu (API)", name: "Dữ liệu tỷ giá ngoại tệ 28 cặp", shortDesc: "API tỷ giá 28 cặp ngoại tệ chính · cập nhật theo phút · ổn định 99.9% uptime.", price: "8.000.000 ₫", unit: "/tháng", sold: "124 lượt", rating: 4.7, tags: ["Ngoại tệ", "Realtime"], thumbnail: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=120&h=80&fit=crop" },
+  { code: "SP-TC-001", category: "Tài chính", status: "Đang bán", productType: "Gói sản phẩm", name: "Báo cáo tín dụng doanh nghiệp toàn diện", shortDesc: "Báo cáo tín dụng 200K SME · cập nhật hàng quý · phù hợp cho ngân hàng & tổ chức cho vay.", price: "48.000.000 ₫", unit: "/bộ/quý", sold: "142 lượt", rating: 4.9, tags: ["Credit Scoring", "SME", "Ngân hàng"], thumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=120&h=80&fit=crop", purchased: true, purchasedAt: "2026-04-12", orderCode: "OD-2026-0412-001" },
+  { code: "SP-TC-002", category: "Tài chính", status: "Đang bán", productType: "Dịch vụ khai thác dữ liệu (API)", name: "Chỉ số thị trường chứng khoán realtime", shortDesc: "API streaming chỉ số thị trường realtime · 50ms latency · phục vụ trading & risk monitoring.", price: "15.000.000 ₫", unit: "/tháng", sold: "89 lượt", rating: 4.8, tags: ["Realtime", "Chứng khoán"], thumbnail: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=120&h=80&fit=crop", purchased: true, purchasedAt: "2026-04-05", orderCode: "OD-2026-0405-007" },
+  { code: "SP-TC-003", category: "Tài chính", status: "Đang bán", productType: "Dịch vụ khai thác dữ liệu (API)", name: "Dữ liệu tỷ giá ngoại tệ 28 cặp", shortDesc: "API tỷ giá 28 cặp ngoại tệ chính · cập nhật theo phút · ổn định 99.9% uptime.", price: "8.000.000 ₫", unit: "/tháng", sold: "124 lượt", rating: 4.7, tags: ["Ngoại tệ", "Realtime"], thumbnail: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=120&h=80&fit=crop", purchased: true, purchasedAt: "2026-03-22", orderCode: "OD-2026-0322-014" },
   { code: "SP-TC-004", category: "Kinh tế", status: "Chờ thẩm định", productType: "Dịch vụ phân tích dữ liệu", name: "Dự báo kinh tế vĩ mô 2026-2027", shortDesc: "Mô hình ML dự báo GDP, CPI, tỷ giá · methodology XGBoost · báo cáo phân tích kèm theo.", price: "35.000.000 ₫", unit: "/bộ", sold: "—", rating: null, tags: ["Vĩ mô", "GDP"], thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=120&h=80&fit=crop" },
   { code: "SP-TC-005", category: "Tài chính", status: "Chờ thẩm định", productType: "Gói sản phẩm", name: "Phân tích ngành ngân hàng Q1/2026", shortDesc: "Bộ dữ liệu phân tích ngành ngân hàng Q1/2026 · 30+ chỉ tiêu · so sánh top 20 ngân hàng.", price: "25.000.000 ₫", unit: "/bộ", sold: "—", rating: null, tags: ["Ngân hàng", "SME"], thumbnail: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=120&h=80&fit=crop" },
   { code: "SP-TC-006", category: "Bất động sản", status: "Nháp", productType: "Gói sản phẩm", name: "Báo cáo thị trường bất động sản TP.HCM Q1/2026", shortDesc: "Tổng hợp giao dịch BĐS TP.HCM Q1/2026 · phân khúc, giá, thanh khoản, dự báo 6 tháng.", price: "18.000.000 ₫", unit: "/bộ", sold: "—", rating: null, tags: ["BĐS"], thumbnail: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=120&h=80&fit=crop" },
   { code: "SP-TC-007", category: "Tài chính", status: "Từ chối", productType: "Dịch vụ phân tích dữ liệu", name: "Phân tích rủi ro tín dụng cá nhân 2025", shortDesc: "Mô hình scoring rủi ro tín dụng cá nhân · accuracy 87% · API call & batch processing.", price: "12.000.000 ₫", unit: "/bộ", sold: "—", rating: null, tags: ["Rủi ro", "Credit Scoring"], thumbnail: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=120&h=80&fit=crop" },
   { code: "SP-TC-008", category: "Kinh tế", status: "Ngừng bán", productType: "Gói sản phẩm", name: "Dữ liệu GDP theo tỉnh thành 2020-2025", shortDesc: "Dữ liệu GDP 63 tỉnh thành 2020-2025 · cấu trúc CSV/Parquet · kèm data dictionary.", price: "22.000.000 ₫", unit: "/bộ", sold: "—", rating: null, tags: ["GDP", "Vĩ mô"], thumbnail: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=120&h=80&fit=crop" },
-  { code: "SP-TC-009", category: "Tài chính", status: "Đang bán", productType: "Gói sản phẩm", name: "Bộ dữ liệu lịch sử giao dịch CK 2020-2025", shortDesc: "Lịch sử giao dịch chứng khoán 2020-2025 · 5 năm · OHLCV + corporate actions.", price: "85.000.000 ₫", unit: "/bộ", sold: "32 lượt", rating: 4.8, tags: ["Chứng khoán"], thumbnail: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=120&h=80&fit=crop" },
+  { code: "SP-TC-009", category: "Tài chính", status: "Đang bán", productType: "Gói sản phẩm", name: "Bộ dữ liệu lịch sử giao dịch CK 2020-2025", shortDesc: "Lịch sử giao dịch chứng khoán 2020-2025 · 5 năm · OHLCV + corporate actions.", price: "85.000.000 ₫", unit: "/bộ", sold: "32 lượt", rating: 4.8, tags: ["Chứng khoán"], thumbnail: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=120&h=80&fit=crop", purchased: true, purchasedAt: "2026-02-18", orderCode: "OD-2026-0218-022" },
+  { code: "SP-TC-010", category: "Kinh tế", status: "Đang bán", productType: "Dịch vụ phân tích dữ liệu", name: "Báo cáo phân tích ngành bán lẻ 2025", shortDesc: "Phân tích thị phần & xu hướng tiêu dùng ngành bán lẻ · 50+ chỉ tiêu · cập nhật quý.", price: "28.000.000 ₫", unit: "/bộ", sold: "67 lượt", rating: 4.6, tags: ["Bán lẻ", "Tiêu dùng"], thumbnail: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=120&h=80&fit=crop", purchased: true, purchasedAt: "2026-01-30", orderCode: "OD-2026-0130-031" },
 ];
 
 const categories = ["Tài chính", "Kinh tế", "Bất động sản", "Y tế", "Giáo dục"];
@@ -221,7 +225,10 @@ const BuyerProducts = () => {
         <BuyerHeader />
         <main className="flex-1 overflow-y-auto p-6 space-y-6">
           <div className="flex items-center justify-between">
-            <h1 className="text-3xl font-bold text-foreground">Sản phẩm</h1>
+            <div>
+              <h1 className="text-3xl font-bold text-foreground">Sản phẩm của tôi</h1>
+              <p className="text-sm text-muted-foreground mt-1">Danh sách các sản phẩm bạn đã giao dịch mua thành công</p>
+            </div>
           </div>
 
           <Card>

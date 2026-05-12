@@ -32,7 +32,7 @@ const sidebarSections: SidebarSection[] = [
   {
     label: "SẢN PHẨM DỮ LIỆU",
     items: [
-      { icon: Package, label: "Sản phẩm", path: "/buyer/products", badge: "9" },
+      { icon: Package, label: "Sản phẩm của tôi", path: "/buyer/products", badge: "5" },
     ],
   },
   {
