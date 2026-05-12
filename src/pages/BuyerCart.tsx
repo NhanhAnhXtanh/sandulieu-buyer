@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card } from "@/components/ui/card";
