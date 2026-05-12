@@ -5,8 +5,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { Search, Star, ArrowRight, Database, X, Eye, LogIn } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Search, Star, ArrowRight, Database, X, Eye, LogIn, SlidersHorizontal, Building2 } from "lucide-react";
 import { services } from "@/data/services";
 
 const popularTags = ["VNeID", "CCCD", "Mã số thuế", "Hộ khẩu", "BHXH", "Đăng ký xe"];
@@ -14,18 +17,70 @@ const popularTags = ["VNeID", "CCCD", "Mã số thuế", "Hộ khẩu", "BHXH", 
 const PublicCatalog = () => {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
+  const [filterOpen, setFilterOpen] = useState(false);
+
+  // Advanced filters
+  const [filterSearch, setFilterSearch] = useState("");
+  const [selectedProductTypes, setSelectedProductTypes] = useState<string[]>([]);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+
+  const productTypeOptions = useMemo(
+    () => Array.from(new Set(services.map((s) => s.productType).filter(Boolean))) as string[],
+    []
+  );
+  const categoryOptions = useMemo(
+    () => Array.from(new Set(services.map((s) => s.category))),
+    []
+  );
+  const tagOptions = useMemo(
+    () => Array.from(new Set(services.flatMap((s) => s.tags))),
+    []
+  );
+
+  const toggle = (list: string[], setList: (v: string[]) => void, value: string) => {
+    setList(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
+  };
+
+  const activeFilterCount =
+    selectedProductTypes.length +
+    selectedCategories.length +
+    selectedTags.length +
+    (filterSearch ? 1 : 0);
+
+  const clearAllFilters = () => {
+    setFilterSearch("");
+    setSelectedProductTypes([]);
+    setSelectedCategories([]);
+    setSelectedTags([]);
+  };
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return services;
-    return services.filter(
-      (s) =>
-        s.name.toLowerCase().includes(q) ||
-        s.id.toLowerCase().includes(q) ||
-        s.description.toLowerCase().includes(q) ||
-        s.tags.some((t) => t.toLowerCase().includes(q))
-    );
-  }, [searchQuery]);
+    const fq = filterSearch.trim().toLowerCase();
+    return services.filter((s) => {
+      if (q) {
+        const match =
+          s.name.toLowerCase().includes(q) ||
+          s.id.toLowerCase().includes(q) ||
+          s.description.toLowerCase().includes(q) ||
+          s.provider.toLowerCase().includes(q) ||
+          s.tags.some((t) => t.toLowerCase().includes(q));
+        if (!match) return false;
+      }
+      if (fq) {
+        const match =
+          s.name.toLowerCase().includes(fq) ||
+          s.id.toLowerCase().includes(fq) ||
+          s.provider.toLowerCase().includes(fq);
+        if (!match) return false;
+      }
+      if (selectedProductTypes.length && !selectedProductTypes.includes(s.productType || "")) return false;
+      if (selectedCategories.length && !selectedCategories.includes(s.category)) return false;
+      if (selectedTags.length && !s.tags.some((t) => selectedTags.includes(t))) return false;
+      return true;
+    });
+  }, [searchQuery, filterSearch, selectedProductTypes, selectedCategories, selectedTags]);
 
   return (
     <PublicLayout>
@@ -51,7 +106,7 @@ const PublicCatalog = () => {
           {services.length} bộ dữ liệu · 18 lĩnh vực — cập nhật thời gian thực
         </p>
 
-        {/* Search */}
+        {/* Search & Filter */}
         <Card className="mb-6">
           <CardContent className="p-4">
             <div className="flex gap-3">
@@ -72,6 +127,24 @@ const PublicCatalog = () => {
                   </button>
                 )}
               </div>
+              <Button
+                variant={activeFilterCount > 0 ? "default" : "outline"}
+                className="gap-1.5"
+                onClick={() => setFilterOpen(true)}
+              >
+                <SlidersHorizontal className="w-4 h-4" />
+                Bộ lọc
+                {activeFilterCount > 0 && (
+                  <Badge variant="secondary" className="ml-1 h-5 w-5 p-0 justify-center text-xs bg-primary-foreground text-primary">
+                    {activeFilterCount}
+                  </Badge>
+                )}
+              </Button>
+              {activeFilterCount > 0 && (
+                <Button variant="ghost" size="sm" onClick={clearAllFilters} className="text-destructive hover:text-destructive">
+                  <X className="w-4 h-4 mr-1" /> Xoá bộ lọc
+                </Button>
+              )}
             </div>
             <div className="flex items-center gap-2 mt-3 flex-wrap">
               <span className="text-sm text-muted-foreground">Phổ biến:</span>
@@ -88,6 +161,66 @@ const PublicCatalog = () => {
             </div>
           </CardContent>
         </Card>
+
+        {/* Filter Sheet */}
+        <Sheet open={filterOpen} onOpenChange={setFilterOpen}>
+          <SheetContent className="w-[420px] sm:w-[420px] overflow-y-auto">
+            <SheetHeader>
+              <SheetTitle>Bộ lọc nâng cao</SheetTitle>
+            </SheetHeader>
+            <div className="space-y-5 mt-4">
+              <div>
+                <Label className="text-sm font-medium">Tìm kiếm</Label>
+                <div className="relative mt-1">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    placeholder="Tên sản phẩm, mã sản phẩm..."
+                    className="pl-9 pr-9"
+                    value={filterSearch}
+                    onChange={(e) => setFilterSearch(e.target.value)}
+                  />
+                  {filterSearch && (
+                    <button
+                      onClick={() => setFilterSearch("")}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+              </div>
+              <Separator />
+              <CheckboxGroup
+                label="Loại sản phẩm"
+                options={productTypeOptions}
+                selected={selectedProductTypes}
+                onToggle={(v) => toggle(selectedProductTypes, setSelectedProductTypes, v)}
+              />
+              <Separator />
+              <CheckboxGroup
+                label="Lĩnh vực"
+                options={categoryOptions}
+                selected={selectedCategories}
+                onToggle={(v) => toggle(selectedCategories, setSelectedCategories, v)}
+              />
+              <Separator />
+              <CheckboxGroup
+                label="Tags"
+                options={tagOptions}
+                selected={selectedTags}
+                onToggle={(v) => toggle(selectedTags, setSelectedTags, v)}
+              />
+              <Separator />
+              <div className="flex gap-2 pt-2 pb-4">
+                <Button className="flex-1" onClick={() => setFilterOpen(false)}>Áp dụng</Button>
+                <Button variant="outline" className="flex-1" onClick={() => setFilterOpen(false)}>Hủy</Button>
+                <Button variant="ghost" onClick={clearAllFilters} className="text-destructive hover:text-destructive">
+                  Xoá
+                </Button>
+              </div>
+            </div>
+          </SheetContent>
+        </Sheet>
 
         {/* Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -120,6 +253,12 @@ const PublicCatalog = () => {
                       </Badge>
                     </div>
                     <h3 className="font-semibold text-foreground text-base leading-snug mb-1">{svc.name}</h3>
+                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
+                      <Building2 className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">
+                        Đơn vị chủ quản: <span className="font-medium text-foreground">{svc.provider}</span>
+                      </span>
+                    </div>
                     <p className="text-xs text-muted-foreground line-clamp-2">{svc.description}</p>
                     <div className="flex flex-wrap gap-1.5 mt-2">
                       {svc.tags.map((tag) => (
@@ -170,7 +309,7 @@ const PublicCatalog = () => {
         {filtered.length === 0 && (
           <Card className="mt-6">
             <CardContent className="p-8 text-center text-sm text-muted-foreground">
-              Không tìm thấy dịch vụ phù hợp với "{searchQuery}".
+              Không tìm thấy dịch vụ phù hợp.
             </CardContent>
           </Card>
         )}
@@ -178,5 +317,45 @@ const PublicCatalog = () => {
     </PublicLayout>
   );
 };
+
+const CheckboxGroup = ({
+  label,
+  options,
+  selected,
+  onToggle,
+}: {
+  label: string;
+  options: string[];
+  selected: string[];
+  onToggle: (v: string) => void;
+}) => (
+  <div>
+    <Label className="text-sm font-medium">{label}</Label>
+    {selected.length > 0 && (
+      <div className="flex flex-wrap gap-1 mt-1.5">
+        {selected.map((v) => (
+          <Badge key={v} variant="secondary" className="text-xs gap-1">
+            {v}
+            <X className="w-3 h-3 cursor-pointer" onClick={() => onToggle(v)} />
+          </Badge>
+        ))}
+      </div>
+    )}
+    <div className="space-y-1.5 mt-2 max-h-48 overflow-y-auto">
+      {options.map((opt) => (
+        <div key={opt} className="flex items-center gap-2">
+          <Checkbox
+            id={`${label}-${opt}`}
+            checked={selected.includes(opt)}
+            onCheckedChange={() => onToggle(opt)}
+          />
+          <label htmlFor={`${label}-${opt}`} className="text-sm text-foreground cursor-pointer">
+            {opt}
+          </label>
+        </div>
+      ))}
+    </div>
+  </div>
+);
 
 export default PublicCatalog;
