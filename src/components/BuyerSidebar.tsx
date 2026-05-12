@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import {
   LayoutDashboard, BarChart3, Bell, Search, ShoppingCart, Key, Box, Gavel,
-  MessageSquare, FileText, Wallet, ShieldCheck, HelpCircle, BookOpen, Settings, Shield, Package, ChevronDown, Ticket,
+  MessageSquare, FileText, Wallet, ShieldCheck, HelpCircle, BookOpen, Settings, Shield, Package, ChevronDown, Ticket, FileSignature,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
@@ -64,6 +64,7 @@ const sidebarSections: SidebarSection[] = [
       { icon: ShoppingCart, label: "Giỏ hàng", path: "/buyer/cart", badge: "3" },
       { icon: MessageSquare, label: "Nhu cầu mua của tôi", path: "/buyer/rfq", badge: "5" },
       { icon: FileText, label: "Đơn hàng & Hợp đồng", path: "/buyer/orders" },
+      { icon: FileSignature, label: "Hợp đồng điện tử", path: "/buyer/e-contracts", badge: "13" },
       { icon: Wallet, label: "Ví & Thanh toán", path: "/buyer/wallet" },
       { icon: Ticket, label: "Quản lý ticket", path: "/buyer/tickets", badge: "2" },
     ],

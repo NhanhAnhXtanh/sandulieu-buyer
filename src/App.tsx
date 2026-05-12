@@ -53,6 +53,8 @@ import BuyerProducts from "./pages/BuyerProducts.tsx";
 import BuyerProductDetail from "./pages/BuyerProductDetail.tsx";
 import BuyerTickets from "./pages/BuyerTickets.tsx";
 import BuyerTicketDetail from "./pages/BuyerTicketDetail.tsx";
+import BuyerEContracts from "./pages/BuyerEContracts.tsx";
+import BuyerEContractDetail from "./pages/BuyerEContractDetail.tsx";
 import { CartProvider } from "./contexts/CartContext.tsx";
 
 const queryClient = new QueryClient();
@@ -114,6 +116,8 @@ const App = () => (
           <Route path="/buyer/products/:id" element={<BuyerProductDetail />} />
           <Route path="/buyer/tickets" element={<BuyerTickets />} />
           <Route path="/buyer/tickets/:id" element={<BuyerTicketDetail />} />
+          <Route path="/buyer/e-contracts" element={<BuyerEContracts />} />
+          <Route path="/buyer/e-contracts/:id" element={<BuyerEContractDetail />} />
           <Route path="/buyer/*" element={<BuyerDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
