@@ -15,7 +15,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { Search, List, LayoutGrid, Ticket as TicketIcon, CalendarIcon } from "lucide-react";
+import { Search, List, LayoutGrid, Ticket as TicketIcon, CalendarIcon, X } from "lucide-react";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 
@@ -94,6 +94,11 @@ const BuyerTickets = () => {
   const [dateTo, setDateTo] = useState<Date | undefined>();
 
   const assignees = useMemo(() => Array.from(new Set(ticketsSeed.map(t => t.assignee))), []);
+  const hasActiveFilters = !!search || status !== "all" || priority !== "all" || assignee !== "all" || !!dateFrom || !!dateTo;
+  const clearFilters = () => {
+    setSearch(""); setStatus("all"); setPriority("all"); setAssignee("all");
+    setDateFrom(undefined); setDateTo(undefined);
+  };
 
   const filtered = ticketsSeed.filter(t => {
     if (search) {
@@ -114,9 +119,9 @@ const BuyerTickets = () => {
   return (
     <div className="flex min-h-screen bg-background">
       <BuyerSidebar />
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col min-w-0">
         <BuyerHeader />
-        <main className="flex-1 p-6 space-y-6">
+        <main className="flex-1 p-6 space-y-6 min-w-0 overflow-x-hidden">
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold flex items-center gap-2"><TicketIcon className="w-7 h-7 text-info" /> Quản lý ticket</h1>
@@ -180,6 +185,14 @@ const BuyerTickets = () => {
                 </Select>
               </div>
             </CardContent>
+            {hasActiveFilters && (
+              <div className="flex items-center justify-between border-t px-4 py-2 bg-muted/30">
+                <span className="text-xs text-muted-foreground">Đang lọc · {filtered.length} kết quả</span>
+                <Button variant="ghost" size="sm" className="gap-1 text-destructive hover:text-destructive" onClick={clearFilters}>
+                  <X className="w-4 h-4" /> Xoá bộ lọc
+                </Button>
+              </div>
+            )}
           </Card>
 
           {view === "list" ? (
