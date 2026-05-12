@@ -35,57 +35,49 @@ const PublicCatalogDetail = () => {
         </Button>
 
         {/* Guest banner */}
-        <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3">
-          <div className="flex items-center gap-2 text-sm text-foreground">
-            <Eye className="h-4 w-4 text-warning" />
-            <span>
-              Bạn đang xem ở chế độ <strong>khách vãng lai</strong> — chỉ tham khảo, không thể đăng ký.
-            </span>
+        <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-warning/30 bg-warning/10 px-4 py-2.5">
+          <div className="flex items-center gap-2 text-sm text-warning font-medium">
+            <Eye className="h-4 w-4" />
+            <span>Đang xem ở chế độ khách hàng (tab xem trước)</span>
           </div>
-          <Button size="sm" className="gap-1.5 shrink-0" onClick={() => navigate("/login")}>
+          <Button size="sm" variant="outline" className="gap-1.5 shrink-0" onClick={() => navigate("/login")}>
             <LogIn className="w-4 h-4" /> Đăng nhập để đăng ký
           </Button>
         </div>
 
-        {/* Header Card */}
-        <Card className="p-6 mb-6">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-start gap-4">
-              {svc.thumbnail ? (
-                <img src={svc.thumbnail} alt={svc.name} className="h-20 w-28 rounded-xl object-cover border border-border shrink-0" />
-              ) : (
-                <div className="h-14 w-14 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <FileText className="h-7 w-7 text-primary" />
+        {/* Header Card - Dark navy */}
+        <Card className="p-6 mb-6 bg-primary text-primary-foreground border-primary relative overflow-hidden">
+          <div className="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/5" />
+          <div className="flex items-start gap-4 relative">
+            <div className="h-16 w-16 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+              <Database className="h-8 w-8 text-white/90" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-xs font-mono text-white/60">{svc.id}</span>
+                <Badge className="bg-success text-white text-xs">{svc.status}</Badge>
+                {svc.sold > 100 && <Badge className="bg-destructive text-white text-xs">Best Seller</Badge>}
+              </div>
+              <h1 className="text-2xl font-bold">{svc.name}</h1>
+              <p className="text-sm text-white/70 mt-2">{svc.description}</p>
+              <div className="flex items-end gap-8 mt-4 flex-wrap">
+                <div>
+                  <p className="text-xs text-white/60">Giá</p>
+                  <p className="text-xl font-bold text-warning">
+                    {svc.price}
+                    {svc.priceUnit && <span className="text-sm font-normal ml-1">/{svc.priceUnit}</span>}
+                  </p>
                 </div>
-              )}
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-mono text-muted-foreground">{svc.id}</span>
-                  <Badge className="bg-success text-white text-xs">{svc.status}</Badge>
-                  {svc.sold > 100 && <Badge className="bg-destructive text-white text-xs">Best Seller</Badge>}
+                <div>
+                  <p className="text-xs text-white/60">Đã bán</p>
+                  <p className="text-base font-semibold">{svc.sold} lượt</p>
                 </div>
-                <h1 className="text-xl font-bold text-foreground">{svc.name}</h1>
-                <p className="text-sm text-muted-foreground">({svc.nameEn})</p>
-                <p className="text-sm text-muted-foreground mt-2">{svc.description}</p>
-                <div className="flex items-center gap-6 mt-3 flex-wrap">
-                  <div>
-                    <p className="text-xs text-muted-foreground">Giá</p>
-                    <p className="text-lg font-bold text-primary">
-                      {svc.price}
-                      {svc.priceUnit && <span className="text-sm font-normal text-muted-foreground ml-1">({svc.priceUnit})</span>}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground">Đã bán</p>
-                    <p className="text-sm font-semibold text-foreground">{svc.sold} lượt</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground">Đánh giá</p>
-                    <p className="text-sm font-semibold text-foreground flex items-center gap-1">
-                      <Star className="w-4 h-4 text-warning fill-warning" />
-                      {svc.rating}/5 ({svc.reviewCount} reviews)
-                    </p>
-                  </div>
+                <div>
+                  <p className="text-xs text-white/60">Đánh giá</p>
+                  <p className="text-base font-semibold flex items-center gap-1">
+                    <Star className="w-4 h-4 text-warning fill-warning" />
+                    {svc.rating}/5 ({svc.reviewCount} reviews)
+                  </p>
                 </div>
               </div>
             </div>
