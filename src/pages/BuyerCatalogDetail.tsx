@@ -228,50 +228,6 @@ const BuyerCatalogDetail = () => {
               ))}
             </div>
           </Card>
-
-          {/* Top khách hàng mua sản phẩm này */}
-          <Card className="p-6 mb-6">
-            <h2 className="text-lg font-bold text-foreground mb-1 flex items-center gap-2">
-              <Building2 className="w-4 h-4" /> Top khách hàng mua sản phẩm này
-            </h2>
-            <p className="text-sm text-muted-foreground mb-4">Xếp theo doanh thu 12 tháng</p>
-            <div className="space-y-2">
-              {[
-                { rank: 1, name: "Ngân hàng TMCP Việt Nam", orders: 24, last: "2 giờ trước", revenue: "1.152.000.000 ₫" },
-                { rank: 2, name: "CTCP Chứng khoán SSI", orders: 18, last: "5 giờ trước", revenue: "864.000.000 ₫" },
-                { rank: 3, name: "VietinBank", orders: 14, last: "1 ngày trước", revenue: "672.000.000 ₫" },
-              ].map((c) => (
-                <div key={c.rank} className="flex items-center gap-4 p-3 border rounded-lg">
-                  <div className="w-9 h-9 rounded-full bg-muted flex items-center justify-center shrink-0">
-                    <span className="text-sm font-bold text-foreground">{c.rank}</span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-foreground">{c.name}</p>
-                    <p className="text-xs text-muted-foreground">{c.orders} đơn · Mua gần nhất {c.last}</p>
-                  </div>
-                  <p className="text-sm font-bold text-success shrink-0">{c.revenue}</p>
-                </div>
-              ))}
-            </div>
-          </Card>
-
-          {/* Chất lượng dữ liệu */}
-          <Card className="p-6 mb-6">
-            <h2 className="text-lg font-bold text-foreground mb-1">Chất lượng dữ liệu (Hội đồng thẩm định)</h2>
-            <p className="text-sm text-muted-foreground mb-4">Điểm tổng: {svc.qualityScore}/100</p>
-            <div className="grid grid-cols-2 gap-x-8 gap-y-3">
-              {svc.qualityDetails.map((q) => (
-                <div key={q.label} className="space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">{q.label}</span>
-                    <span className="text-sm font-bold text-foreground">{q.score}/100</span>
-                  </div>
-                  <Progress value={q.score} className="h-2" />
-                </div>
-              ))}
-            </div>
-          </Card>
-
           {/* Đánh giá sản phẩm */}
           <Card className="p-6">
             <h2 className="text-lg font-bold text-foreground mb-1">Đánh giá sản phẩm</h2>
