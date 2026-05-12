@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import {
-  ArrowLeft, Database, Star, CheckCircle2, FileText,
+  ArrowLeft, Database, Star, CheckCircle2, FileText, Tag as TagIcon, DollarSign, Shield, RefreshCcw, Building2,
 } from "lucide-react";
 import { getServiceById } from "@/data/services";
 import RegisterServiceDialog from "@/components/RegisterServiceDialog";
