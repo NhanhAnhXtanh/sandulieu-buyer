@@ -32,10 +32,30 @@ const BuyerProductDetail = () => {
   const [searchParams] = useSearchParams();
   const initialStatus = (searchParams.get("status") as ProductStatus) || "Đang bán";
   const productFormat = (searchParams.get("format") as "file" | "db" | "api") || "api";
+  const navigate = useNavigate();
+  const { addItem, isInCart } = useCart();
 
   const [status] = useState<ProductStatus>(initialStatus);
   const [reviews] = useState(initialReviews);
   const [changelog] = useState(initialChangelog);
+
+  const productCode = id || "SP-TC-001";
+  const productName = "Báo cáo tín dụng doanh nghiệp toàn diện";
+  const handleBuyNow = () => {
+    const svc = services.find(s => s.id === productCode);
+    if (!svc) { toast.error("Sản phẩm chưa sẵn sàng đặt mua"); return; }
+    if (!isInCart(svc.id)) addItem(svc);
+    navigate(`/buyer/cart?mode=buy&sid=${encodeURIComponent(svc.id)}`);
+  };
+  const handleAddToCart = () => {
+    const svc = services.find(s => s.id === productCode);
+    if (!svc) { toast.error("Sản phẩm chưa sẵn sàng đặt mua"); return; }
+    if (!isInCart(svc.id)) {
+      addItem(svc);
+      toast.success("Đã thêm vào giỏ hàng", { description: productName });
+    }
+    navigate("/buyer/cart");
+  };
 
   const statusBadgeClass: Record<ProductStatus, string> = {
     "Nháp": "bg-info text-info-foreground",
