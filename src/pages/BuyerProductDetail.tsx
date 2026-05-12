@@ -3,11 +3,15 @@ import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   ArrowLeft, DollarSign, Star, CheckCircle, Database,
-  History, MessageSquare, FileText, Shield, RefreshCcw, Tag, Eye
+  History, MessageSquare, FileText, Shield, RefreshCcw, Tag, CreditCard, ShoppingCart
 } from "lucide-react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useParams, useSearchParams, useNavigate } from "react-router-dom";
+import { useCart } from "@/contexts/CartContext";
+import { services } from "@/data/services";
+import { toast } from "sonner";
 
 type ProductStatus = "Nháp" | "Chờ thẩm định" | "Đang bán" | "Từ chối" | "Ngừng bán";
 
