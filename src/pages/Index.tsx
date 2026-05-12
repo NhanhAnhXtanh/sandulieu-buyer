@@ -5,7 +5,7 @@ const Index = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    navigate("/login");
+    navigate("/public", { replace: true });
   }, [navigate]);
 
   return null;

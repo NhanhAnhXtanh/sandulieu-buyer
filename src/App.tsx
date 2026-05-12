@@ -55,6 +55,9 @@ import BuyerTickets from "./pages/BuyerTickets.tsx";
 import BuyerTicketDetail from "./pages/BuyerTicketDetail.tsx";
 import BuyerEContracts from "./pages/BuyerEContracts.tsx";
 import BuyerEContractDetail from "./pages/BuyerEContractDetail.tsx";
+import PublicLanding from "./pages/PublicLanding.tsx";
+import PublicCatalog from "./pages/PublicCatalog.tsx";
+import PublicCatalogDetail from "./pages/PublicCatalogDetail.tsx";
 import { CartProvider } from "./contexts/CartContext.tsx";
 
 const queryClient = new QueryClient();
@@ -68,6 +71,9 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/public" element={<PublicLanding />} />
+          <Route path="/public/catalog" element={<PublicCatalog />} />
+          <Route path="/public/catalog/:id" element={<PublicCatalogDetail />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
