@@ -179,8 +179,8 @@ const BuyerProducts = () => {
   };
 
   const visibleProducts = useMemo(() => {
-    // Mặc định chỉ hiển thị sản phẩm đang bán (nếu user không chọn lọc trạng thái cụ thể)
-    let list = products;
+    // Chỉ hiển thị sản phẩm đã mua thành công
+    let list = products.filter(p => p.purchased);
     const hasStatusFilter = appliedFilters && appliedFilters.statuses.length > 0;
     if (!hasStatusFilter) list = list.filter(p => p.status === "Đang bán");
 
@@ -434,8 +434,9 @@ const BuyerProducts = () => {
                       <p className="text-sm text-muted-foreground">{product.unit}</p>
                     </div>
                     <div>
-                      <p className="text-sm text-muted-foreground">Đã bán</p>
-                      <p className="text-base font-bold">{product.sold}</p>
+                      <p className="text-sm text-muted-foreground">Ngày mua</p>
+                      <p className="text-base font-bold">{product.purchasedAt ? new Date(product.purchasedAt).toLocaleDateString("vi-VN") : "—"}</p>
+                      {product.orderCode && <p className="text-xs text-muted-foreground">{product.orderCode}</p>}
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">Đánh giá</p>
