@@ -114,72 +114,67 @@ const Register = () => {
 
         <Card className="border-0 shadow-xl animate-fade-in">
           <CardContent className="p-6">
-            {/* Step 1: Org Type */}
-            {step === "type" && (
-              <div className="space-y-4">
+            {/* Step 1: Org Type + Method combined */}
+            {(step === "type" || step === "method") && (
+              <div className="space-y-5">
                 <CardTitle className="text-lg text-center">Vui lòng chọn phương thức đăng ký</CardTitle>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+
+                <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 pt-1">
                   {[
-                    { value: "ca_nhan" as OrgType, icon: User, title: "Cá nhân", desc: "Công dân Việt Nam" },
-                    { value: "doanh_nghiep" as OrgType, icon: Building2, title: "Doanh nghiệp", desc: "Công ty, tổ chức kinh tế" },
-                    { value: "cqnn" as OrgType, icon: Landmark, title: "Cơ quan nhà nước", desc: "Bộ, Sở, Ban, Ngành" },
+                    { value: "ca_nhan" as OrgType, title: "Công dân" },
+                    { value: "doanh_nghiep" as OrgType, title: "Doanh nghiệp" },
+                    { value: "cqnn" as OrgType, title: "Cơ quan nhà nước" },
                   ].map((opt) => (
-                    <button
-                      key={opt.value}
-                      onClick={() => { setOrgType(opt.value); setStep("method"); }}
-                      className={`p-6 rounded-xl border-2 text-center hover:border-info transition-colors ${orgType === opt.value ? "border-info bg-info/5" : "border-border"}`}
-                    >
-                      <opt.icon className="w-10 h-10 mx-auto mb-3 text-info" />
-                      <p className="font-semibold text-foreground">{opt.title}</p>
-                      <p className="text-sm text-muted-foreground mt-1">{opt.desc}</p>
-                    </button>
+                    <label key={opt.value} className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="orgType"
+                        checked={orgType === opt.value}
+                        onChange={() => { setOrgType(opt.value); setStep("method"); }}
+                        className="w-4 h-4 accent-gold"
+                      />
+                      <span className="text-foreground">{opt.title}</span>
+                    </label>
                   ))}
                 </div>
-              </div>
-            )}
 
-            {/* Step 1b: Method selection per org type */}
-            {step === "method" && (
-              <div className="space-y-4">
-                <CardTitle className="text-lg text-center">Chọn hình thức đăng ký</CardTitle>
-                {(() => {
+                {orgType && (() => {
                   const ial = orgType === "ca_nhan"
                     ? "Xác minh mức độ trung bình (IAL2)"
                     : "Xác minh mức độ cao (IAL3)";
                   const methods = orgType === "ca_nhan"
                     ? [
-                        { key: "form", icon: FileText, title: "Đăng ký bằng Form", desc: "Khai báo thông tin cá nhân thủ công", onClick: () => setStep("role") },
-                        { key: "vneid", icon: Shield, title: "VNeID - Bộ Công An", desc: "Xác thực nhanh qua ứng dụng VNeID", onClick: () => navigate("/vneid-login") },
+                        { key: "form", icon: FileText, title: "Đăng ký bằng Form", onClick: () => setStep("role") },
+                        { key: "vneid", icon: Shield, title: "VNeID - Bộ Công An", onClick: () => navigate("/vneid-login") },
                       ]
                     : orgType === "doanh_nghiep"
                     ? [
-                        { key: "form", icon: FileText, title: "Đăng ký bằng Form", desc: "Khai báo thông tin doanh nghiệp", onClick: () => setStep("role") },
-                        { key: "usb", icon: Usb, title: "USB ký số", desc: "Xác thực bằng USB Token", onClick: () => setStep("role") },
-                        { key: "sim", icon: Smartphone, title: "SIM ký số", desc: "Xác thực bằng SIM PKI", onClick: () => setStep("role") },
-                        { key: "smartca", icon: Cloud, title: "VNPT SmartCA", desc: "Chữ ký số từ xa VNPT", onClick: () => setStep("role") },
+                        { key: "form", icon: FileText, title: "Đăng ký bằng Form", onClick: () => setStep("role") },
+                        { key: "usb", icon: Usb, title: "USB ký số", onClick: () => setStep("role") },
+                        { key: "sim", icon: Smartphone, title: "SIM ký số", onClick: () => setStep("role") },
+                        { key: "smartca", icon: Cloud, title: "VNPT SmartCA", onClick: () => setStep("role") },
                       ]
                     : [
-                        { key: "form", icon: FileText, title: "Đăng ký bằng Form", desc: "Khai báo thông tin cơ quan", onClick: () => setStep("role") },
-                        { key: "usb", icon: Usb, title: "USB ký số", desc: "Xác thực bằng USB Token", onClick: () => setStep("role") },
-                        { key: "sim", icon: Smartphone, title: "SIM ký số", desc: "Xác thực bằng SIM PKI", onClick: () => setStep("role") },
+                        { key: "form", icon: FileText, title: "Đăng ký bằng Form", onClick: () => setStep("role") },
+                        { key: "usb", icon: Usb, title: "USB ký số", onClick: () => setStep("role") },
+                        { key: "sim", icon: Smartphone, title: "SIM ký số", onClick: () => setStep("role") },
                       ];
                   return (
                     <>
                       <div className="rounded-lg bg-gold/10 border border-gold/30 text-center py-2.5 px-4">
                         <p className="font-semibold text-foreground">{ial}</p>
                       </div>
-                      <div className={`grid grid-cols-1 sm:grid-cols-${Math.min(methods.length, 4)} gap-4 pt-2`}>
+                      <div className="flex flex-wrap justify-center gap-4 pt-2">
                         {methods.map((m) => (
                           <button
                             key={m.key}
                             onClick={m.onClick}
-                            className="p-5 rounded-xl border-2 border-border text-center hover:border-info transition-colors"
+                            className="w-36 p-4 rounded-xl border-2 border-border text-center hover:border-info transition-colors"
                           >
-                            <div className="w-14 h-14 rounded-full bg-info/10 flex items-center justify-center mx-auto mb-3">
+                            <div className="w-14 h-14 rounded-full bg-info/10 flex items-center justify-center mx-auto mb-2">
                               <m.icon className="w-7 h-7 text-info" />
                             </div>
-                            <p className="font-semibold text-foreground text-sm">{m.title}</p>
-                            <p className="text-xs text-muted-foreground mt-1">{m.desc}</p>
+                            <p className="font-medium text-foreground text-sm">{m.title}</p>
                           </button>
                         ))}
                       </div>
@@ -188,6 +183,7 @@ const Register = () => {
                 })()}
               </div>
             )}
+
             {step === "role" && (
               <div className="space-y-4">
                 <CardTitle className="text-lg text-center">Chọn vai trò đăng ký</CardTitle>
