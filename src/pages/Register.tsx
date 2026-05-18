@@ -15,7 +15,7 @@ import { Separator } from "@/components/ui/separator";
 
 type OrgType = "" | "ca_nhan" | "doanh_nghiep" | "cqnn";
 type Role = "" | "ben_mua" | "ben_ban";
-type Step = "type" | "role" | "info" | "account" | "otp" | "done";
+type Step = "type" | "method" | "role" | "info" | "account" | "otp" | "done";
 
 const Register = () => {
   const navigate = useNavigate();
