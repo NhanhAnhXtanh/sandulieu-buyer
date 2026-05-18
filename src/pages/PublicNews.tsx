@@ -4,7 +4,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, Newspaper, Calendar, Eye, ArrowRight, Info } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Separator } from "@/components/ui/separator";
+import { Search, Newspaper, Calendar, Eye, ArrowRight, Info, Tag as TagIcon } from "lucide-react";
 
 interface NewsItem {
   id: string;
