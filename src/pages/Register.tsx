@@ -148,20 +148,20 @@ const Register = () => {
                     : "Xác minh mức độ cao (IAL3)";
                   const methods = orgType === "ca_nhan"
                     ? [
-                        { key: "form", title: "Form đăng ký", onClick: () => setStep("role") },
+                        { key: "form", title: "Form đăng ký", onClick: () => setStep("info") },
                         { key: "vneid", img: "https://dangky.dichvucong.gov.vn/content/98ffdde91546979c3d4127bf96cd3681.png", title: "VNeID - Bộ Công An", onClick: () => navigate("/vneid-login") },
                       ]
                     : orgType === "doanh_nghiep"
                     ? [
-                        { key: "form", title: "Form đăng ký", onClick: () => setStep("role") },
-                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep("role") },
-                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep("role") },
-                        { key: "smartca", img: "https://dangky.dichvucong.gov.vn/content/a3471254b4ab0f4c863d963cea3773fd.png", title: "VNPT SmartCA", onClick: () => setStep("role") },
+                        { key: "form", title: "Form đăng ký", onClick: () => setStep("info") },
+                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep("info") },
+                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep("info") },
+                        { key: "smartca", img: "https://dangky.dichvucong.gov.vn/content/a3471254b4ab0f4c863d963cea3773fd.png", title: "VNPT SmartCA", onClick: () => setStep("info") },
                       ]
                     : [
-                        { key: "form", title: "Form đăng ký", onClick: () => setStep("role") },
-                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep("role") },
-                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep("role") },
+                        { key: "form", title: "Form đăng ký", onClick: () => setStep("info") },
+                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep("info") },
+                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep("info") },
                       ];
                   return (
                     <>
