@@ -226,6 +226,136 @@ const Register = () => {
             )}
 
             {/* Step 3: Info */}
+            {step === "info" && orgType === "ca_nhan" && (
+              <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
+                <CardTitle className="text-lg">Thông tin cá nhân</CardTitle>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-1.5 col-span-2">
+                    <Label>Họ & tên *</Label>
+                    <Input placeholder="Nguyễn Văn A" value={personal.hoTen} onChange={(e) => setPersonal({...personal, hoTen: e.target.value})} />
+                  </div>
+                  <div className="space-y-1.5 col-span-2">
+                    <Label>Số định danh cá nhân *</Label>
+                    <Input placeholder="079xxxxxxxxx" value={personal.soDinhDanh} onChange={(e) => setPersonal({...personal, soDinhDanh: e.target.value})} />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="space-y-1.5">
+                    <Label>Ngày cấp *</Label>
+                    <Input type="date" value={personal.ngayCap} onChange={(e) => setPersonal({...personal, ngayCap: e.target.value})} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Nơi cấp *</Label>
+                    <Input placeholder="Cục CS QLHC về TTXH" value={personal.noiCap} onChange={(e) => setPersonal({...personal, noiCap: e.target.value})} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Ngày hết hạn *</Label>
+                    <Input type="date" value={personal.ngayHetHan} onChange={(e) => setPersonal({...personal, ngayHetHan: e.target.value})} />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <Label>Ngày sinh *</Label>
+                    <Input type="date" value={personal.ngaySinh} onChange={(e) => setPersonal({...personal, ngaySinh: e.target.value})} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Số điện thoại *</Label>
+                    <Input placeholder="+84 912 345 678" value={personal.soDienThoai} onChange={(e) => setPersonal({...personal, soDienThoai: e.target.value})} />
+                  </div>
+                  <div className="space-y-1.5 col-span-2">
+                    <Label>Địa chỉ *</Label>
+                    <Input placeholder="Số nhà, đường, phường, quận, tỉnh/TP" value={personal.diaChi} onChange={(e) => setPersonal({...personal, diaChi: e.target.value})} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Email *</Label>
+                    <Input type="email" placeholder="name@example.com" value={personal.email} onChange={(e) => setPersonal({...personal, email: e.target.value})} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Giới tính *</Label>
+                    <Select value={personal.gioiTinh} onValueChange={(v) => setPersonal({...personal, gioiTinh: v})}>
+                      <SelectTrigger><SelectValue placeholder="Chọn giới tính" /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="nam">Nam</SelectItem>
+                        <SelectItem value="nu">Nữ</SelectItem>
+                        <SelectItem value="khac">Khác</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Mã số thuế cá nhân *</Label>
+                    <Input placeholder="8xxxxxxxxx" value={personal.maSoThue} onChange={(e) => setPersonal({...personal, maSoThue: e.target.value})} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Quốc tịch *</Label>
+                    <Select value={personal.quocTich} onValueChange={(v) => setPersonal({...personal, quocTich: v})}>
+                      <SelectTrigger><SelectValue placeholder="Chọn quốc tịch" /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Việt Nam">Việt Nam</SelectItem>
+                        <SelectItem value="Hoa Kỳ">Hoa Kỳ</SelectItem>
+                        <SelectItem value="Nhật Bản">Nhật Bản</SelectItem>
+                        <SelectItem value="Hàn Quốc">Hàn Quốc</SelectItem>
+                        <SelectItem value="Trung Quốc">Trung Quốc</SelectItem>
+                        <SelectItem value="Singapore">Singapore</SelectItem>
+                        <SelectItem value="Khác">Khác</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-1.5 col-span-2">
+                    <Label>Hộ chiếu / CCCD *</Label>
+                    <Input placeholder="Số hộ chiếu hoặc CCCD" value={personal.hoChieu} onChange={(e) => setPersonal({...personal, hoChieu: e.target.value})} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Đơn vị công tác *</Label>
+                    <Input placeholder="Công ty / Tổ chức" value={personal.donViCongTac} onChange={(e) => setPersonal({...personal, donViCongTac: e.target.value})} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Chức vụ *</Label>
+                    <Input placeholder="Chuyên viên" value={personal.chucVu} onChange={(e) => setPersonal({...personal, chucVu: e.target.value})} />
+                  </div>
+                </div>
+
+                <Separator />
+                <h3 className="font-semibold text-base text-info">Hồ sơ đính kèm *</h3>
+                <div className="grid grid-cols-2 gap-3">
+                  {["Ảnh CCCD mặt trước", "Ảnh CCCD mặt sau"].map((doc) => (
+                    <div key={doc} className="flex items-center justify-between gap-2 p-3 border border-dashed border-border rounded-lg cursor-pointer hover:border-info/50 hover:bg-muted/30 transition-colors">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <Upload className="w-4 h-4 text-muted-foreground shrink-0" />
+                        <span className="text-sm text-foreground truncate">{doc}</span>
+                      </div>
+                      <span className="text-xs text-muted-foreground shrink-0">JPG, PNG (≤5MB)</span>
+                    </div>
+                  ))}
+                </div>
+
+                <Separator />
+                <div className="space-y-2">
+                  <Label>Dịch vụ quan tâm *</Label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {services.map((s) => (
+                      <label key={s} className="flex items-center gap-2 cursor-pointer">
+                        <Checkbox
+                          checked={personal.dichVuQuanTam.includes(s)}
+                          onCheckedChange={(c) => setPersonal({
+                            ...personal,
+                            dichVuQuanTam: c ? [...personal.dichVuQuanTam, s] : personal.dichVuQuanTam.filter((x) => x !== s),
+                          })}
+                        />
+                        <span className="text-sm text-foreground">{s}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <Button onClick={() => setStep("account")} className="w-full h-11">
+                  Tiếp tục <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            )}
+
             {step === "info" && orgType === "doanh_nghiep" && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
                 <CardTitle className="text-lg">Thông tin doanh nghiệp</CardTitle>
