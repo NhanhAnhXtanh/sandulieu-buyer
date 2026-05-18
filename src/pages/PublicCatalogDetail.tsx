@@ -206,7 +206,19 @@ const PublicCatalogDetail = () => {
               <div><p className="text-xs text-muted-foreground mb-1">Hoàn tiền</p><p className="text-sm font-medium">Có hỗ trợ</p></div>
               <div><p className="text-xs text-muted-foreground mb-1">Thời hạn hoàn tiền</p><p className="text-sm font-medium">7 ngày</p></div>
               <div><p className="text-xs text-muted-foreground mb-1">Mức hoàn tiền tối đa</p><p className="text-sm font-medium">100%</p></div>
+              <div><p className="text-xs text-muted-foreground mb-1">Thời hạn dùng thử</p><p className="text-sm font-medium">14 ngày (giới hạn 100 request/ngày)</p></div>
               <div className="col-span-full"><p className="text-xs text-muted-foreground mb-1">Điều kiện hoàn tiền</p><p className="text-sm font-medium">Áp dụng khi dữ liệu sai schema &gt; 5% hoặc API downtime &gt; 1% trong tháng.</p></div>
+              <div className="col-span-full">
+                <p className="text-xs text-muted-foreground mb-1">Giấy phép sử dụng</p>
+                <p className="text-sm font-medium leading-relaxed">
+                  Dữ liệu được cấp phép theo Hợp đồng SLA Sàn Dữ liệu Quốc gia. Bên mua chỉ được sử dụng cho mục đích nội bộ và sản phẩm phái sinh đã đăng ký; không được phân phối lại dữ liệu thô cho bên thứ ba khi chưa có văn bản chấp thuận của đơn vị chủ quản.
+                </p>
+                <div className="mt-2 flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-info" />
+                  <a href="#" className="text-sm text-info underline">giay-phep-su-dung.pdf</a>
+                  <span className="text-xs text-muted-foreground">· 245 KB</span>
+                </div>
+              </div>
             </div>
           </section>
         </Card>
