@@ -449,14 +449,14 @@ const Register = () => {
 
                 <Separator />
                 <h3 className="font-semibold text-base text-info">Hồ sơ đính kèm *</h3>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3">
                   {["Ảnh CCCD mặt trước", "Ảnh CCCD mặt sau"].map((doc) => (
                     <div key={doc} className="flex items-center justify-between gap-2 p-3 border border-dashed border-border rounded-lg cursor-pointer hover:border-info/50 hover:bg-muted/30 transition-colors">
                       <div className="flex items-center gap-2 min-w-0">
                         <Upload className="w-4 h-4 text-muted-foreground shrink-0" />
                         <span className="text-sm text-foreground truncate">{doc}</span>
                       </div>
-                      <span className="text-xs text-muted-foreground shrink-0">JPG, PNG (≤5MB)</span>
+                      <span className="text-xs text-muted-foreground shrink-0">PDF, JPG, PNG (≤10MB)</span>
                     </div>
                   ))}
                 </div>
