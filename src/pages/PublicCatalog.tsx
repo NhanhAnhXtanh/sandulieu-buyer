@@ -412,6 +412,9 @@ const PublicCatalog = () => {
                       <Badge className={`${svc.categoryColor} text-white text-[10px] px-1.5 py-0`}>
                         {svc.category}
                       </Badge>
+                      <Badge className={`text-[10px] px-1.5 py-0 ${svc.free ? "bg-success text-white" : "bg-warning text-warning-foreground"}`}>
+                        {svc.free ? "Miễn phí" : "Có phí"}
+                      </Badge>
                     </div>
                     <h3 className="font-semibold text-foreground text-base leading-snug mb-1">{svc.name}</h3>
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">

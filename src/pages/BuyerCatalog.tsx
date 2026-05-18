@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
-  Search, Download, Star, ArrowRight, Database, X, SlidersHorizontal, ShoppingCart,
+  Search, Download, Star, ArrowRight, Database, X, SlidersHorizontal, ShoppingCart, Building2,
 } from "lucide-react";
 import {
   Sheet, SheetContent, SheetHeader, SheetTitle,
@@ -234,8 +234,15 @@ const BuyerCatalog = () => {
                           <Badge variant="outline" className="text-[10px] px-1.5 py-0 text-info border-info/30 bg-info/5">{svc.productType}</Badge>
                         )}
                         <Badge className={`${svc.categoryColor} text-white text-[10px] px-1.5 py-0`}>{svc.category}</Badge>
+                        <Badge className={`text-[10px] px-1.5 py-0 ${svc.free ? "bg-success text-white" : "bg-warning text-warning-foreground"}`}>
+                          {svc.free ? "Miễn phí" : "Có phí"}
+                        </Badge>
                       </div>
                       <h3 className="font-semibold text-foreground text-base leading-snug mb-1">{svc.name}</h3>
+                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
+                        <Building2 className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">Đơn vị chủ quản: <span className="font-medium text-foreground">{svc.provider}</span></span>
+                      </div>
                       <p className="text-xs text-muted-foreground line-clamp-2">{svc.description}</p>
                       <div className="flex flex-wrap gap-1.5 mt-2">
                         {svc.tags.map((tag) => (
