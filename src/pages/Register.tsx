@@ -15,7 +15,7 @@ import { Separator } from "@/components/ui/separator";
 
 type OrgType = "" | "ca_nhan" | "doanh_nghiep" | "cqnn";
 type Role = "" | "ben_mua" | "ben_ban";
-type Step = "type" | "role" | "info" | "account" | "otp" | "done";
+type Step = "type" | "method" | "role" | "info" | "account" | "otp" | "done";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -75,7 +75,7 @@ const Register = () => {
 
   const StepIndicator = () => {
     const allSteps = ["Phân loại", "Vai trò", "Thông tin", "Tài khoản", "Xác thực"];
-    const stepMap: Record<Step, number> = { type: 0, role: 1, info: 2, account: 3, otp: 4, done: 5 };
+    const stepMap: Record<Step, number> = { type: 0, method: 0, role: 1, info: 2, account: 3, otp: 4, done: 5 };
     const current = stepMap[step];
     return (
       <div className="flex items-center justify-center gap-1 mb-6">
@@ -98,7 +98,7 @@ const Register = () => {
   return (
     <div className="min-h-screen bg-navy-gradient flex items-center justify-center p-6">
       <div className="w-full max-w-2xl">
-        <button onClick={() => step === "type" ? navigate("/login") : setStep(step === "role" ? "type" : step === "info" ? "role" : step === "account" ? "info" : step === "otp" ? "account" : "type")} className="flex items-center gap-2 text-primary-foreground/70 hover:text-primary-foreground mb-6 text-base">
+        <button onClick={() => step === "type" ? navigate("/login") : setStep(step === "method" ? "type" : step === "role" ? (orgType === "ca_nhan" ? "method" : "type") : step === "info" ? "role" : step === "account" ? "info" : step === "otp" ? "account" : "type")} className="flex items-center gap-2 text-primary-foreground/70 hover:text-primary-foreground mb-6 text-base">
           <ArrowLeft className="w-4 h-4" />
           {step === "type" ? "Quay lại đăng nhập" : "Quay lại"}
         </button>
@@ -126,7 +126,7 @@ const Register = () => {
                   ].map((opt) => (
                     <button
                       key={opt.value}
-                      onClick={() => { setOrgType(opt.value); setStep("role"); }}
+                      onClick={() => { setOrgType(opt.value); setStep(opt.value === "ca_nhan" ? "method" : "role"); }}
                       className={`p-6 rounded-xl border-2 text-center hover:border-info transition-colors ${orgType === opt.value ? "border-info bg-info/5" : "border-border"}`}
                     >
                       <opt.icon className="w-10 h-10 mx-auto mb-3 text-info" />
@@ -138,7 +138,33 @@ const Register = () => {
               </div>
             )}
 
-            {/* Step 2: Role */}
+            {/* Step 1b: Method (only for Cá nhân) */}
+            {step === "method" && (
+              <div className="space-y-4">
+                <CardTitle className="text-lg text-center">Chọn hình thức đăng ký</CardTitle>
+                <CardDescription className="text-center">
+                  Chọn cách thức xác thực để tạo tài khoản cá nhân
+                </CardDescription>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <button
+                    onClick={() => setStep("role")}
+                    className="p-6 rounded-xl border-2 border-border text-center hover:border-info transition-colors"
+                  >
+                    <User className="w-10 h-10 mx-auto mb-3 text-info" />
+                    <p className="font-semibold text-foreground">Đăng ký bằng Form</p>
+                    <p className="text-sm text-muted-foreground mt-1">Khai báo thông tin cá nhân thủ công</p>
+                  </button>
+                  <button
+                    onClick={() => navigate("/vneid-login")}
+                    className="p-6 rounded-xl border-2 border-border text-center hover:border-info transition-colors"
+                  >
+                    <Shield className="w-10 h-10 mx-auto mb-3 text-info" />
+                    <p className="font-semibold text-foreground">Đăng ký bằng VNeID</p>
+                    <p className="text-sm text-muted-foreground mt-1">Xác thực nhanh qua ứng dụng VNeID</p>
+                  </button>
+                </div>
+              </div>
+            )}
             {step === "role" && (
               <div className="space-y-4">
                 <CardTitle className="text-lg text-center">Chọn vai trò đăng ký</CardTitle>
