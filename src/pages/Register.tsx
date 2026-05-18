@@ -121,7 +121,7 @@ const Register = () => {
 
                 <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 pt-1">
                   {[
-                    { value: "ca_nhan" as OrgType, title: "Công dân" },
+                    { value: "ca_nhan" as OrgType, title: "Cá nhân" },
                     { value: "doanh_nghiep" as OrgType, title: "Doanh nghiệp" },
                     { value: "cqnn" as OrgType, title: "Cơ quan nhà nước" },
                   ].map((opt) => (
@@ -171,11 +171,14 @@ const Register = () => {
                             onClick={m.onClick}
                             className="w-36 p-4 rounded-xl border-2 border-border text-center hover:border-info transition-colors"
                           >
-                            <div className="w-14 h-14 rounded-full bg-info/10 flex items-center justify-center mx-auto mb-2 overflow-hidden">
+                            <div
+                              className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 overflow-hidden"
+                              style={!m.img ? { backgroundColor: "#CC7A52" } : undefined}
+                            >
                               {m.img ? (
                                 <img src={m.img} alt={m.title} className="w-10 h-10 object-contain" />
                               ) : (
-                                <FileText className="w-7 h-7 text-info" />
+                                <FileText className="w-7 h-7" style={{ color: "#FFFFFF" }} />
                               )}
                             </div>
                             <p className="font-medium text-foreground text-sm">{m.title}</p>
