@@ -122,7 +122,7 @@ const Register = () => {
 
                 <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 pt-1">
                   {[
-                    { value: "ca_nhan" as OrgType, title: "Công dân" },
+                    { value: "ca_nhan" as OrgType, title: "Cá nhân" },
                     { value: "doanh_nghiep" as OrgType, title: "Doanh nghiệp" },
                     { value: "cqnn" as OrgType, title: "Cơ quan nhà nước" },
                   ].map((opt) => (
