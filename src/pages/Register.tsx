@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
-import { ArrowLeft, ArrowRight, Building2, Landmark, ShoppingCart, Store, Shield, CheckCircle2, Loader2, Upload, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, Landmark, ShoppingCart, Store, Shield, CheckCircle2, Loader2, Upload, User, Usb, Smartphone, Cloud, FileText } from "lucide-react";
 import { toast } from "sonner";
 import { Separator } from "@/components/ui/separator";
 
@@ -126,7 +126,7 @@ const Register = () => {
                   ].map((opt) => (
                     <button
                       key={opt.value}
-                      onClick={() => { setOrgType(opt.value); setStep(opt.value === "ca_nhan" ? "method" : "role"); }}
+                      onClick={() => { setOrgType(opt.value); setStep("method"); }}
                       className={`p-6 rounded-xl border-2 text-center hover:border-info transition-colors ${orgType === opt.value ? "border-info bg-info/5" : "border-border"}`}
                     >
                       <opt.icon className="w-10 h-10 mx-auto mb-3 text-info" />
@@ -138,31 +138,54 @@ const Register = () => {
               </div>
             )}
 
-            {/* Step 1b: Method (only for Cá nhân) */}
+            {/* Step 1b: Method selection per org type */}
             {step === "method" && (
               <div className="space-y-4">
                 <CardTitle className="text-lg text-center">Chọn hình thức đăng ký</CardTitle>
-                <CardDescription className="text-center">
-                  Chọn cách thức xác thực để tạo tài khoản cá nhân
-                </CardDescription>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <button
-                    onClick={() => setStep("role")}
-                    className="p-6 rounded-xl border-2 border-border text-center hover:border-info transition-colors"
-                  >
-                    <User className="w-10 h-10 mx-auto mb-3 text-info" />
-                    <p className="font-semibold text-foreground">Đăng ký bằng Form</p>
-                    <p className="text-sm text-muted-foreground mt-1">Khai báo thông tin cá nhân thủ công</p>
-                  </button>
-                  <button
-                    onClick={() => navigate("/vneid-login")}
-                    className="p-6 rounded-xl border-2 border-border text-center hover:border-info transition-colors"
-                  >
-                    <Shield className="w-10 h-10 mx-auto mb-3 text-info" />
-                    <p className="font-semibold text-foreground">Đăng ký bằng VNeID</p>
-                    <p className="text-sm text-muted-foreground mt-1">Xác thực nhanh qua ứng dụng VNeID</p>
-                  </button>
-                </div>
+                {(() => {
+                  const ial = orgType === "ca_nhan"
+                    ? "Xác minh mức độ trung bình (IAL2)"
+                    : "Xác minh mức độ cao (IAL3)";
+                  const methods = orgType === "ca_nhan"
+                    ? [
+                        { key: "form", icon: FileText, title: "Đăng ký bằng Form", desc: "Khai báo thông tin cá nhân thủ công", onClick: () => setStep("role") },
+                        { key: "vneid", icon: Shield, title: "VNeID - Bộ Công An", desc: "Xác thực nhanh qua ứng dụng VNeID", onClick: () => navigate("/vneid-login") },
+                      ]
+                    : orgType === "doanh_nghiep"
+                    ? [
+                        { key: "form", icon: FileText, title: "Đăng ký bằng Form", desc: "Khai báo thông tin doanh nghiệp", onClick: () => setStep("role") },
+                        { key: "usb", icon: Usb, title: "USB ký số", desc: "Xác thực bằng USB Token", onClick: () => setStep("role") },
+                        { key: "sim", icon: Smartphone, title: "SIM ký số", desc: "Xác thực bằng SIM PKI", onClick: () => setStep("role") },
+                        { key: "smartca", icon: Cloud, title: "VNPT SmartCA", desc: "Chữ ký số từ xa VNPT", onClick: () => setStep("role") },
+                      ]
+                    : [
+                        { key: "form", icon: FileText, title: "Đăng ký bằng Form", desc: "Khai báo thông tin cơ quan", onClick: () => setStep("role") },
+                        { key: "usb", icon: Usb, title: "USB ký số", desc: "Xác thực bằng USB Token", onClick: () => setStep("role") },
+                        { key: "sim", icon: Smartphone, title: "SIM ký số", desc: "Xác thực bằng SIM PKI", onClick: () => setStep("role") },
+                      ];
+                  return (
+                    <>
+                      <div className="rounded-lg bg-gold/10 border border-gold/30 text-center py-2.5 px-4">
+                        <p className="font-semibold text-foreground">{ial}</p>
+                      </div>
+                      <div className={`grid grid-cols-1 sm:grid-cols-${Math.min(methods.length, 4)} gap-4 pt-2`}>
+                        {methods.map((m) => (
+                          <button
+                            key={m.key}
+                            onClick={m.onClick}
+                            className="p-5 rounded-xl border-2 border-border text-center hover:border-info transition-colors"
+                          >
+                            <div className="w-14 h-14 rounded-full bg-info/10 flex items-center justify-center mx-auto mb-3">
+                              <m.icon className="w-7 h-7 text-info" />
+                            </div>
+                            <p className="font-semibold text-foreground text-sm">{m.title}</p>
+                            <p className="text-xs text-muted-foreground mt-1">{m.desc}</p>
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  );
+                })()}
               </div>
             )}
             {step === "role" && (
