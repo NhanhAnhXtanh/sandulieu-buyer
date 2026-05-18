@@ -126,7 +126,7 @@ const Register = () => {
                   ].map((opt) => (
                     <button
                       key={opt.value}
-                      onClick={() => { setOrgType(opt.value); setStep("role"); }}
+                      onClick={() => { setOrgType(opt.value); setStep(opt.value === "ca_nhan" ? "method" : "role"); }}
                       className={`p-6 rounded-xl border-2 text-center hover:border-info transition-colors ${orgType === opt.value ? "border-info bg-info/5" : "border-border"}`}
                     >
                       <opt.icon className="w-10 h-10 mx-auto mb-3 text-info" />
