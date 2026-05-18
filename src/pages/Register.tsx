@@ -19,7 +19,7 @@ type Step = "type" | "method" | "role" | "info" | "account" | "otp" | "done";
 
 const Register = () => {
   const navigate = useNavigate();
-  const [step, setStep] = useState<Step>("type");
+  const [step, setStep] = useState<Step>("role");
   const [orgType, setOrgType] = useState<OrgType>("");
   const [role, setRole] = useState<Role>("");
   const [loading, setLoading] = useState(false);
@@ -78,8 +78,8 @@ const Register = () => {
   };
 
   const StepIndicator = () => {
-    const allSteps = ["Phân loại", "Vai trò", "Thông tin", "Tài khoản", "Xác thực"];
-    const stepMap: Record<Step, number> = { type: 0, method: 0, role: 1, info: 2, account: 3, otp: 4, done: 5 };
+    const allSteps = ["Vai trò", "Phân loại", "Thông tin", "Tài khoản", "Xác thực"];
+    const stepMap: Record<Step, number> = { role: 0, type: 1, method: 1, info: 2, account: 3, otp: 4, done: 5 };
     const current = stepMap[step];
     return (
       <div className="flex items-center justify-center gap-1 mb-6">
@@ -102,9 +102,9 @@ const Register = () => {
   return (
     <div className="min-h-screen bg-navy-gradient flex items-center justify-center p-6">
       <div className="w-full max-w-2xl">
-        <button onClick={() => step === "type" ? navigate("/login") : setStep(step === "method" ? "type" : step === "role" ? (orgType === "ca_nhan" ? "method" : "type") : step === "info" ? "role" : step === "account" ? "info" : step === "otp" ? "account" : "type")} className="flex items-center gap-2 text-primary-foreground/70 hover:text-primary-foreground mb-6 text-base">
+        <button onClick={() => step === "role" ? navigate("/login") : setStep(step === "type" || step === "method" ? "role" : step === "info" ? "method" : step === "account" ? "info" : step === "otp" ? "account" : "role")} className="flex items-center gap-2 text-primary-foreground/70 hover:text-primary-foreground mb-6 text-base">
           <ArrowLeft className="w-4 h-4" />
-          {step === "type" ? "Quay lại đăng nhập" : "Quay lại"}
+          {step === "role" ? "Quay lại đăng nhập" : "Quay lại"}
         </button>
 
         <div className="text-center mb-6">
@@ -205,7 +205,7 @@ const Register = () => {
                   ].map((opt) => (
                     <button
                       key={opt.value}
-                      onClick={() => { setRole(opt.value); setStep("info"); }}
+                      onClick={() => { setRole(opt.value); setStep("type"); }}
                       className={`p-6 rounded-xl border-2 text-center hover:border-info transition-colors ${role === opt.value ? "border-info bg-info/5" : "border-border"}`}
                     >
                       <opt.icon className="w-10 h-10 mx-auto mb-3 text-info" />
