@@ -30,10 +30,12 @@ const sharedFields = [
 const VNeIDLogin = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const isRegisterMode = (location.state as { mode?: string } | null)?.mode === "register";
+  const state = location.state as { mode?: string; skipLogin?: boolean } | null;
+  const isRegisterMode = state?.mode === "register";
+  const skipLogin = !!state?.skipLogin;
 
   // Register flow phases: "login" -> "verifying" -> "consent" -> "done"
-  const [regPhase, setRegPhase] = useState<"login" | "verifying" | "consent" | "done">("login");
+  const [regPhase, setRegPhase] = useState<"login" | "verifying" | "consent" | "done">(skipLogin ? "consent" : "login");
   const [credentials, setCredentials] = useState({ username: "", password: "" });
   const [agree, setAgree] = useState(false);
 
