@@ -144,20 +144,20 @@ const Register = () => {
                     : "Xác minh mức độ cao (IAL3)";
                   const methods = orgType === "ca_nhan"
                     ? [
-                        { key: "form", icon: FileText, title: "Đăng ký bằng Form", onClick: () => setStep("role") },
-                        { key: "vneid", icon: Shield, title: "VNeID - Bộ Công An", onClick: () => navigate("/vneid-login") },
+                        { key: "form", title: "Form đăng ký", onClick: () => setStep("role") },
+                        { key: "vneid", img: "https://dangky.dichvucong.gov.vn/content/98ffdde91546979c3d4127bf96cd3681.png", title: "VNeID - Bộ Công An", onClick: () => navigate("/vneid-login") },
                       ]
                     : orgType === "doanh_nghiep"
                     ? [
-                        { key: "form", icon: FileText, title: "Đăng ký bằng Form", onClick: () => setStep("role") },
-                        { key: "usb", icon: Usb, title: "USB ký số", onClick: () => setStep("role") },
-                        { key: "sim", icon: Smartphone, title: "SIM ký số", onClick: () => setStep("role") },
-                        { key: "smartca", icon: Cloud, title: "VNPT SmartCA", onClick: () => setStep("role") },
+                        { key: "form", title: "Form đăng ký", onClick: () => setStep("role") },
+                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep("role") },
+                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep("role") },
+                        { key: "smartca", img: "https://dangky.dichvucong.gov.vn/content/a3471254b4ab0f4c863d963cea3773fd.png", title: "VNPT SmartCA", onClick: () => setStep("role") },
                       ]
                     : [
-                        { key: "form", icon: FileText, title: "Đăng ký bằng Form", onClick: () => setStep("role") },
-                        { key: "usb", icon: Usb, title: "USB ký số", onClick: () => setStep("role") },
-                        { key: "sim", icon: Smartphone, title: "SIM ký số", onClick: () => setStep("role") },
+                        { key: "form", title: "Form đăng ký", onClick: () => setStep("role") },
+                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep("role") },
+                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep("role") },
                       ];
                   return (
                     <>
@@ -171,8 +171,12 @@ const Register = () => {
                             onClick={m.onClick}
                             className="w-36 p-4 rounded-xl border-2 border-border text-center hover:border-info transition-colors"
                           >
-                            <div className="w-14 h-14 rounded-full bg-info/10 flex items-center justify-center mx-auto mb-2">
-                              <m.icon className="w-7 h-7 text-info" />
+                            <div className="w-14 h-14 rounded-full bg-info/10 flex items-center justify-center mx-auto mb-2 overflow-hidden">
+                              {m.img ? (
+                                <img src={m.img} alt={m.title} className="w-10 h-10 object-contain" />
+                              ) : (
+                                <FileText className="w-7 h-7 text-info" />
+                              )}
                             </div>
                             <p className="font-medium text-foreground text-sm">{m.title}</p>
                           </button>
