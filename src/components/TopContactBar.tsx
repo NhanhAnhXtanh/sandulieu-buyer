@@ -2,7 +2,7 @@ import { Building2, Globe, Phone, Mail } from "lucide-react";
 
 const TopContactBar = () => {
   return (
-    <div className="w-full bg-primary text-primary-foreground text-xs">
+    <div className="w-full bg-[#8b2424] text-white text-xs">
       <div className="container mx-auto px-4 py-2 flex flex-wrap items-center justify-center gap-x-8 gap-y-1">
         <span className="flex items-center gap-1.5">
           <Building2 className="w-3.5 h-3.5 opacity-80" />
