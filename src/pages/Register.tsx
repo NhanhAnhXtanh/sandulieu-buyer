@@ -157,7 +157,7 @@ const Register = () => {
                   const methods = orgType === "ca_nhan"
                     ? [
                         { key: "form", title: "Form đăng ký", onClick: () => setStep("info") },
-                        { key: "vneid", img: "https://dangky.dichvucong.gov.vn/content/98ffdde91546979c3d4127bf96cd3681.png", title: "VNeID - Bộ Công An", onClick: () => navigate("/vneid-login") },
+                        { key: "vneid", img: "https://dangky.dichvucong.gov.vn/content/98ffdde91546979c3d4127bf96cd3681.png", title: "VNeID - Bộ Công An", onClick: () => navigate("/vneid-login", { state: { mode: "register" } }) },
                       ]
                     : orgType === "doanh_nghiep"
                     ? [
