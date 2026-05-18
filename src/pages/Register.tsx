@@ -15,7 +15,7 @@ import { Separator } from "@/components/ui/separator";
 
 type OrgType = "" | "ca_nhan" | "doanh_nghiep" | "cqnn";
 type Role = "" | "ben_mua" | "ben_ban";
-type Step = "type" | "method" | "role" | "usbSign" | "info" | "account" | "otp" | "done";
+type Step = "type" | "method" | "role" | "usbSign" | "simSign" | "info" | "account" | "otp" | "done";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -87,7 +87,7 @@ const Register = () => {
 
   const StepIndicator = () => {
     const allSteps = ["Vai trò", "Phân loại", "Thông tin", "Tài khoản", "Xác thực"];
-    const stepMap: Record<Step, number> = { role: 0, type: 1, method: 1, usbSign: 1, info: 2, account: 3, otp: 4, done: 5 };
+    const stepMap: Record<Step, number> = { role: 0, type: 1, method: 1, usbSign: 1, simSign: 1, info: 2, account: 3, otp: 4, done: 5 };
     const current = stepMap[step];
     return (
       <div className="flex items-center justify-center gap-1 mb-6">
@@ -110,7 +110,7 @@ const Register = () => {
   return (
     <div className="min-h-screen bg-navy-gradient flex items-center justify-center p-6">
       <div className="w-full max-w-2xl">
-        <button onClick={() => step === "role" ? navigate("/login") : setStep(step === "type" || step === "method" ? "role" : step === "usbSign" ? "method" : step === "info" ? "method" : step === "account" ? "info" : step === "otp" ? "account" : "role")} className="flex items-center gap-2 text-primary-foreground/70 hover:text-primary-foreground mb-6 text-base">
+        <button onClick={() => step === "role" ? navigate("/login") : setStep(step === "type" || step === "method" ? "role" : step === "usbSign" ? "method" : step === "simSign" ? "method" : step === "info" ? "method" : step === "account" ? "info" : step === "otp" ? "account" : "role")} className="flex items-center gap-2 text-primary-foreground/70 hover:text-primary-foreground mb-6 text-base">
           <ArrowLeft className="w-4 h-4" />
           {step === "role" ? "Quay lại đăng nhập" : "Quay lại"}
         </button>
@@ -166,7 +166,7 @@ const Register = () => {
                     ? [
                         { key: "form", title: "Form đăng ký", onClick: () => setStep("info") },
                         { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep(role === "ben_mua" ? "usbSign" : "info") },
-                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep("info") },
+                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep(role === "ben_mua" ? "simSign" : "info") },
                         { key: "smartca", img: "https://dangky.dichvucong.gov.vn/content/a3471254b4ab0f4c863d963cea3773fd.png", title: "VNPT SmartCA", onClick: () => setStep("info") },
                       ]
                     : [
@@ -248,6 +248,67 @@ const Register = () => {
                     .
                   </p>
                   <p>
+                    Bằng cách nhấp vào Đăng ký, bạn đồng ý với{" "}
+                    <button
+                      type="button"
+                      onClick={() => toast.info("Hệ thống đang phát triển")}
+                      className="text-info font-medium hover:underline"
+                    >
+                      Điều khoản, Chính sách chia sẻ thông tin
+                    </button>{" "}
+                    của chúng tôi.
+                  </p>
+                </div>
+
+                <Button
+                  className="w-full bg-gold hover:bg-gold/90 text-foreground"
+                  onClick={() => toast.info("Hệ thống đang phát triển")}
+                >
+                  Đăng ký
+                </Button>
+
+                <div className="flex items-center gap-3">
+                  <Separator className="flex-1" />
+                  <span className="text-sm text-muted-foreground">Hoặc</span>
+                  <Separator className="flex-1" />
+                </div>
+
+                <Button
+                  variant="outline"
+                  className="w-full border-gold text-gold hover:bg-gold/10"
+                  onClick={() => setStep("method")}
+                >
+                  Chọn hình thức đăng ký khác
+                </Button>
+
+                <p className="text-center text-sm text-muted-foreground">
+                  Đã có tài khoản?{" "}
+                  <Link to="/login" className="text-gold font-medium hover:underline">Đăng nhập</Link>
+                </p>
+              </div>
+            )}
+
+            {step === "simSign" && (
+              <div className="space-y-5">
+                <div className="text-center">
+                  <CardTitle className="text-xl">Đăng ký</CardTitle>
+                  <p className="mt-2 inline-block border-b-2 border-gold pb-1 text-gold font-medium">SIM ký số</p>
+                </div>
+
+                <div className="space-y-4">
+                  <p className="text-sm text-foreground">Nhập số điện thoại của Sim ký số.</p>
+                  <div className="grid grid-cols-[120px_1fr] gap-2">
+                    <Select defaultValue="vinaphone">
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="vinaphone">vinaphone</SelectItem>
+                        <SelectItem value="viettel">viettel</SelectItem>
+                        <SelectItem value="mobifone">mobifone</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <Input placeholder="Nhập số điện thoại" />
+                  </div>
+                  <p className="text-sm text-foreground">
                     Bằng cách nhấp vào Đăng ký, bạn đồng ý với{" "}
                     <button
                       type="button"
