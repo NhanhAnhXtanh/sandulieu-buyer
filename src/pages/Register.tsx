@@ -391,30 +391,27 @@ const Register = () => {
                   </div>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <Label>Loại hình doanh nghiệp *</Label>
-                  <div className="grid grid-cols-2 gap-2">
-                    {[
-                      "Công ty TNHH một thành viên",
-                      "Công ty TNHH hai thành viên trở lên",
-                      "Công ty cổ phần",
-                      "Công ty hợp danh",
-                      "Doanh nghiệp tư nhân",
-                      "Hộ kinh doanh",
-                      "Hợp tác xã",
-                    ].map((lh) => (
-                      <label key={lh} className="flex items-center gap-2 cursor-pointer">
-                        <Checkbox
-                          checked={biz.loaiHinh.includes(lh)}
-                          onCheckedChange={(c) => setBiz({
-                            ...biz,
-                            loaiHinh: c ? [...biz.loaiHinh, lh] : biz.loaiHinh.filter((x) => x !== lh),
-                          })}
-                        />
-                        <span className="text-sm text-foreground">{lh}</span>
-                      </label>
-                    ))}
-                  </div>
+                  <Select
+                    value={biz.loaiHinh[0] ?? ""}
+                    onValueChange={(v) => setBiz({ ...biz, loaiHinh: [v] })}
+                  >
+                    <SelectTrigger><SelectValue placeholder="Chọn loại hình doanh nghiệp" /></SelectTrigger>
+                    <SelectContent>
+                      {[
+                        "Công ty TNHH một thành viên",
+                        "Công ty TNHH hai thành viên trở lên",
+                        "Công ty cổ phần",
+                        "Công ty hợp danh",
+                        "Doanh nghiệp tư nhân",
+                        "Hộ kinh doanh",
+                        "Hợp tác xã",
+                      ].map((lh) => (
+                        <SelectItem key={lh} value={lh}>{lh}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
@@ -440,22 +437,19 @@ const Register = () => {
                   </div>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <Label>Cơ quan quản lý *</Label>
-                  <div className="flex flex-wrap gap-4">
-                    {["Sở KH&ĐT", "Cơ quan đăng ký kinh doanh"].map((cq) => (
-                      <label key={cq} className="flex items-center gap-2 cursor-pointer">
-                        <Checkbox
-                          checked={biz.coQuanQuanLy.includes(cq)}
-                          onCheckedChange={(c) => setBiz({
-                            ...biz,
-                            coQuanQuanLy: c ? [...biz.coQuanQuanLy, cq] : biz.coQuanQuanLy.filter((x) => x !== cq),
-                          })}
-                        />
-                        <span className="text-sm text-foreground">{cq}</span>
-                      </label>
-                    ))}
-                  </div>
+                  <Select
+                    value={biz.coQuanQuanLy[0] ?? ""}
+                    onValueChange={(v) => setBiz({ ...biz, coQuanQuanLy: [v] })}
+                  >
+                    <SelectTrigger><SelectValue placeholder="Chọn cơ quan quản lý" /></SelectTrigger>
+                    <SelectContent>
+                      {["Sở KH&ĐT", "Cơ quan đăng ký kinh doanh"].map((cq) => (
+                        <SelectItem key={cq} value={cq}>{cq}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
