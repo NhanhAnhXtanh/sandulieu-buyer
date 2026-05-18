@@ -1,11 +1,13 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Database, LogIn, UserPlus } from "lucide-react";
+import TopContactBar from "./TopContactBar";
 
 const PublicHeader = () => {
   const navigate = useNavigate();
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <TopContactBar />
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-2">
           <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center">
