@@ -117,9 +117,10 @@ const Register = () => {
             {/* Step 1: Org Type */}
             {step === "type" && (
               <div className="space-y-4">
-                <CardTitle className="text-lg text-center">Chọn loại tổ chức</CardTitle>
-                <div className="grid grid-cols-2 gap-4 pt-2">
+                <CardTitle className="text-lg text-center">Vui lòng chọn phương thức đăng ký</CardTitle>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                   {[
+                    { value: "ca_nhan" as OrgType, icon: User, title: "Cá nhân", desc: "Công dân Việt Nam" },
                     { value: "doanh_nghiep" as OrgType, icon: Building2, title: "Doanh nghiệp", desc: "Công ty, tổ chức kinh tế" },
                     { value: "cqnn" as OrgType, icon: Landmark, title: "Cơ quan nhà nước", desc: "Bộ, Sở, Ban, Ngành" },
                   ].map((opt) => (
