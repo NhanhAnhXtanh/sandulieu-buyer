@@ -172,9 +172,9 @@ const Register = () => {
                             onClick={m.onClick}
                             className="w-36 p-4 rounded-xl border-2 border-border text-center hover:border-info transition-colors"
                           >
-                            <div className="w-14 h-14 flex items-center justify-center mx-auto mb-2 overflow-hidden">
+                            <div className="w-20 h-20 flex items-center justify-center mx-auto mb-2 overflow-hidden">
                               {m.img ? (
-                                <img src={m.img} alt={m.title} className="w-12 h-12 object-contain" />
+                                <img src={m.img} alt={m.title} style={{ width: 80 }} className="object-contain" />
                               ) : (
                                 <FileText className="w-10 h-10 text-info" strokeWidth={1.5} />
                               )}
