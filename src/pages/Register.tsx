@@ -87,7 +87,7 @@ const Register = () => {
 
   const StepIndicator = () => {
     const allSteps = ["Vai trò", "Phân loại", "Thông tin", "Tài khoản", "Xác thực"];
-    const stepMap: Record<Step, number> = { role: 0, type: 1, method: 1, usbSign: 1, info: 2, account: 3, otp: 4, done: 5 };
+    const stepMap: Record<Step, number> = { role: 0, type: 1, method: 1, usbSign: 1, simSign: 1, info: 2, account: 3, otp: 4, done: 5 };
     const current = stepMap[step];
     return (
       <div className="flex items-center justify-center gap-1 mb-6">
