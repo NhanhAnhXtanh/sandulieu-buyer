@@ -236,7 +236,7 @@ const Register = () => {
                     <Input placeholder="Nguyễn Văn A" value={personal.hoTen} onChange={(e) => setPersonal({...personal, hoTen: e.target.value})} />
                   </div>
                   <div className="space-y-1.5 col-span-2">
-                    <Label>Số định danh cá nhân *</Label>
+                    <Label>CCCD/Mã định danh cá nhân *</Label>
                     <Input placeholder="079xxxxxxxxx" value={personal.soDinhDanh} onChange={(e) => setPersonal({...personal, soDinhDanh: e.target.value})} />
                   </div>
                 </div>
@@ -304,7 +304,7 @@ const Register = () => {
                     </Select>
                   </div>
                   <div className="space-y-1.5 col-span-2">
-                    <Label>Hộ chiếu / CCCD *</Label>
+                    <Label>Hộ chiếu *</Label>
                     <Input placeholder="Số hộ chiếu hoặc CCCD" value={personal.hoChieu} onChange={(e) => setPersonal({...personal, hoChieu: e.target.value})} />
                   </div>
                   <div className="space-y-1.5">
