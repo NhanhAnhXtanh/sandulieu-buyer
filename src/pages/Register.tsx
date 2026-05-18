@@ -48,6 +48,14 @@ const Register = () => {
     mucDichSuDung: "", quyMoDuKien: "",
   });
 
+  // Personal (cá nhân) fields
+  const [personal, setPersonal] = useState({
+    hoTen: "", soDinhDanh: "", ngayCap: "", noiCap: "", ngayHetHan: "",
+    ngaySinh: "", soDienThoai: "", diaChi: "", email: "", gioiTinh: "",
+    maSoThue: "", quocTich: "Việt Nam", hoChieu: "", donViCongTac: "", chucVu: "",
+    dichVuQuanTam: [] as string[],
+  });
+
   // Account fields
   const [account, setAccount] = useState({
     email: "", password: "", confirmPassword: "",
