@@ -792,17 +792,19 @@ const Register = () => {
 
                 <div className="space-y-4">
                   <h3 className="font-semibold text-base text-info">Hồ sơ đính kèm</h3>
-                  <p className="text-xs text-muted-foreground">Mỗi mục upload 1 file PDF hoặc ảnh, tối đa 5MB</p>
-                  <div className="grid grid-cols-1 gap-4">
+                  <div className="grid grid-cols-1 gap-3">
                     {[
                       "Quyết định thành lập cơ quan *",
                       "Giấy giới thiệu/ủy quyền *",
                       "Văn bản đề nghị cấp tài khoản *",
                       "CCCD người đăng ký *",
-                    ].map((lb) => (
-                      <div key={lb} className="space-y-1.5">
-                        <Label>{lb}</Label>
-                        <Input type="file" accept="application/pdf,image/*" />
+                    ].map((doc) => (
+                      <div key={doc} className="flex items-center justify-between gap-2 p-3 border border-dashed border-border rounded-lg cursor-pointer hover:border-info/50 hover:bg-muted/30 transition-colors">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <Upload className="w-4 h-4 text-muted-foreground shrink-0" />
+                          <span className="text-sm text-foreground truncate">{doc}</span>
+                        </div>
+                        <span className="text-xs text-muted-foreground shrink-0">PDF, JPG, PNG (≤10MB)</span>
                       </div>
                     ))}
                   </div>
