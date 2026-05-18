@@ -225,6 +225,66 @@ const Register = () => {
               </div>
             )}
 
+            {step === "usbSign" && (
+              <div className="space-y-5">
+                <div className="text-center">
+                  <CardTitle className="text-xl">Đăng ký</CardTitle>
+                  <p className="mt-2 inline-block border-b-2 border-gold pb-1 text-gold font-medium">USB ký số</p>
+                </div>
+
+                <div className="space-y-4 text-foreground text-sm leading-relaxed">
+                  <p>
+                    Tải về và cài đặt công cụ ký điện tử trên Windows & MacOS{" "}
+                    <button
+                      type="button"
+                      onClick={() => toast.info("Hệ thống đang phát triển")}
+                      className="text-gold font-medium hover:underline"
+                    >
+                      tại đây
+                    </button>
+                    .
+                  </p>
+                  <p>
+                    Bằng cách nhấp vào Đăng ký, bạn đồng ý với{" "}
+                    <button
+                      type="button"
+                      onClick={() => toast.info("Hệ thống đang phát triển")}
+                      className="text-info font-medium hover:underline"
+                    >
+                      Điều khoản, Chính sách chia sẻ thông tin
+                    </button>{" "}
+                    của chúng tôi.
+                  </p>
+                </div>
+
+                <Button
+                  className="w-full bg-gold hover:bg-gold/90 text-foreground"
+                  onClick={() => toast.info("Hệ thống đang phát triển")}
+                >
+                  Đăng ký
+                </Button>
+
+                <div className="flex items-center gap-3">
+                  <Separator className="flex-1" />
+                  <span className="text-sm text-muted-foreground">Hoặc</span>
+                  <Separator className="flex-1" />
+                </div>
+
+                <Button
+                  variant="outline"
+                  className="w-full border-gold text-gold hover:bg-gold/10"
+                  onClick={() => setStep("method")}
+                >
+                  Chọn hình thức đăng ký khác
+                </Button>
+
+                <p className="text-center text-sm text-muted-foreground">
+                  Đã có tài khoản?{" "}
+                  <Link to="/login" className="text-gold font-medium hover:underline">Đăng nhập</Link>
+                </p>
+              </div>
+            )}
+
             {/* Step 3: Info */}
             {step === "info" && orgType === "ca_nhan" && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
