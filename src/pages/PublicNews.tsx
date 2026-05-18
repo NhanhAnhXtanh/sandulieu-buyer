@@ -80,6 +80,7 @@ const categoryColor: Record<NewsItem["category"], string> = {
 const PublicNews = () => {
   const [search, setSearch] = useState("");
   const [activeCat, setActiveCat] = useState<string>("all");
+  const [selected, setSelected] = useState<NewsItem | null>(null);
 
   const cats = ["all", "Thông báo", "Chính sách", "Sự kiện", "Hướng dẫn"];
 
@@ -128,7 +129,7 @@ const PublicNews = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filtered.map((n) => (
-            <Card key={n.id} className="hover:shadow-md transition-all cursor-pointer">
+            <Card key={n.id} className="hover:shadow-md transition-all cursor-pointer" onClick={() => setSelected(n)}>
               <CardContent className="p-5">
                 <div className="flex items-center gap-2 mb-3">
                   <Badge className={categoryColor[n.category]}>{n.category}</Badge>
@@ -141,7 +142,12 @@ const PublicNews = () => {
                     <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {n.publishedAt}</span>
                     <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {n.views.toLocaleString()}</span>
                   </div>
-                  <Button variant="ghost" size="sm" className="h-auto px-0 text-primary gap-1">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-auto px-0 text-primary gap-1"
+                    onClick={(e) => { e.stopPropagation(); setSelected(n); }}
+                  >
                     Đọc thêm <ArrowRight className="w-3 h-3" />
                   </Button>
                 </div>
@@ -153,6 +159,48 @@ const PublicNews = () => {
         {filtered.length === 0 && (
           <div className="text-center py-16 text-muted-foreground">Không tìm thấy tin tức phù hợp</div>
         )}
+
+        <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
+          <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+            {selected && (
+              <>
+                <DialogHeader>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Badge className={categoryColor[selected.category]}>{selected.category}</Badge>
+                    {selected.pinned && <Badge variant="outline" className="text-[10px]">Ghim</Badge>}
+                    <span className="text-[11px] font-mono text-muted-foreground ml-auto">{selected.id}</span>
+                  </div>
+                  <DialogTitle className="text-xl leading-snug text-left">{selected.title}</DialogTitle>
+                  <DialogDescription className="flex items-center gap-4 text-xs">
+                    <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {selected.publishedAt}</span>
+                    <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {selected.views.toLocaleString()} lượt xem</span>
+                  </DialogDescription>
+                </DialogHeader>
+                <Separator />
+                <div className="space-y-4 text-sm text-foreground leading-relaxed">
+                  <p className="font-medium text-base">{selected.excerpt}</p>
+                  <p>
+                    Sàn Dữ liệu Quốc gia tiếp tục triển khai các hoạt động nhằm nâng cao chất lượng dịch vụ,
+                    đảm bảo tuân thủ quy định pháp luật và bảo vệ quyền lợi của các bên tham gia. Nội dung chi tiết
+                    của thông báo này được công bố để các tổ chức, cá nhân nắm bắt và áp dụng kịp thời.
+                  </p>
+                  <p>
+                    Mọi thắc mắc xin liên hệ bộ phận hỗ trợ qua hotline 1900 1234 hoặc email
+                    <span className="text-primary"> support@sandulieu.gov.vn</span>. Văn bản chính thức được đăng tải
+                    trên Cổng Thông tin điện tử của Sàn.
+                  </p>
+                  <div className="bg-muted/40 rounded-lg p-3 text-xs text-muted-foreground">
+                    <p className="font-semibold text-foreground mb-1 flex items-center gap-1"><TagIcon className="w-3 h-3" /> Đối tượng áp dụng</p>
+                    <p>Tất cả tổ chức, đơn vị, cá nhân đang sử dụng dịch vụ trên Sàn Dữ liệu Quốc gia.</p>
+                  </div>
+                </div>
+                <div className="flex justify-end gap-2 pt-2">
+                  <Button variant="outline" size="sm" onClick={() => setSelected(null)}>Đóng</Button>
+                </div>
+              </>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </PublicLayout>
   );
