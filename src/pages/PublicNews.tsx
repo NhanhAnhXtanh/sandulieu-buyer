@@ -126,12 +126,13 @@ const PublicNews = () => {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input placeholder="Tìm kiếm tin tức..." className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
-          <div className="flex gap-1 flex-wrap">
+          <div className="flex gap-2 flex-wrap">
             {cats.map((c) => (
               <Button
                 key={c}
                 size="sm"
                 variant={activeCat === c ? "default" : "outline"}
+                className={activeCat === c ? "rounded-full px-4" : "rounded-full px-4"}
                 onClick={() => setActiveCat(c)}
               >
                 {c === "all" ? "Tất cả" : c}
@@ -140,32 +141,33 @@ const PublicNews = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="divide-y divide-border border-y border-border">
           {filtered.map((n) => (
-            <Card key={n.id} className="hover:shadow-md transition-all cursor-pointer" onClick={() => setSelected(n)}>
-              <CardContent className="p-5">
-                <div className="flex items-center gap-2 mb-3">
+            <article
+              key={n.id}
+              className="flex gap-5 py-6 cursor-pointer group"
+              onClick={() => setSelected(n)}
+            >
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 mb-2">
                   <Badge className={categoryColor[n.category]}>{n.category}</Badge>
                   {n.pinned && <Badge variant="outline" className="text-[10px]">Ghim</Badge>}
                 </div>
-                <h3 className="font-semibold text-foreground mb-2 line-clamp-2">{n.title}</h3>
-                <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{n.excerpt}</p>
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <div className="flex items-center gap-3">
-                    <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {n.publishedAt}</span>
-                    <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {n.views.toLocaleString()}</span>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-auto px-0 text-primary gap-1"
-                    onClick={(e) => { e.stopPropagation(); setSelected(n); }}
-                  >
-                    Đọc thêm <ArrowRight className="w-3 h-3" />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+                <h3 className="text-lg md:text-xl font-bold text-foreground mb-2 leading-snug group-hover:text-primary transition-colors">
+                  {n.title}
+                </h3>
+                <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{n.excerpt}</p>
+                <p className="text-xs text-muted-foreground font-mono">{formatDateTime(n.publishedAt)}</p>
+              </div>
+              <div className="shrink-0 w-40 md:w-56 aspect-[16/10] overflow-hidden rounded-md bg-muted">
+                <img
+                  src={n.thumbnail}
+                  alt={n.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            </article>
           ))}
         </div>
 
@@ -185,10 +187,13 @@ const PublicNews = () => {
                   </div>
                   <DialogTitle className="text-xl leading-snug text-left">{selected.title}</DialogTitle>
                   <DialogDescription className="flex items-center gap-4 text-xs">
-                    <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {selected.publishedAt}</span>
+                    <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {formatDateTime(selected.publishedAt)}</span>
                     <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {selected.views.toLocaleString()} lượt xem</span>
                   </DialogDescription>
                 </DialogHeader>
+                <div className="aspect-[16/9] overflow-hidden rounded-md bg-muted -mx-1">
+                  <img src={selected.thumbnail} alt={selected.title} className="w-full h-full object-cover" />
+                </div>
                 <Separator />
                 <div className="space-y-4 text-sm text-foreground leading-relaxed">
                   <p className="font-medium text-base">{selected.excerpt}</p>
