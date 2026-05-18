@@ -16,6 +16,7 @@ interface NewsItem {
   publishedAt: string;
   views: number;
   pinned?: boolean;
+  thumbnail: string;
 }
 
 const newsList: NewsItem[] = [
@@ -23,50 +24,56 @@ const newsList: NewsItem[] = [
     id: "N-2026-051",
     category: "Thông báo",
     title: "Nâng cấp hệ thống đấu giá phiên bản 2.5 - Hỗ trợ ký số HSM",
-    excerpt: "Từ 15/05/2026, toàn bộ phiên đấu giá sẽ tích hợp ký số HSM theo chuẩn quốc gia, tăng cường bảo mật và minh bạch giao dịch.",
-    publishedAt: "10/05/2026",
+    excerpt: "Từ 15/05/2026, toàn bộ phiên đấu giá sẽ tích hợp ký số HSM theo chuẩn quốc gia, tăng cường bảo mật và minh bạch giao dịch dữ liệu trên Sàn.",
+    publishedAt: "2026-05-10T09:30:00",
     views: 1248,
     pinned: true,
+    thumbnail: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=70",
   },
   {
     id: "N-2026-050",
     category: "Chính sách",
     title: "Ban hành Thông tư 05/2026 hướng dẫn quản lý dữ liệu cá nhân trên Sàn",
     excerpt: "Bộ TTTT ban hành Thông tư mới quy định về phân loại, mã hóa và xử lý dữ liệu cá nhân khi giao dịch trên Sàn Dữ liệu Quốc gia.",
-    publishedAt: "08/05/2026",
+    publishedAt: "2026-05-08T15:10:00",
     views: 892,
+    thumbnail: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=70",
   },
   {
     id: "N-2026-049",
     category: "Sự kiện",
     title: "Hội thảo \"Thị trường dữ liệu Việt Nam 2026\" - Đăng ký tham dự",
     excerpt: "Hội thảo quy mô quốc gia với sự tham dự của 200+ tổ chức, diễn ra ngày 25/05/2026 tại Trung tâm Hội nghị Quốc gia.",
-    publishedAt: "05/05/2026",
+    publishedAt: "2026-05-05T08:00:00",
     views: 2103,
+    thumbnail: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=70",
   },
   {
     id: "N-2026-048",
     category: "Hướng dẫn",
     title: "Hướng dẫn đăng ký tài khoản tổ chức bằng VNeID doanh nghiệp",
-    excerpt: "Quy trình 5 bước giúp tổ chức của bạn xác thực và mở tài khoản giao dịch trong vòng 24 giờ.",
-    publishedAt: "02/05/2026",
+    excerpt: "Quy trình 5 bước giúp tổ chức của bạn xác thực và mở tài khoản giao dịch trên Sàn Dữ liệu Quốc gia trong vòng 24 giờ.",
+    publishedAt: "2026-05-02T10:45:00",
     views: 1567,
+    thumbnail: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=70",
   },
   {
     id: "N-2026-047",
     category: "Thông báo",
     title: "Bổ sung 12 bộ dữ liệu mới thuộc lĩnh vực Y tế và Giao thông",
     excerpt: "Sàn vừa cập nhật 12 bộ dữ liệu công cộng từ Bộ Y tế và Cục Đường bộ, sẵn sàng cho khai thác từ tháng 5/2026.",
-    publishedAt: "28/04/2026",
+    publishedAt: "2026-04-28T14:20:00",
     views: 945,
+    thumbnail: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=70",
   },
   {
     id: "N-2026-046",
     category: "Chính sách",
     title: "Cập nhật biểu phí giao dịch Q2/2026",
     excerpt: "Áp dụng biểu phí mới với mức ưu đãi cho các tổ chức khoa học - giáo dục, có hiệu lực từ 01/06/2026.",
-    publishedAt: "25/04/2026",
+    publishedAt: "2026-04-25T11:00:00",
     views: 678,
+    thumbnail: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=600&q=70",
   },
 ];
 
@@ -75,6 +82,12 @@ const categoryColor: Record<NewsItem["category"], string> = {
   "Chính sách": "bg-[hsl(var(--warning))]/10 text-[hsl(var(--warning))]",
   "Sự kiện": "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))]",
   "Hướng dẫn": "bg-primary/10 text-primary",
+};
+
+const formatDateTime = (iso: string) => {
+  const d = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 };
 
 const PublicNews = () => {
