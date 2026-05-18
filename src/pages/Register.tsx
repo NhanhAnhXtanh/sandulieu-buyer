@@ -692,7 +692,143 @@ const Register = () => {
               </div>
             )}
 
-            {step === "info" && orgType === "cqnn" && (
+            {step === "info" && orgType === "cqnn" && role === "ben_mua" && (
+              <div className="space-y-6 max-h-[60vh] overflow-y-auto pr-2">
+                <CardTitle className="text-lg">Thông tin đăng ký – Cơ quan nhà nước</CardTitle>
+
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-base text-info">Thông tin cơ quan</h3>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5 col-span-2">
+                      <Label>Tên cơ quan *</Label>
+                      <Input placeholder="Bộ Tài chính" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Tên viết tắt *</Label>
+                      <Input placeholder="BTC" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Loại cơ quan *</Label>
+                      <Select>
+                        <SelectTrigger><SelectValue placeholder="Chọn loại" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="bo">Bộ</SelectItem>
+                          <SelectItem value="so">Sở</SelectItem>
+                          <SelectItem value="ubnd">UBND</SelectItem>
+                          <SelectItem value="cuc">Cục</SelectItem>
+                          <SelectItem value="vu">Vụ</SelectItem>
+                          <SelectItem value="khac">Khác</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Cơ quan chủ quản *</Label>
+                      <Input placeholder="Chính phủ" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Cấp hành chính *</Label>
+                      <Select>
+                        <SelectTrigger><SelectValue placeholder="Chọn cấp" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="tw">Trung ương</SelectItem>
+                          <SelectItem value="tinh">Tỉnh</SelectItem>
+                          <SelectItem value="huyen">Huyện</SelectItem>
+                          <SelectItem value="xa">Xã</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-1.5 col-span-2">
+                      <Label>Mã cơ quan/đơn vị *</Label>
+                      <Input placeholder="BTC-001" />
+                    </div>
+                    <div className="space-y-1.5 col-span-2">
+                      <Label>Địa chỉ trụ sở *</Label>
+                      <Input placeholder="Số 28 Trần Hưng Đạo, Hoàn Kiếm, Hà Nội" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Số điện thoại cơ quan *</Label>
+                      <Input placeholder="024.xxxx.xxxx" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Email công vụ *</Label>
+                      <Input type="email" placeholder="contact@mof.gov.vn" />
+                    </div>
+                    <div className="space-y-1.5 col-span-2">
+                      <Label>Website cơ quan *</Label>
+                      <Input placeholder="https://mof.gov.vn" />
+                    </div>
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-base text-info">Thông tin người đại diện đăng ký</h3>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <Label>Họ và tên *</Label>
+                      <Input placeholder="Nguyễn Văn A" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Chức vụ *</Label>
+                      <Input placeholder="Trưởng phòng" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Số CCCD/CMND *</Label>
+                      <Input placeholder="079xxxxxxxxx" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Số điện thoại *</Label>
+                      <Input placeholder="09xxxxxxxx" />
+                    </div>
+                    <div className="space-y-1.5 col-span-2">
+                      <Label>Email *</Label>
+                      <Input type="email" placeholder="a.nguyen@mof.gov.vn" />
+                    </div>
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-base text-info">Hồ sơ đính kèm</h3>
+                  <p className="text-xs text-muted-foreground">Mỗi mục upload 1 file PDF hoặc ảnh, tối đa 5MB</p>
+                  <div className="grid grid-cols-1 gap-4">
+                    {[
+                      "Quyết định thành lập cơ quan *",
+                      "Giấy giới thiệu/ủy quyền *",
+                      "Văn bản đề nghị cấp tài khoản *",
+                      "CCCD người đăng ký *",
+                    ].map((lb) => (
+                      <div key={lb} className="space-y-1.5">
+                        <Label>{lb}</Label>
+                        <Input type="file" accept="application/pdf,image/*" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-base text-info">Mục đích & kế hoạch khai thác</h3>
+                  <div className="space-y-1.5">
+                    <Label>Mục đích khai thác dữ liệu *</Label>
+                    <Textarea maxLength={500} rows={3} placeholder="Mô tả mục đích khai thác (tối đa 500 ký tự)" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Kế hoạch khai thác dữ liệu *</Label>
+                    <Textarea maxLength={1000} rows={5} placeholder="Mô tả kế hoạch khai thác (tối đa 1000 ký tự)" />
+                  </div>
+                </div>
+
+                <Button onClick={() => setStep("account")} className="w-full h-11">
+                  Tiếp tục <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            )}
+
+            {step === "info" && orgType === "cqnn" && role !== "ben_mua" && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
                 <CardTitle className="text-lg">Thông tin cơ quan nhà nước</CardTitle>
                 <div className="grid grid-cols-2 gap-4">
