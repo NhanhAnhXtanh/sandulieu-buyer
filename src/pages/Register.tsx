@@ -138,7 +138,33 @@ const Register = () => {
               </div>
             )}
 
-            {/* Step 2: Role */}
+            {/* Step 1b: Method (only for Cá nhân) */}
+            {step === "method" && (
+              <div className="space-y-4">
+                <CardTitle className="text-lg text-center">Chọn hình thức đăng ký</CardTitle>
+                <CardDescription className="text-center">
+                  Chọn cách thức xác thực để tạo tài khoản cá nhân
+                </CardDescription>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <button
+                    onClick={() => setStep("role")}
+                    className="p-6 rounded-xl border-2 border-border text-center hover:border-info transition-colors"
+                  >
+                    <User className="w-10 h-10 mx-auto mb-3 text-info" />
+                    <p className="font-semibold text-foreground">Đăng ký bằng Form</p>
+                    <p className="text-sm text-muted-foreground mt-1">Khai báo thông tin cá nhân thủ công</p>
+                  </button>
+                  <button
+                    onClick={() => navigate("/vneid-login")}
+                    className="p-6 rounded-xl border-2 border-border text-center hover:border-info transition-colors"
+                  >
+                    <Shield className="w-10 h-10 mx-auto mb-3 text-info" />
+                    <p className="font-semibold text-foreground">Đăng ký bằng VNeID</p>
+                    <p className="text-sm text-muted-foreground mt-1">Xác thực nhanh qua ứng dụng VNeID</p>
+                  </button>
+                </div>
+              </div>
+            )}
             {step === "role" && (
               <div className="space-y-4">
                 <CardTitle className="text-lg text-center">Chọn vai trò đăng ký</CardTitle>
