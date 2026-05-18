@@ -98,7 +98,7 @@ const Register = () => {
   return (
     <div className="min-h-screen bg-navy-gradient flex items-center justify-center p-6">
       <div className="w-full max-w-2xl">
-        <button onClick={() => step === "type" ? navigate("/login") : setStep(step === "role" ? "type" : step === "info" ? "role" : step === "account" ? "info" : step === "otp" ? "account" : "type")} className="flex items-center gap-2 text-primary-foreground/70 hover:text-primary-foreground mb-6 text-base">
+        <button onClick={() => step === "type" ? navigate("/login") : setStep(step === "method" ? "type" : step === "role" ? (orgType === "ca_nhan" ? "method" : "type") : step === "info" ? "role" : step === "account" ? "info" : step === "otp" ? "account" : "type")} className="flex items-center gap-2 text-primary-foreground/70 hover:text-primary-foreground mb-6 text-base">
           <ArrowLeft className="w-4 h-4" />
           {step === "type" ? "Quay lại đăng nhập" : "Quay lại"}
         </button>
