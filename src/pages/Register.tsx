@@ -28,13 +28,17 @@ const Register = () => {
   // Business fields
   const [biz, setBiz] = useState({
     tenDayDu: "", tenTiengAnh: "", maSoThue: "", soDKKD: "",
-    ngayCapPhep: "", noiCapPhep: "", vonDieuLe: "", loaiHinh: "",
+    ngayCapPhep: "", noiCapPhep: "", vonDieuLe: "",
+    loaiHinh: [] as string[],
     linhVucChinh: "", trangThai: "Đang hoạt động", diaChi: "",
-    nguoiDaiDien: "", chucVu: "", cccd: "", emailDD: "", sdtDD: "",
-    namSinh: "", quocTich: "Việt Nam",
+    nguoiDaiDien: "", chucVu: "", nguoiDaiDienPhapLuat: "",
+    cccd: "", emailDD: "", sdtDD: "",
+    ngaySinh: "", quocTich: "Việt Nam",
     soNhanVien: "", namThanhLap: "", nganhNghe: "",
+    coQuanQuanLy: [] as string[],
+    emailDN: "", sdtDN: "", website: "",
     vaiTroDangKy: "", dichVuQuanTam: [] as string[],
-    quyMoSuDung: "", mucDichCuThe: "",
+    mucDichKhaiThac: "", keHoachKhaiThac: "",
   });
 
   // Gov fields
