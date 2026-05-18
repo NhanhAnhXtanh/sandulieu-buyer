@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
-  Search, Download, Star, ArrowRight, Database, X, SlidersHorizontal, ShoppingCart,
+  Search, Download, Star, ArrowRight, Database, X, SlidersHorizontal, ShoppingCart, Building2,
 } from "lucide-react";
 import {
   Sheet, SheetContent, SheetHeader, SheetTitle,
