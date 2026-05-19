@@ -164,37 +164,114 @@ const PublicLanding = () => {
         </Card>
       </section>
 
-      {/* Features */}
+      {/* Tin tức mới */}
       <section className="container mx-auto px-4 py-12 md:py-16">
-        <div className="text-center mb-10">
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Bạn có thể xem gì?</h2>
-          <p className="text-sm text-muted-foreground">Truy cập miễn phí 6 khu vực thông tin công khai dưới đây.</p>
+        <div className="flex items-end justify-between mb-8 flex-wrap gap-3">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Tin tức mới</h2>
+            <p className="text-sm text-muted-foreground max-w-2xl">
+              Theo dõi những thông báo, sự kiện và bản cập nhật mới nhất trên Sàn dữ liệu Quốc gia.
+            </p>
+          </div>
+          <Button variant="ghost" className="gap-1 text-primary" onClick={() => navigate("/public/news")}>
+            Xem tất cả tin tức <ArrowRight className="w-4 h-4" />
+          </Button>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {features.map((f) => {
-            const Icon = f.icon;
-            return (
-              <Card
-                key={f.title}
-                className={`hover:shadow-md transition-all cursor-pointer ${!f.available && "opacity-70"}`}
-                onClick={() => f.available && navigate(f.to)}
-              >
-                <CardContent className="p-6 flex items-start gap-4">
-                  <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                    <Icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-semibold text-foreground">{f.title}</h3>
-                      <Badge variant={f.available ? "default" : "outline"} className="text-[10px]">{f.badge}</Badge>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {newsItems.map((n) => (
+            <Card
+              key={n.title}
+              className="overflow-hidden hover:shadow-md transition-all cursor-pointer group"
+              onClick={() => navigate("/public/news")}
+            >
+              <div className={`aspect-[16/9] bg-gradient-to-br ${n.gradient} relative`}>
+                <Badge className="absolute top-3 left-3 bg-background/90 text-foreground hover:bg-background">
+                  {n.tag}
+                </Badge>
+              </div>
+              <CardContent className="p-5">
+                <div className="text-xs text-muted-foreground mb-2">{n.date}</div>
+                <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                  {n.title}
+                </h3>
+                <p className="text-sm text-muted-foreground mb-3 line-clamp-3">{n.desc}</p>
+                <div className="inline-flex items-center gap-1 text-sm text-primary font-medium">
+                  Đọc thêm <ArrowRight className="w-3.5 h-3.5" />
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Khám phá dữ liệu mở */}
+      <section className="bg-muted/40 border-y">
+        <div className="container mx-auto px-4 py-12 md:py-16">
+          <div className="flex items-end justify-between mb-8 flex-wrap gap-3">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Khám phá dữ liệu mở</h2>
+              <p className="text-sm text-muted-foreground max-w-2xl">
+                Truy cập và khai thác miễn phí các bộ dữ liệu công khai do cơ quan nhà nước cung cấp, không yêu cầu đăng ký tài khoản.
+              </p>
+            </div>
+            <Button variant="outline" className="gap-1" onClick={() => navigate("/public/catalog?free=1")}>
+              Xem tất cả dữ liệu mở <ArrowRight className="w-4 h-4" />
+            </Button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {openDatasets.map((d) => {
+              const Icon = d.icon;
+              return (
+                <Card
+                  key={d.title}
+                  className="hover:shadow-md transition-all cursor-pointer"
+                  onClick={() => navigate("/public/catalog?free=1")}
+                >
+                  <CardContent className="p-5">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="h-11 w-11 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <Icon className="h-5 w-5 text-primary" />
+                      </div>
+                      <Badge variant="outline" className="text-[10px] gap-1">
+                        <Download className="w-3 h-3" /> Miễn phí
+                      </Badge>
                     </div>
-                    <p className="text-sm text-muted-foreground mb-3">{f.desc}</p>
-                    <Button variant="ghost" size="sm" className="px-0 h-auto text-primary gap-1" disabled={!f.available}>
-                      Truy cập <ArrowRight className="w-3.5 h-3.5" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+                    <h3 className="font-semibold text-foreground mb-1.5 text-sm">{d.title}</h3>
+                    <p className="text-xs text-muted-foreground mb-3 line-clamp-3">{d.desc}</p>
+                    <div className="text-xs text-muted-foreground border-t pt-2">
+                      Nguồn: <span className="text-foreground font-medium">{d.org}</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Đơn vị cung cấp dữ liệu nổi bật */}
+      <section className="container mx-auto px-4 py-12 md:py-16">
+        <div className="text-center mb-10 max-w-2xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Đơn vị cung cấp dữ liệu nổi bật</h2>
+          <p className="text-sm text-muted-foreground">
+            Hơn 30 cơ quan, Bộ ngành đang đồng hành cùng Sàn dữ liệu Quốc gia trong việc chia sẻ và khai thác dữ liệu.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+          {providers.map((p) => {
+            const Icon = p.icon;
+            return (
+              <div
+                key={p.name}
+                className="flex flex-col items-center justify-center gap-2 p-4 rounded-lg border bg-card hover:border-primary/40 hover:shadow-sm transition-all"
+              >
+                <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
+                  <Icon className="h-6 w-6 text-primary" />
+                </div>
+                <div className="text-xs text-center text-foreground font-medium leading-tight">
+                  {p.name}
+                </div>
+              </div>
             );
           })}
         </div>
