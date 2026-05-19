@@ -20,12 +20,11 @@ const PublicHeader = () => {
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1">
+          <Link to="/public/catalog"><Button variant="ghost" size="sm">Khám phá dữ liệu</Button></Link>
+          <Link to="/public/demands"><Button variant="ghost" size="sm">Giao dịch dữ liệu</Button></Link>
+          <Link to="/public/auctions"><Button variant="ghost" size="sm">Đấu giá dữ liệu</Button></Link>
           <Link to="/public/news"><Button variant="ghost" size="sm">Tin tức</Button></Link>
-          <Link to="/public/catalog"><Button variant="ghost" size="sm">Catalog dịch vụ</Button></Link>
-          <Link to="/public/auctions"><Button variant="ghost" size="sm">Đấu giá</Button></Link>
-          <Link to="/public/demands"><Button variant="ghost" size="sm">Nhu cầu mua/bán</Button></Link>
-          <Link to="/public/faq"><Button variant="ghost" size="sm">FAQ</Button></Link>
-          <Link to="/public/contact"><Button variant="ghost" size="sm">Liên hệ</Button></Link>
+          <Link to="/public/faq"><Button variant="ghost" size="sm">Hỗ trợ</Button></Link>
         </nav>
 
         <div className="flex items-center gap-2">
