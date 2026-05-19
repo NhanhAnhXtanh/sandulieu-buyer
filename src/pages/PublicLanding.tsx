@@ -82,10 +82,10 @@ const PublicLanding = () => {
 
             <div className="flex flex-wrap justify-center gap-3 mt-8">
               <Button size="lg" variant="secondary" className="gap-2" onClick={() => navigate("/public/catalog")}>
-                Khám phá Catalog <ArrowRight className="w-4 h-4" />
+                Khám phá dữ liệu <ArrowRight className="w-4 h-4" />
               </Button>
-              <Button size="lg" variant="outline" className="gap-2 bg-transparent border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground" onClick={() => navigate("/login")}>
-                <LogIn className="w-4 h-4" /> Đăng nhập để giao dịch
+              <Button size="lg" variant="outline" className="gap-2 bg-transparent border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground" onClick={() => navigate("/register")}>
+                <LogIn className="w-4 h-4" /> Đăng ký khai thác dữ liệu
               </Button>
             </div>
           </div>
