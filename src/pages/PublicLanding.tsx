@@ -25,6 +25,11 @@ const features = [
 
 const PublicLanding = () => {
   const navigate = useNavigate();
+  const [query, setQuery] = useState("");
+  const handleSearch = (q?: string) => {
+    const term = (q ?? query).trim();
+    navigate(`/public/catalog${term ? `?q=${encodeURIComponent(term)}` : ""}`);
+  };
   return (
     <PublicLayout>
       {/* Hero */}
