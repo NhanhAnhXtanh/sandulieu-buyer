@@ -132,11 +132,11 @@ const Register = () => {
                 <CardTitle className="text-lg text-center">Vui lòng chọn phương thức đăng ký</CardTitle>
 
                 <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 pt-1">
-                  {[
+                  {([
                     { value: "ca_nhan" as OrgType, title: "Cá nhân" },
                     { value: "doanh_nghiep" as OrgType, title: "Doanh nghiệp" },
                     { value: "cqnn" as OrgType, title: "Cơ quan nhà nước" },
-                  ].map((opt) => (
+                  ].filter((opt) => !(role === "ben_ban" && opt.value === "ca_nhan"))).map((opt) => (
                     <label key={opt.value} className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="radio"
@@ -217,12 +217,16 @@ const Register = () => {
                 <CardTitle className="text-lg text-center">Chọn vai trò đăng ký</CardTitle>
                 <div className="grid grid-cols-2 gap-4 pt-2">
                   {[
-                    { value: "ben_mua" as Role, icon: ShoppingCart, title: "Bên mua", desc: "Khai thác, sử dụng dữ liệu" },
-                    { value: "ben_ban" as Role, icon: Store, title: "Bên bán", desc: "Chào bán sản phẩm dữ liệu" },
+                    { value: "ben_mua" as Role, icon: ShoppingCart, title: "Khai thác dữ liệu", desc: "Khai thác, sử dụng dữ liệu" },
+                    { value: "ben_ban" as Role, icon: Store, title: "Cung cấp dữ liệu", desc: "Chào bán sản phẩm dữ liệu" },
                   ].map((opt) => (
                     <button
                       key={opt.value}
-                      onClick={() => { setRole(opt.value); setOrgType("ca_nhan"); setStep("method"); }}
+                      onClick={() => {
+                        setRole(opt.value);
+                        setOrgType(opt.value === "ben_ban" ? "doanh_nghiep" : "ca_nhan");
+                        setStep("method");
+                      }}
                       className={`p-6 rounded-xl border-2 text-center hover:border-info transition-colors ${role === opt.value ? "border-info bg-info/5" : "border-border"}`}
                     >
                       <opt.icon className="w-10 h-10 mx-auto mb-3 text-info" />
