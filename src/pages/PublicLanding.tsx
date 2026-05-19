@@ -4,7 +4,7 @@ import PublicLayout from "@/components/PublicLayout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Database, Gavel, Newspaper, Megaphone, HelpCircle, MessageSquare, ArrowRight, LogIn, Sparkles, Search, Users, Building2, HeartPulse, GraduationCap, Car, Wallet } from "lucide-react";
+import { Database, ArrowRight, LogIn, Sparkles, Search, Users, Building2, HeartPulse, GraduationCap, Car, Wallet, Download, FileText, Landmark, ShieldCheck } from "lucide-react";
 
 const quickFilters = [
   { label: "Dân cư", icon: Users },
@@ -15,13 +15,66 @@ const quickFilters = [
   { label: "Tài chính", icon: Wallet },
 ];
 
-const features = [
-  { icon: Newspaper, title: "Tin tức & Thông báo", desc: "Cập nhật mới nhất về chính sách, sự kiện và hướng dẫn sử dụng Sàn.", to: "/public/news", badge: "Khả dụng", available: true },
-  { icon: Database, title: "Catalog dịch vụ dữ liệu", desc: "Khám phá hơn 77 bộ dữ liệu thuộc 18 lĩnh vực do các cơ quan nhà nước cung cấp.", to: "/public/catalog", badge: "Khả dụng", available: true },
-  { icon: Gavel, title: "Phiên đấu giá", desc: "Theo dõi minh bạch các phiên đấu giá đang diễn ra và kết quả các phiên đã đóng.", to: "/public/auctions", badge: "Khả dụng", available: true },
-  { icon: Megaphone, title: "Nhu cầu mua / bán", desc: "Bảng tin công khai các yêu cầu chào giá (RFQ) và chào bán dữ liệu trên Sàn.", to: "/public/demands", badge: "Khả dụng", available: true },
-  { icon: HelpCircle, title: "Câu hỏi thường gặp", desc: "Tìm câu trả lời nhanh cho các thắc mắc phổ biến về tài khoản, API, thanh toán.", to: "/public/faq", badge: "Khả dụng", available: true },
-  { icon: MessageSquare, title: "Liên hệ", desc: "Kênh hỗ trợ qua tổng đài 24/7, email, và form liên hệ trực tuyến.", to: "/public/contact", badge: "Khả dụng", available: true },
+const newsItems = [
+  {
+    tag: "Thông báo",
+    title: "Sàn dữ liệu Quốc gia chính thức mở rộng kết nối với 12 Bộ, ngành",
+    desc: "Bổ sung hơn 30 bộ dữ liệu mới thuộc các lĩnh vực dân cư, y tế, giáo dục và giao thông trong quý này.",
+    date: "15/05/2026",
+    gradient: "from-primary/80 via-primary to-accent",
+  },
+  {
+    tag: "Sự kiện",
+    title: "Hội thảo \"Khai thác dữ liệu mở phục vụ chuyển đổi số doanh nghiệp\"",
+    desc: "Sự kiện trực tuyến quy tụ chuyên gia từ Bộ Công An, doanh nghiệp công nghệ và các đơn vị nghiên cứu.",
+    date: "10/05/2026",
+    gradient: "from-accent via-primary/70 to-primary",
+  },
+  {
+    tag: "Cập nhật",
+    title: "Phát hành phiên bản API v2 với chuẩn xác thực OAuth 2.1",
+    desc: "Cải thiện hiệu năng truy vấn, hỗ trợ webhook và cơ chế rate-limit linh hoạt theo tier dịch vụ.",
+    date: "02/05/2026",
+    gradient: "from-primary via-accent/80 to-primary/70",
+  },
+];
+
+const openDatasets = [
+  {
+    icon: Users,
+    title: "Dữ liệu dân cư công khai theo tỉnh/thành",
+    desc: "Thống kê dân số, cơ cấu độ tuổi và phân bố theo địa phương, cập nhật hằng quý.",
+    org: "Bộ Công An",
+  },
+  {
+    icon: Building2,
+    title: "Danh bạ doanh nghiệp đang hoạt động",
+    desc: "Hơn 900.000 doanh nghiệp với mã số thuế, ngành nghề và trạng thái hoạt động.",
+    org: "Bộ Tài chính",
+  },
+  {
+    icon: HeartPulse,
+    title: "Chỉ số y tế cộng đồng",
+    desc: "Dữ liệu dịch tễ, tỷ lệ tiêm chủng và phân bổ cơ sở y tế trên toàn quốc.",
+    org: "Bộ Y tế",
+  },
+  {
+    icon: Car,
+    title: "Dữ liệu giao thông & phương tiện",
+    desc: "Thống kê đăng ký phương tiện, lưu lượng và tai nạn giao thông theo tháng.",
+    org: "Bộ Giao thông Vận tải",
+  },
+];
+
+const providers = [
+  { name: "Bộ Công An", icon: ShieldCheck },
+  { name: "Bộ Tài chính", icon: Wallet },
+  { name: "Bộ Y tế", icon: HeartPulse },
+  { name: "Bộ Giáo dục", icon: GraduationCap },
+  { name: "Bộ Giao thông", icon: Car },
+  { name: "Bộ Kế hoạch & Đầu tư", icon: Landmark },
+  { name: "Tổng cục Thống kê", icon: FileText },
+  { name: "Bộ TT&TT", icon: Database },
 ];
 
 const PublicLanding = () => {
