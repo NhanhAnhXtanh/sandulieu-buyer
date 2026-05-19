@@ -4,7 +4,7 @@ import PublicLayout from "@/components/PublicLayout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Database, Gavel, Newspaper, Megaphone, HelpCircle, MessageSquare, ArrowRight, LogIn, Sparkles, Search, Users, Building2, HeartPulse, GraduationCap, Car, Wallet } from "lucide-react";
+import { Database, ArrowRight, LogIn, Sparkles, Search, Users, Building2, HeartPulse, GraduationCap, Car, Wallet, Download, FileText, Landmark, ShieldCheck } from "lucide-react";
 
 const quickFilters = [
   { label: "Dân cư", icon: Users },
@@ -15,13 +15,66 @@ const quickFilters = [
   { label: "Tài chính", icon: Wallet },
 ];
 
-const features = [
-  { icon: Newspaper, title: "Tin tức & Thông báo", desc: "Cập nhật mới nhất về chính sách, sự kiện và hướng dẫn sử dụng Sàn.", to: "/public/news", badge: "Khả dụng", available: true },
-  { icon: Database, title: "Catalog dịch vụ dữ liệu", desc: "Khám phá hơn 77 bộ dữ liệu thuộc 18 lĩnh vực do các cơ quan nhà nước cung cấp.", to: "/public/catalog", badge: "Khả dụng", available: true },
-  { icon: Gavel, title: "Phiên đấu giá", desc: "Theo dõi minh bạch các phiên đấu giá đang diễn ra và kết quả các phiên đã đóng.", to: "/public/auctions", badge: "Khả dụng", available: true },
-  { icon: Megaphone, title: "Nhu cầu mua / bán", desc: "Bảng tin công khai các yêu cầu chào giá (RFQ) và chào bán dữ liệu trên Sàn.", to: "/public/demands", badge: "Khả dụng", available: true },
-  { icon: HelpCircle, title: "Câu hỏi thường gặp", desc: "Tìm câu trả lời nhanh cho các thắc mắc phổ biến về tài khoản, API, thanh toán.", to: "/public/faq", badge: "Khả dụng", available: true },
-  { icon: MessageSquare, title: "Liên hệ", desc: "Kênh hỗ trợ qua tổng đài 24/7, email, và form liên hệ trực tuyến.", to: "/public/contact", badge: "Khả dụng", available: true },
+const newsItems = [
+  {
+    tag: "Thông báo",
+    title: "Sàn dữ liệu Quốc gia chính thức mở rộng kết nối với 12 Bộ, ngành",
+    desc: "Bổ sung hơn 30 bộ dữ liệu mới thuộc các lĩnh vực dân cư, y tế, giáo dục và giao thông trong quý này.",
+    date: "15/05/2026",
+    gradient: "from-primary/80 via-primary to-accent",
+  },
+  {
+    tag: "Sự kiện",
+    title: "Hội thảo \"Khai thác dữ liệu mở phục vụ chuyển đổi số doanh nghiệp\"",
+    desc: "Sự kiện trực tuyến quy tụ chuyên gia từ Bộ Công An, doanh nghiệp công nghệ và các đơn vị nghiên cứu.",
+    date: "10/05/2026",
+    gradient: "from-accent via-primary/70 to-primary",
+  },
+  {
+    tag: "Cập nhật",
+    title: "Phát hành phiên bản API v2 với chuẩn xác thực OAuth 2.1",
+    desc: "Cải thiện hiệu năng truy vấn, hỗ trợ webhook và cơ chế rate-limit linh hoạt theo tier dịch vụ.",
+    date: "02/05/2026",
+    gradient: "from-primary via-accent/80 to-primary/70",
+  },
+];
+
+const openDatasets = [
+  {
+    icon: Users,
+    title: "Dữ liệu dân cư công khai theo tỉnh/thành",
+    desc: "Thống kê dân số, cơ cấu độ tuổi và phân bố theo địa phương, cập nhật hằng quý.",
+    org: "Bộ Công An",
+  },
+  {
+    icon: Building2,
+    title: "Danh bạ doanh nghiệp đang hoạt động",
+    desc: "Hơn 900.000 doanh nghiệp với mã số thuế, ngành nghề và trạng thái hoạt động.",
+    org: "Bộ Tài chính",
+  },
+  {
+    icon: HeartPulse,
+    title: "Chỉ số y tế cộng đồng",
+    desc: "Dữ liệu dịch tễ, tỷ lệ tiêm chủng và phân bổ cơ sở y tế trên toàn quốc.",
+    org: "Bộ Y tế",
+  },
+  {
+    icon: Car,
+    title: "Dữ liệu giao thông & phương tiện",
+    desc: "Thống kê đăng ký phương tiện, lưu lượng và tai nạn giao thông theo tháng.",
+    org: "Bộ Giao thông Vận tải",
+  },
+];
+
+const providers = [
+  { name: "Bộ Công An", icon: ShieldCheck },
+  { name: "Bộ Tài chính", icon: Wallet },
+  { name: "Bộ Y tế", icon: HeartPulse },
+  { name: "Bộ Giáo dục", icon: GraduationCap },
+  { name: "Bộ Giao thông", icon: Car },
+  { name: "Bộ Kế hoạch & Đầu tư", icon: Landmark },
+  { name: "Tổng cục Thống kê", icon: FileText },
+  { name: "Bộ TT&TT", icon: Database },
 ];
 
 const PublicLanding = () => {
@@ -111,37 +164,114 @@ const PublicLanding = () => {
         </Card>
       </section>
 
-      {/* Features */}
+      {/* Tin tức mới */}
       <section className="container mx-auto px-4 py-12 md:py-16">
-        <div className="text-center mb-10">
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Bạn có thể xem gì?</h2>
-          <p className="text-sm text-muted-foreground">Truy cập miễn phí 6 khu vực thông tin công khai dưới đây.</p>
+        <div className="flex items-end justify-between mb-8 flex-wrap gap-3">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Tin tức mới</h2>
+            <p className="text-sm text-muted-foreground max-w-2xl">
+              Theo dõi những thông báo, sự kiện và bản cập nhật mới nhất trên Sàn dữ liệu Quốc gia.
+            </p>
+          </div>
+          <Button variant="ghost" className="gap-1 text-primary" onClick={() => navigate("/public/news")}>
+            Xem tất cả tin tức <ArrowRight className="w-4 h-4" />
+          </Button>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {features.map((f) => {
-            const Icon = f.icon;
-            return (
-              <Card
-                key={f.title}
-                className={`hover:shadow-md transition-all cursor-pointer ${!f.available && "opacity-70"}`}
-                onClick={() => f.available && navigate(f.to)}
-              >
-                <CardContent className="p-6 flex items-start gap-4">
-                  <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                    <Icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-semibold text-foreground">{f.title}</h3>
-                      <Badge variant={f.available ? "default" : "outline"} className="text-[10px]">{f.badge}</Badge>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {newsItems.map((n) => (
+            <Card
+              key={n.title}
+              className="overflow-hidden hover:shadow-md transition-all cursor-pointer group"
+              onClick={() => navigate("/public/news")}
+            >
+              <div className={`aspect-[16/9] bg-gradient-to-br ${n.gradient} relative`}>
+                <Badge className="absolute top-3 left-3 bg-background/90 text-foreground hover:bg-background">
+                  {n.tag}
+                </Badge>
+              </div>
+              <CardContent className="p-5">
+                <div className="text-xs text-muted-foreground mb-2">{n.date}</div>
+                <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                  {n.title}
+                </h3>
+                <p className="text-sm text-muted-foreground mb-3 line-clamp-3">{n.desc}</p>
+                <div className="inline-flex items-center gap-1 text-sm text-primary font-medium">
+                  Đọc thêm <ArrowRight className="w-3.5 h-3.5" />
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Khám phá dữ liệu mở */}
+      <section className="bg-muted/40 border-y">
+        <div className="container mx-auto px-4 py-12 md:py-16">
+          <div className="flex items-end justify-between mb-8 flex-wrap gap-3">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Khám phá dữ liệu mở</h2>
+              <p className="text-sm text-muted-foreground max-w-2xl">
+                Truy cập và khai thác miễn phí các bộ dữ liệu công khai do cơ quan nhà nước cung cấp, không yêu cầu đăng ký tài khoản.
+              </p>
+            </div>
+            <Button variant="outline" className="gap-1" onClick={() => navigate("/public/catalog?free=1")}>
+              Xem tất cả dữ liệu mở <ArrowRight className="w-4 h-4" />
+            </Button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {openDatasets.map((d) => {
+              const Icon = d.icon;
+              return (
+                <Card
+                  key={d.title}
+                  className="hover:shadow-md transition-all cursor-pointer"
+                  onClick={() => navigate("/public/catalog?free=1")}
+                >
+                  <CardContent className="p-5">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="h-11 w-11 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <Icon className="h-5 w-5 text-primary" />
+                      </div>
+                      <Badge variant="outline" className="text-[10px] gap-1">
+                        <Download className="w-3 h-3" /> Miễn phí
+                      </Badge>
                     </div>
-                    <p className="text-sm text-muted-foreground mb-3">{f.desc}</p>
-                    <Button variant="ghost" size="sm" className="px-0 h-auto text-primary gap-1" disabled={!f.available}>
-                      Truy cập <ArrowRight className="w-3.5 h-3.5" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+                    <h3 className="font-semibold text-foreground mb-1.5 text-sm">{d.title}</h3>
+                    <p className="text-xs text-muted-foreground mb-3 line-clamp-3">{d.desc}</p>
+                    <div className="text-xs text-muted-foreground border-t pt-2">
+                      Nguồn: <span className="text-foreground font-medium">{d.org}</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Đơn vị cung cấp dữ liệu nổi bật */}
+      <section className="container mx-auto px-4 py-12 md:py-16">
+        <div className="text-center mb-10 max-w-2xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Đơn vị cung cấp dữ liệu nổi bật</h2>
+          <p className="text-sm text-muted-foreground">
+            Hơn 30 cơ quan, Bộ ngành đang đồng hành cùng Sàn dữ liệu Quốc gia trong việc chia sẻ và khai thác dữ liệu.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+          {providers.map((p) => {
+            const Icon = p.icon;
+            return (
+              <div
+                key={p.name}
+                className="flex flex-col items-center justify-center gap-2 p-4 rounded-lg border bg-card hover:border-primary/40 hover:shadow-sm transition-all"
+              >
+                <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
+                  <Icon className="h-6 w-6 text-primary" />
+                </div>
+                <div className="text-xs text-center text-foreground font-medium leading-tight">
+                  {p.name}
+                </div>
+              </div>
             );
           })}
         </div>
