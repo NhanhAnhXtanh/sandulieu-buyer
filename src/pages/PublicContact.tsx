@@ -10,9 +10,23 @@ import { toast } from "sonner";
 
 const contactChannels = [
   {
+    icon: Building2,
+    title: "Đơn vị vận hành",
+    primary: "Trung tâm Dữ liệu Quốc gia - Bộ Công An",
+    secondary: "Cơ quan vận hành Sàn Dữ liệu Quốc gia",
+    color: "text-primary",
+  },
+  {
+    icon: Headphones,
+    title: "Website",
+    primary: "sandulieu.gov.vn",
+    secondary: "Cổng thông tin chính thức",
+    color: "text-[hsl(var(--warning))]",
+  },
+  {
     icon: Phone,
     title: "Tổng đài hỗ trợ",
-    primary: "1900 1095",
+    primary: "1900 xxxx",
     secondary: "Miễn phí - Phục vụ 24/7",
     color: "text-[hsl(var(--info))]",
   },
@@ -22,20 +36,6 @@ const contactChannels = [
     primary: "support@sandulieu.gov.vn",
     secondary: "Phản hồi trong 4 giờ làm việc",
     color: "text-[hsl(var(--success))]",
-  },
-  {
-    icon: Headphones,
-    title: "Hỗ trợ kỹ thuật",
-    primary: "tech@sandulieu.gov.vn",
-    secondary: "Cho lập trình viên & tích hợp API",
-    color: "text-[hsl(var(--warning))]",
-  },
-  {
-    icon: Building2,
-    title: "Hợp tác & đối tác",
-    primary: "partner@sandulieu.gov.vn",
-    secondary: "Dành cho tổ chức cung cấp dữ liệu",
-    color: "text-primary",
   },
 ];
 
