@@ -696,17 +696,31 @@ const Register = () => {
 
                 <Separator />
 
-                <div className="space-y-4">
-                  <h3 className="font-semibold text-base text-info">Mục đích sử dụng</h3>
-                  <div className="space-y-1.5">
-                    <Label>Mục đích sử dụng Sàn DL</Label>
-                    <Textarea rows={3} placeholder="Tra cứu, xác thực thông tin công dân phục vụ giải quyết TTHC..." value={biz.mucDichKhaiThac} onChange={(e) => setBiz({...biz, mucDichKhaiThac: e.target.value})} />
+                {role === "ben_mua" ? (
+                  <div className="space-y-4">
+                    <h3 className="font-semibold text-base text-info">Mục đích & kế hoạch khai thác</h3>
+                    <div className="space-y-1.5">
+                      <Label>Mục đích khai thác dữ liệu *</Label>
+                      <Textarea maxLength={500} rows={3} placeholder="Mô tả mục đích khai thác (tối đa 500 ký tự)" value={biz.mucDichKhaiThac} onChange={(e) => setBiz({...biz, mucDichKhaiThac: e.target.value})} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Kế hoạch khai thác dữ liệu *</Label>
+                      <Textarea maxLength={1000} rows={5} placeholder="Mô tả kế hoạch khai thác (tối đa 1000 ký tự)" value={biz.keHoachKhaiThac} onChange={(e) => setBiz({...biz, keHoachKhaiThac: e.target.value})} />
+                    </div>
                   </div>
-                  <div className="space-y-1.5">
-                    <Label>Quy mô dự kiến</Label>
-                    <Input placeholder="50.000-100.000 lượt/tháng" value={biz.keHoachKhaiThac} onChange={(e) => setBiz({...biz, keHoachKhaiThac: e.target.value})} />
+                ) : (
+                  <div className="space-y-4">
+                    <h3 className="font-semibold text-base text-info">Mục đích sử dụng</h3>
+                    <div className="space-y-1.5">
+                      <Label>Mục đích sử dụng Sàn DL</Label>
+                      <Textarea rows={3} placeholder="Tra cứu, xác thực thông tin công dân phục vụ giải quyết TTHC..." value={biz.mucDichKhaiThac} onChange={(e) => setBiz({...biz, mucDichKhaiThac: e.target.value})} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Quy mô dự kiến</Label>
+                      <Input placeholder="50.000-100.000 lượt/tháng" value={biz.keHoachKhaiThac} onChange={(e) => setBiz({...biz, keHoachKhaiThac: e.target.value})} />
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <Button onClick={() => setStep("account")} className="w-full h-11">
                   Tiếp tục <ArrowRight className="w-4 h-4 ml-2" />
