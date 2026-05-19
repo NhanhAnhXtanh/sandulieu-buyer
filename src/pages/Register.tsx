@@ -132,11 +132,11 @@ const Register = () => {
                 <CardTitle className="text-lg text-center">Vui lòng chọn phương thức đăng ký</CardTitle>
 
                 <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 pt-1">
-                  {[
+                  {([
                     { value: "ca_nhan" as OrgType, title: "Cá nhân" },
                     { value: "doanh_nghiep" as OrgType, title: "Doanh nghiệp" },
                     { value: "cqnn" as OrgType, title: "Cơ quan nhà nước" },
-                  ].map((opt) => (
+                  ].filter((opt) => !(role === "ben_ban" && opt.value === "ca_nhan"))).map((opt) => (
                     <label key={opt.value} className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="radio"
