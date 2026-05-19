@@ -3,7 +3,16 @@ import PublicLayout from "@/components/PublicLayout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Database, Gavel, Newspaper, Megaphone, HelpCircle, MessageSquare, ArrowRight, LogIn, Sparkles } from "lucide-react";
+import { Database, Gavel, Newspaper, Megaphone, HelpCircle, MessageSquare, ArrowRight, LogIn, Sparkles, Search, Users, Building2, HeartPulse, GraduationCap, Car, Wallet } from "lucide-react";
+
+const quickFilters = [
+  { label: "Dân cư", icon: Users },
+  { label: "Doanh nghiệp", icon: Building2 },
+  { label: "Y tế", icon: HeartPulse },
+  { label: "Giáo dục", icon: GraduationCap },
+  { label: "Giao thông", icon: Car },
+  { label: "Tài chính", icon: Wallet },
+];
 
 const features = [
   { icon: Newspaper, title: "Tin tức & Thông báo", desc: "Cập nhật mới nhất về chính sách, sự kiện và hướng dẫn sử dụng Sàn.", to: "/public/news", badge: "Khả dụng", available: true },
