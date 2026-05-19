@@ -258,32 +258,32 @@ const PublicLanding = () => {
         <div className="text-center mb-10 max-w-2xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Đơn vị cung cấp dữ liệu nổi bật</h2>
           <p className="text-sm text-muted-foreground">
-            Hơn 30 cơ quan, Bộ ngành đang đồng hành cùng Sàn dữ liệu Quốc gia trong việc chia sẻ và khai thác dữ liệu.
+            Hơn 30 cơ quan nhà nước và doanh nghiệp đang cung cấp dữ liệu chất lượng cao trên Sàn dữ liệu Quốc gia.
           </p>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {providers.map((p) => (
             <div
               key={p.name}
-              className="flex items-center gap-4 p-5 rounded-lg border bg-card hover:border-primary/40 hover:shadow-md transition-all"
+              className="group flex items-center gap-3 p-4 rounded-lg border bg-card hover:border-primary/40 hover:shadow-md transition-all cursor-pointer"
             >
-              {/* Emblem logo */}
+              {/* Logo mark */}
               <div
-                className="relative h-16 w-16 shrink-0 rounded-full flex items-center justify-center border-4"
-                style={{ backgroundColor: p.color, borderColor: p.color }}
+                className="relative h-14 w-14 shrink-0 rounded-lg flex items-center justify-center text-primary-foreground shadow-sm overflow-hidden"
+                style={{ backgroundColor: p.bg }}
               >
-                <div className="absolute inset-1 rounded-full border-2 border-yellow-300/70 flex flex-col items-center justify-center">
-                  <svg viewBox="0 0 24 24" className="h-3 w-3 text-yellow-300 -mb-0.5" fill="currentColor">
-                    <path d="M12 2l2.39 7.36H22l-6.2 4.5 2.39 7.36L12 16.72 5.81 21.22l2.39-7.36L2 9.36h7.61z" />
-                  </svg>
-                  <span className="text-[10px] font-bold text-yellow-300 tracking-tight leading-none">
-                    {p.abbr}
-                  </span>
-                </div>
+                <span className="absolute -right-2 -top-2 text-3xl opacity-25 leading-none select-none">
+                  {p.mark}
+                </span>
+                <span className="text-sm font-extrabold tracking-tight relative z-10">
+                  {p.short}
+                </span>
               </div>
               <div className="flex-1 min-w-0">
-                <div className="text-sm font-semibold text-foreground leading-tight">{p.name}</div>
-                <div className="text-xs text-muted-foreground mt-1">Cơ quan chủ quản</div>
+                <div className="text-sm font-semibold text-foreground leading-tight line-clamp-2 group-hover:text-primary transition-colors">
+                  {p.name}
+                </div>
+                <div className="text-[11px] text-muted-foreground mt-1">{p.type}</div>
               </div>
             </div>
           ))}
