@@ -67,14 +67,14 @@ const openDatasets = [
 ];
 
 const providers = [
-  { name: "Bộ Công An", icon: ShieldCheck },
-  { name: "Bộ Tài chính", icon: Wallet },
-  { name: "Bộ Y tế", icon: HeartPulse },
-  { name: "Bộ Giáo dục", icon: GraduationCap },
-  { name: "Bộ Giao thông", icon: Car },
-  { name: "Bộ Kế hoạch & Đầu tư", icon: Landmark },
-  { name: "Tổng cục Thống kê", icon: FileText },
-  { name: "Bộ TT&TT", icon: Database },
+  { name: "Bộ Công An", abbr: "BCA", color: "#a3192b" },
+  { name: "Bộ Tài chính", abbr: "BTC", color: "#0f5132" },
+  { name: "Bộ Y tế", abbr: "BYT", color: "#0e6dd6" },
+  { name: "Bộ Giáo dục & Đào tạo", abbr: "GD&ĐT", color: "#1a4f8b" },
+  { name: "Bộ Giao thông Vận tải", abbr: "GTVT", color: "#0c4b8e" },
+  { name: "Bộ Kế hoạch & Đầu tư", abbr: "KH&ĐT", color: "#7a1f1f" },
+  { name: "Tổng cục Thống kê", abbr: "TCTK", color: "#0a3d62" },
+  { name: "Bộ Thông tin & Truyền thông", abbr: "TT&TT", color: "#1f3a93" },
 ];
 
 const PublicLanding = () => {
