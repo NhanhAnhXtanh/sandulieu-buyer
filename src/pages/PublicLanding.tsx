@@ -1,9 +1,19 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PublicLayout from "@/components/PublicLayout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Database, Gavel, Newspaper, Megaphone, HelpCircle, MessageSquare, ArrowRight, LogIn, Sparkles } from "lucide-react";
+import { Database, Gavel, Newspaper, Megaphone, HelpCircle, MessageSquare, ArrowRight, LogIn, Sparkles, Search, Users, Building2, HeartPulse, GraduationCap, Car, Wallet } from "lucide-react";
+
+const quickFilters = [
+  { label: "Dân cư", icon: Users },
+  { label: "Doanh nghiệp", icon: Building2 },
+  { label: "Y tế", icon: HeartPulse },
+  { label: "Giáo dục", icon: GraduationCap },
+  { label: "Giao thông", icon: Car },
+  { label: "Tài chính", icon: Wallet },
+];
 
 const features = [
   { icon: Newspaper, title: "Tin tức & Thông báo", desc: "Cập nhật mới nhất về chính sách, sự kiện và hướng dẫn sử dụng Sàn.", to: "/public/news", badge: "Khả dụng", available: true },
@@ -16,22 +26,61 @@ const features = [
 
 const PublicLanding = () => {
   const navigate = useNavigate();
+  const [query, setQuery] = useState("");
+  const handleSearch = (q?: string) => {
+    const term = (q ?? query).trim();
+    navigate(`/public/catalog${term ? `?q=${encodeURIComponent(term)}` : ""}`);
+  };
   return (
     <PublicLayout>
       {/* Hero */}
       <section className="bg-gradient-to-br from-primary via-primary to-primary/80 text-primary-foreground">
         <div className="container mx-auto px-4 py-16 md:py-24">
-          <div className="max-w-3xl">
+          <div className="max-w-4xl mx-auto text-center">
             <Badge className="bg-warning text-warning-foreground mb-4 gap-1">
               <Sparkles className="w-3.5 h-3.5" /> Khu vực công khai
             </Badge>
             <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-4">
               Khám phá, khai thác và giao dịch dữ liệu Quốc gia
             </h1>
-            <p className="text-base md:text-lg text-primary-foreground/85 mb-8 max-w-2xl">
+            <p className="text-base md:text-lg text-primary-foreground/85 mb-8 mx-auto max-w-2xl">
               Nền tảng kết nối, chia sẻ và khai thác dữ liệu dành cho cơ quan nhà nước, tổ chức và doanh nghiệp.
             </p>
-            <div className="flex flex-wrap gap-3">
+
+            {/* Search bar */}
+            <div className="bg-background rounded-xl shadow-lg p-2 flex items-center gap-2 max-w-3xl mx-auto">
+              <Search className="w-5 h-5 text-muted-foreground ml-3 shrink-0" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+                placeholder="Tìm kiếm dữ liệu, lĩnh vực, cơ quan cung cấp..."
+                className="flex-1 bg-transparent outline-none text-sm md:text-base text-foreground placeholder:text-muted-foreground py-2"
+              />
+              <Button size="lg" onClick={() => handleSearch()} className="gap-2">
+                <Search className="w-4 h-4" /> Tìm kiếm
+              </Button>
+            </div>
+
+            {/* Quick filters */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+              <span className="text-sm text-primary-foreground/80 mr-1">Lĩnh vực phổ biến:</span>
+              {quickFilters.map((f) => {
+                const Icon = f.icon;
+                return (
+                  <button
+                    key={f.label}
+                    onClick={() => handleSearch(f.label)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-primary-foreground/30 bg-primary-foreground/10 hover:bg-primary-foreground/20 px-3 py-1.5 text-sm transition-colors"
+                  >
+                    <Icon className="w-3.5 h-3.5" /> {f.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-3 mt-8">
               <Button size="lg" variant="secondary" className="gap-2" onClick={() => navigate("/public/catalog")}>
                 Khám phá Catalog <ArrowRight className="w-4 h-4" />
               </Button>
