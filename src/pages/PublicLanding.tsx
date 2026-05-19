@@ -67,14 +67,14 @@ const openDatasets = [
 ];
 
 const providers = [
-  { name: "Bộ Công An", icon: ShieldCheck },
-  { name: "Bộ Tài chính", icon: Wallet },
-  { name: "Bộ Y tế", icon: HeartPulse },
-  { name: "Bộ Giáo dục", icon: GraduationCap },
-  { name: "Bộ Giao thông", icon: Car },
-  { name: "Bộ Kế hoạch & Đầu tư", icon: Landmark },
-  { name: "Tổng cục Thống kê", icon: FileText },
-  { name: "Bộ TT&TT", icon: Database },
+  { name: "Bộ Công An", abbr: "BCA", color: "#a3192b" },
+  { name: "Bộ Tài chính", abbr: "BTC", color: "#0f5132" },
+  { name: "Bộ Y tế", abbr: "BYT", color: "#0e6dd6" },
+  { name: "Bộ Giáo dục & Đào tạo", abbr: "GD&ĐT", color: "#1a4f8b" },
+  { name: "Bộ Giao thông Vận tải", abbr: "GTVT", color: "#0c4b8e" },
+  { name: "Bộ Kế hoạch & Đầu tư", abbr: "KH&ĐT", color: "#7a1f1f" },
+  { name: "Tổng cục Thống kê", abbr: "TCTK", color: "#0a3d62" },
+  { name: "Bộ Thông tin & Truyền thông", abbr: "TT&TT", color: "#1f3a93" },
 ];
 
 const PublicLanding = () => {
@@ -257,23 +257,32 @@ const PublicLanding = () => {
             Hơn 30 cơ quan, Bộ ngành đang đồng hành cùng Sàn dữ liệu Quốc gia trong việc chia sẻ và khai thác dữ liệu.
           </p>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
-          {providers.map((p) => {
-            const Icon = p.icon;
-            return (
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-5">
+          {providers.map((p) => (
+            <div
+              key={p.name}
+              className="flex items-center gap-4 p-5 rounded-lg border bg-card hover:border-primary/40 hover:shadow-md transition-all"
+            >
+              {/* Emblem logo */}
               <div
-                key={p.name}
-                className="flex flex-col items-center justify-center gap-2 p-4 rounded-lg border bg-card hover:border-primary/40 hover:shadow-sm transition-all"
+                className="relative h-16 w-16 shrink-0 rounded-full flex items-center justify-center border-4"
+                style={{ backgroundColor: p.color, borderColor: p.color }}
               >
-                <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Icon className="h-6 w-6 text-primary" />
-                </div>
-                <div className="text-xs text-center text-foreground font-medium leading-tight">
-                  {p.name}
+                <div className="absolute inset-1 rounded-full border-2 border-yellow-300/70 flex flex-col items-center justify-center">
+                  <svg viewBox="0 0 24 24" className="h-3 w-3 text-yellow-300 -mb-0.5" fill="currentColor">
+                    <path d="M12 2l2.39 7.36H22l-6.2 4.5 2.39 7.36L12 16.72 5.81 21.22l2.39-7.36L2 9.36h7.61z" />
+                  </svg>
+                  <span className="text-[10px] font-bold text-yellow-300 tracking-tight leading-none">
+                    {p.abbr}
+                  </span>
                 </div>
               </div>
-            );
-          })}
+              <div className="flex-1 min-w-0">
+                <div className="text-sm font-semibold text-foreground leading-tight">{p.name}</div>
+                <div className="text-xs text-muted-foreground mt-1">Cơ quan chủ quản</div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
