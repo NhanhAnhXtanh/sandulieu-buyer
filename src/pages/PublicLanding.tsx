@@ -26,11 +26,10 @@ const PublicLanding = () => {
               <Sparkles className="w-3.5 h-3.5" /> Khu vực công khai
             </Badge>
             <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-4">
-              Sàn Dữ liệu Quốc gia
+              Khám phá, khai thác và giao dịch dữ liệu Quốc gia
             </h1>
             <p className="text-base md:text-lg text-primary-foreground/85 mb-8 max-w-2xl">
-              Cổng thông tin minh bạch về dịch vụ dữ liệu, phiên đấu giá, hợp đồng mẫu và danh sách vi phạm.
-              Tham khảo miễn phí — đăng nhập để giao dịch.
+              Nền tảng kết nối, chia sẻ và khai thác dữ liệu dành cho cơ quan nhà nước, tổ chức và doanh nghiệp.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button size="lg" variant="secondary" className="gap-2" onClick={() => navigate("/public/catalog")}>
