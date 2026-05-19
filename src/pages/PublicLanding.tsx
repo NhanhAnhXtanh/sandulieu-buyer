@@ -67,14 +67,18 @@ const openDatasets = [
 ];
 
 const providers = [
-  { name: "Bộ Công An", abbr: "BCA", color: "#a3192b" },
-  { name: "Bộ Tài chính", abbr: "BTC", color: "#0f5132" },
-  { name: "Bộ Y tế", abbr: "BYT", color: "#0e6dd6" },
-  { name: "Bộ Giáo dục & Đào tạo", abbr: "GD&ĐT", color: "#1a4f8b" },
-  { name: "Bộ Giao thông Vận tải", abbr: "GTVT", color: "#0c4b8e" },
-  { name: "Bộ Kế hoạch & Đầu tư", abbr: "KH&ĐT", color: "#7a1f1f" },
-  { name: "Tổng cục Thống kê", abbr: "TCTK", color: "#0a3d62" },
-  { name: "Bộ Thông tin & Truyền thông", abbr: "TT&TT", color: "#1f3a93" },
+  { name: "CTCP Dữ liệu Tài chính Việt", short: "VFD", type: "Doanh nghiệp", bg: "#0e7490", mark: "◆" },
+  { name: "Cục Quản lý Đăng ký Kinh doanh", short: "ĐKKD", type: "Cơ quan nhà nước", bg: "#a3192b", mark: "★" },
+  { name: "Tổng cục Thuế", short: "GDT", type: "Cơ quan nhà nước", bg: "#0f5132", mark: "★" },
+  { name: "Bảo hiểm Xã hội Việt Nam", short: "BHXH", type: "Cơ quan nhà nước", bg: "#1f3a93", mark: "★" },
+  { name: "Cục Đường bộ Việt Nam", short: "VRA", type: "Cơ quan nhà nước", bg: "#0c4b8e", mark: "★" },
+  { name: "Bộ Giáo dục & Đào tạo", short: "GD&ĐT", type: "Cơ quan nhà nước", bg: "#7a1f1f", mark: "★" },
+  { name: "CTCP Công nghệ FPT", short: "FPT", type: "Doanh nghiệp", bg: "#ea580c", mark: "▲" },
+  { name: "CTCP VNG Cloud Data", short: "VNG", type: "Doanh nghiệp", bg: "#6d28d9", mark: "●" },
+  { name: "Viettel Digital Services", short: "Viettel", type: "Doanh nghiệp", bg: "#dc2626", mark: "▼" },
+  { name: "CTCP MISA Big Data", short: "MISA", type: "Doanh nghiệp", bg: "#db2777", mark: "◇" },
+  { name: "CMC Telecom Data", short: "CMC", type: "Doanh nghiệp", bg: "#0891b2", mark: "■" },
+  { name: "VNPT Data Platform", short: "VNPT", type: "Doanh nghiệp", bg: "#2563eb", mark: "◐" },
 ];
 
 const PublicLanding = () => {
