@@ -105,17 +105,17 @@ const PublicLanding = () => {
             </p>
 
             {/* Search bar */}
-            <div className="bg-background rounded-xl shadow-lg p-2 flex items-center gap-2 max-w-3xl mx-auto">
-              <Search className="w-5 h-5 text-muted-foreground ml-3 shrink-0" />
+            <div className="bg-background rounded-xl shadow-lg p-1.5 flex items-center gap-2 max-w-xl mx-auto">
+              <Search className="w-4 h-4 text-muted-foreground ml-2 shrink-0" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                 placeholder="Tìm kiếm dữ liệu, lĩnh vực, cơ quan cung cấp..."
-                className="flex-1 bg-transparent outline-none text-sm md:text-base text-foreground placeholder:text-muted-foreground py-2"
+                className="flex-1 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground py-1.5"
               />
-              <Button size="lg" onClick={() => handleSearch()} className="gap-2">
+              <Button size="sm" onClick={() => handleSearch()} className="gap-2">
                 <Search className="w-4 h-4" /> Tìm kiếm
               </Button>
             </div>
@@ -136,37 +136,10 @@ const PublicLanding = () => {
                 );
               })}
             </div>
-
-            <div className="flex flex-wrap justify-center gap-3 mt-8">
-              <Button size="lg" variant="secondary" className="gap-2" onClick={() => navigate("/public/catalog")}>
-                Khám phá dữ liệu <ArrowRight className="w-4 h-4" />
-              </Button>
-              <Button size="lg" variant="outline" className="gap-2 bg-transparent border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground" onClick={() => navigate("/register")}>
-                <LogIn className="w-4 h-4" /> Đăng ký khai thác dữ liệu
-              </Button>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="container mx-auto px-4 -mt-10 relative z-10">
-        <Card className="shadow-lg">
-          <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-6 p-6">
-            {[
-              { v: "77", l: "Bộ dữ liệu" },
-              { v: "18", l: "Lĩnh vực" },
-              { v: "662", l: "Chỉ tiêu thống kê" },
-              { v: "24/7", l: "Cập nhật thời gian thực" },
-            ].map((s) => (
-              <div key={s.l} className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-primary">{s.v}</div>
-                <div className="text-xs md:text-sm text-muted-foreground mt-1">{s.l}</div>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      </section>
 
       {/* Tin tức mới */}
       <section className="container mx-auto px-4 py-12 md:py-16">
