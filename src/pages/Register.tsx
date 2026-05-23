@@ -136,7 +136,7 @@ const Register = () => {
                     { value: "ca_nhan" as OrgType, title: "Cá nhân" },
                     { value: "doanh_nghiep" as OrgType, title: "Doanh nghiệp" },
                     { value: "cqnn" as OrgType, title: "Cơ quan nhà nước" },
-                  ].filter((opt) => !(role === "ben_ban" && opt.value === "ca_nhan"))).map((opt) => (
+                  ].filter((opt) => !((role === "ben_ban" || role === "to_chuc_dinh_gia") && opt.value === "ca_nhan"))).map((opt) => (
                     <label key={opt.value} className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="radio"
@@ -225,7 +225,7 @@ const Register = () => {
                       key={opt.value}
                       onClick={() => {
                         setRole(opt.value);
-                        setOrgType(opt.value === "ben_ban" ? "doanh_nghiep" : "ca_nhan");
+                        setOrgType(opt.value === "ben_ban" || opt.value === "to_chuc_dinh_gia" ? "doanh_nghiep" : "ca_nhan");
                         setStep("method");
                       }}
                       className={`p-6 rounded-xl border-2 text-center hover:border-info transition-colors ${role === opt.value ? "border-info bg-info/5" : "border-border"}`}
