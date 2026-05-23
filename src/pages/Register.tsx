@@ -9,12 +9,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
-import { ArrowLeft, ArrowRight, Building2, Landmark, ShoppingCart, Store, Shield, CheckCircle2, Loader2, Upload, User, Usb, Smartphone, Cloud, FileText } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, Landmark, ShoppingCart, Store, Shield, CheckCircle2, Loader2, Upload, User, Usb, Smartphone, Cloud, FileText, Scale } from "lucide-react";
 import { toast } from "sonner";
 import { Separator } from "@/components/ui/separator";
 
 type OrgType = "" | "ca_nhan" | "doanh_nghiep" | "cqnn";
-type Role = "" | "ben_mua" | "ben_ban";
+type Role = "" | "ben_mua" | "ben_ban" | "to_chuc_dinh_gia";
 type Step = "type" | "method" | "role" | "usbSign" | "simSign" | "info" | "account" | "otp" | "done";
 
 const Register = () => {
@@ -165,10 +165,10 @@ const Register = () => {
                     : orgType === "doanh_nghiep"
                     ? [
                         { key: "form", title: "Form đăng ký", onClick: () => setStep("info") },
-                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep(role === "ben_mua" ? "usbSign" : "info") },
-                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep(role === "ben_mua" ? "simSign" : "info") },
+                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "usbSign" : "info") },
+                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "simSign" : "info") },
                         { key: "smartca", img: "https://dangky.dichvucong.gov.vn/content/a3471254b4ab0f4c863d963cea3773fd.png", title: "VNPT SmartCA", onClick: () => {
-                          if (role === "ben_mua") {
+                          if ((role === "ben_mua" || role === "to_chuc_dinh_gia")) {
                             window.open("https://ausca.vnpt.vn/Account/Login?ReturnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fresponse_type%3Dcode%26redirect_uri%3Dhttps%253A%252F%252Fdangky.dichvucong.gov.vn%252Fregister%26client_id%3D4bc8-637770747279189125.apps.smartcaapi.com%26scope%3Dsign%2520offline_access", "_blank", "noopener,noreferrer");
                           } else {
                             setStep("info");
@@ -177,8 +177,8 @@ const Register = () => {
                       ]
                     : [
                         { key: "form", title: "Form đăng ký", onClick: () => setStep("info") },
-                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep(role === "ben_mua" ? "usbSign" : "info") },
-                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep(role === "ben_mua" ? "simSign" : "info") },
+                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "usbSign" : "info") },
+                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "simSign" : "info") },
                       ];
                   return (
                     <>
@@ -215,10 +215,11 @@ const Register = () => {
             {step === "role" && (
               <div className="space-y-4">
                 <CardTitle className="text-lg text-center">Chọn vai trò đăng ký</CardTitle>
-                <div className="grid grid-cols-2 gap-4 pt-2">
+                <div className="grid grid-cols-3 gap-4 pt-2">
                   {[
-                    { value: "ben_mua" as Role, icon: ShoppingCart, title: "Khai thác dữ liệu", desc: "Khai thác, sử dụng dữ liệu" },
-                    { value: "ben_ban" as Role, icon: Store, title: "Cung cấp dữ liệu", desc: "Chào bán sản phẩm dữ liệu" },
+                    { value: "ben_mua" as Role, icon: ShoppingCart, title: "Tổ chức/Cá nhân khai thác", desc: "Tổ chức, cá nhân mua, sử dụng dữ liệu, sản phẩm, dịch vụ" },
+                    { value: "ben_ban" as Role, icon: Store, title: "Tổ chức/Cá nhân cung cấp", desc: "Tổ chức, cá nhân kinh doanh cung cấp dữ liệu, sản phẩm, dịch vụ" },
+                    { value: "to_chuc_dinh_gia" as Role, icon: Scale, title: "Tổ chức định giá", desc: "Tổ chức thực hiện hoạt động định giá dữ liệu" },
                   ].map((opt) => (
                     <button
                       key={opt.value}
@@ -696,7 +697,7 @@ const Register = () => {
 
                 <Separator />
 
-                {role === "ben_mua" ? (
+                {(role === "ben_mua" || role === "to_chuc_dinh_gia") ? (
                   <div className="space-y-4">
                     <h3 className="font-semibold text-base text-info">Mục đích & kế hoạch khai thác</h3>
                     <div className="space-y-1.5">
@@ -728,7 +729,7 @@ const Register = () => {
               </div>
             )}
 
-            {step === "info" && orgType === "cqnn" && role === "ben_mua" && (
+            {step === "info" && orgType === "cqnn" && (role === "ben_mua" || role === "to_chuc_dinh_gia") && (
               <div className="space-y-6 max-h-[60vh] overflow-y-auto pr-2">
                 <CardTitle className="text-lg">Thông tin đăng ký – Cơ quan nhà nước</CardTitle>
 
@@ -866,7 +867,7 @@ const Register = () => {
               </div>
             )}
 
-            {step === "info" && orgType === "cqnn" && role !== "ben_mua" && (
+            {step === "info" && orgType === "cqnn" && (role !== "ben_mua" && role !== "to_chuc_dinh_gia") && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
                 <CardTitle className="text-lg">Thông tin cơ quan nhà nước</CardTitle>
                 <div className="grid grid-cols-2 gap-4">
