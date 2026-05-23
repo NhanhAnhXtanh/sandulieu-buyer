@@ -14,7 +14,7 @@ import { toast } from "sonner";
 import { Separator } from "@/components/ui/separator";
 
 type OrgType = "" | "ca_nhan" | "doanh_nghiep" | "cqnn";
-type Role = "" | "ben_mua" | "ben_ban";
+type Role = "" | "ben_mua" | "ben_ban" | "to_chuc_dinh_gia";
 type Step = "type" | "method" | "role" | "usbSign" | "simSign" | "info" | "account" | "otp" | "done";
 
 const Register = () => {
@@ -215,10 +215,11 @@ const Register = () => {
             {step === "role" && (
               <div className="space-y-4">
                 <CardTitle className="text-lg text-center">Chọn vai trò đăng ký</CardTitle>
-                <div className="grid grid-cols-2 gap-4 pt-2">
+                <div className="grid grid-cols-3 gap-4 pt-2">
                   {[
-                    { value: "ben_mua" as Role, icon: ShoppingCart, title: "Khai thác dữ liệu", desc: "Khai thác, sử dụng dữ liệu" },
-                    { value: "ben_ban" as Role, icon: Store, title: "Cung cấp dữ liệu", desc: "Chào bán sản phẩm dữ liệu" },
+                    { value: "ben_mua" as Role, icon: ShoppingCart, title: "Tổ chức/Cá nhân khai thác", desc: "Tổ chức, cá nhân mua, sử dụng dữ liệu, sản phẩm, dịch vụ" },
+                    { value: "ben_ban" as Role, icon: Store, title: "Tổ chức/Cá nhân cung cấp", desc: "Tổ chức, cá nhân kinh doanh cung cấp dữ liệu, sản phẩm, dịch vụ" },
+                    { value: "to_chuc_dinh_gia" as Role, icon: Scale, title: "Tổ chức định giá", desc: "Tổ chức thực hiện hoạt động định giá dữ liệu" },
                   ].map((opt) => (
                     <button
                       key={opt.value}
