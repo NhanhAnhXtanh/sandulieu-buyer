@@ -13,7 +13,7 @@ import { ArrowLeft, ArrowRight, Building2, Landmark, ShoppingCart, Store, Shield
 import { toast } from "sonner";
 import { Separator } from "@/components/ui/separator";
 
-type OrgType = "" | "ca_nhan" | "doanh_nghiep" | "cqnn";
+type OrgType = "" | "ca_nhan" | "doanh_nghiep" | "cqnn" | "nuoc_ngoai";
 type Role = "" | "ben_mua" | "ben_ban" | "to_chuc_dinh_gia";
 type Step = "type" | "method" | "role" | "usbSign" | "simSign" | "info" | "account" | "otp" | "done";
 
