@@ -136,7 +136,12 @@ const Register = () => {
                     { value: "ca_nhan" as OrgType, title: "Cá nhân" },
                     { value: "doanh_nghiep" as OrgType, title: "Doanh nghiệp" },
                     { value: "cqnn" as OrgType, title: "Cơ quan nhà nước" },
-                  ].filter((opt) => !((role === "ben_ban" || role === "to_chuc_dinh_gia") && opt.value === "ca_nhan"))).map((opt) => (
+                    { value: "nuoc_ngoai" as OrgType, title: "Tổ chức/Cá nhân nước ngoài" },
+                  ].filter((opt) => {
+                    if ((role === "ben_ban" || role === "to_chuc_dinh_gia") && opt.value === "ca_nhan") return false;
+                    if (opt.value === "nuoc_ngoai" && !(role === "ben_mua" || role === "ben_ban")) return false;
+                    return true;
+                  })).map((opt) => (
                     <label key={opt.value} className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="radio"
@@ -161,6 +166,10 @@ const Register = () => {
                           window.open("https://sso.dancuquocgia.gov.vn/auth?client_id=sso-icanhan-web&redirect_uri=https%3A%2F%2Fcanhan.gdt.gov.vn%2FICanhan%3Fvnconnect%3Dbcaconnect&response_type=code&scope=openid&state=", "_blank", "noopener,noreferrer");
                           navigate("/vneid-login", { state: { mode: "register", skipLogin: true } });
                         } },
+                      ]
+                    : orgType === "nuoc_ngoai"
+                    ? [
+                        { key: "dk01", title: "Form đăng ký theo mẫu ĐK01", onClick: () => toast.info("Hệ thống đang phát triển") },
                       ]
                     : orgType === "doanh_nghiep"
                     ? [
