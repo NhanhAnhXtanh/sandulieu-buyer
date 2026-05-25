@@ -5,9 +5,9 @@ import BuyerHeader from "@/components/BuyerHeader";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
-  FlaskConical, Activity, Database, Eye, Search, Globe, Lock, Plus,
+  FlaskConical, Activity, Database, Eye, ChevronDown, SlidersHorizontal,
+  ArrowUpDown, LayoutGrid, List as ListIcon, Zap, Clock, Table2, BellRing,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -32,34 +32,147 @@ const sandboxSessions: SandboxSession[] = [
   { id: "SBX-2026-04-0129", title: "Integration test BHXH", dataset: "DV-BHXH-007", status: "Kết thúc", queries: 0, expiry: "Đã kết thúc" },
 ];
 
-interface SandboxMarketItem {
+type AccessKind = "instant" | "approval";
+type PriceKind = "free" | "trial" | "paid" | "soldout";
+
+interface ProductItem {
   id: string;
   name: string;
   provider: string;
-  category: string;
-  categoryColor: string;
+  providerAbbr: string;
+  providerColor: string;
+  tagline: string;
   description: string;
-  sampleRows: string;
-  access: "Công khai" | "Yêu cầu phê duyệt";
+  schemaTags: string[];
+  extraTags?: number;
+  access: AccessKind;
+  approvalTime?: string;
+  validity: string;
+  quota: string;
+  method: string;
+  price: PriceKind;
+  reopenDate?: string;
 }
 
-const marketplaceSandboxes: SandboxMarketItem[] = [
-  { id: "MKT-SBX-001", name: "Sandbox KYC - Xác minh danh tính", provider: "Trung tâm Dữ liệu Dân cư", category: "Dân cư", categoryColor: "bg-[hsl(var(--info))]", description: "Bộ dữ liệu mẫu ẩn danh phục vụ kiểm thử luồng KYC, xác minh CCCD.", sampleRows: "10.000 bản ghi", access: "Công khai" },
-  { id: "MKT-SBX-002", name: "Sandbox Tài chính - Giao dịch thẻ", provider: "CTCP Dữ liệu Tài chính Việt", category: "Tài chính", categoryColor: "bg-[hsl(var(--success))]", description: "Dữ liệu giao dịch thẻ tín dụng ẩn danh, phục vụ phát triển mô hình rủi ro.", sampleRows: "50.000 bản ghi", access: "Yêu cầu phê duyệt" },
-  { id: "MKT-SBX-003", name: "Sandbox Y tế - Hồ sơ bệnh án", provider: "Bộ Y tế", category: "Y tế", categoryColor: "bg-[hsl(var(--warning))]", description: "Hồ sơ bệnh án ẩn danh từ hệ thống quản lý bệnh viện, dùng để phân tích y tế cộng đồng.", sampleRows: "25.000 bản ghi", access: "Yêu cầu phê duyệt" },
-  { id: "MKT-SBX-004", name: "Sandbox Giao thông - Mật độ lưu thông", provider: "Sở GTVT Hà Nội", category: "Giao thông", categoryColor: "bg-[hsl(var(--primary))]", description: "Dữ liệu camera giao thông ẩn danh, phân tích mật độ và tốc độ lưu thông.", sampleRows: "100.000 bản ghi", access: "Công khai" },
-  { id: "MKT-SBX-005", name: "Sandbox Thuế - Tra cứu MST", provider: "Tổng cục Thuế", category: "Thuế", categoryColor: "bg-destructive", description: "API tra cứu mã số thuế doanh nghiệp với dữ liệu mẫu.", sampleRows: "5.000 bản ghi", access: "Công khai" },
-  { id: "MKT-SBX-006", name: "Sandbox BHXH - Lịch sử đóng bảo hiểm", provider: "BHXH Việt Nam", category: "Bảo hiểm", categoryColor: "bg-[hsl(var(--info))]", description: "Dữ liệu lịch sử đóng BHXH ẩn danh, dùng để kiểm thử tích hợp.", sampleRows: "30.000 bản ghi", access: "Yêu cầu phê duyệt" },
+const products: ProductItem[] = [
+  {
+    id: "MKT-SBX-001",
+    name: "Sandbox KYC - Xác minh danh tính công dân",
+    provider: "Trung tâm Dữ liệu Dân cư - Bộ Công an",
+    providerAbbr: "C06",
+    providerColor: "bg-[hsl(var(--info))]",
+    tagline: "Bộ dữ liệu mẫu ẩn danh cho luồng xác minh CCCD/VNeID",
+    description: "Cung cấp 10.000 bản ghi định danh ẩn danh phục vụ kiểm thử KYC, đối soát CCCD và tích hợp VNeID trong môi trường an toàn, không ảnh hưởng dữ liệu thật.",
+    schemaTags: ["citizens", "cccd_lookup", "vneid_verify", "kyc_logs"],
+    access: "instant",
+    validity: "30 ngày",
+    quota: "1.000 req/ngày",
+    method: "REST API",
+    price: "free",
+  },
+  {
+    id: "MKT-SBX-002",
+    name: "Sandbox Tài chính - Giao dịch thẻ tín dụng",
+    provider: "CTCP Dữ liệu Tài chính Việt",
+    providerAbbr: "VFD",
+    providerColor: "bg-[hsl(var(--success))]",
+    tagline: "50.000 giao dịch thẻ ẩn danh cho mô hình rủi ro",
+    description: "Dataset chuẩn hoá phục vụ huấn luyện mô hình phát hiện gian lận, scoring tín dụng; đã loại bỏ toàn bộ thông tin định danh cá nhân.",
+    schemaTags: ["transactions", "merchants", "cards", "fraud_labels", "fx_rate"],
+    extraTags: 3,
+    access: "approval",
+    approvalTime: "2-3 ngày",
+    validity: "60 ngày",
+    quota: "5.000 req/ngày",
+    method: "REST + SDK",
+    price: "trial",
+  },
+  {
+    id: "MKT-SBX-003",
+    name: "Sandbox Y tế - Hồ sơ bệnh án điện tử",
+    provider: "Cục CNTT - Bộ Y tế",
+    providerAbbr: "MOH",
+    providerColor: "bg-[hsl(var(--warning))]",
+    tagline: "25.000 hồ sơ bệnh án ẩn danh phục vụ phân tích y tế",
+    description: "Dữ liệu khám chữa bệnh ẩn danh từ hệ thống HIS, phù hợp cho nghiên cứu dịch tễ và tối ưu vận hành bệnh viện.",
+    schemaTags: ["patients", "encounters", "diagnoses", "prescriptions"],
+    access: "approval",
+    approvalTime: "5-7 ngày",
+    validity: "90 ngày",
+    quota: "2.000 req/ngày",
+    method: "REST API",
+    price: "paid",
+  },
+  {
+    id: "MKT-SBX-004",
+    name: "Sandbox Giao thông - Mật độ lưu thông Hà Nội",
+    provider: "Sở GTVT Hà Nội",
+    providerAbbr: "GTVT",
+    providerColor: "bg-[hsl(var(--primary))]",
+    tagline: "100.000 bản ghi camera giao thông ẩn danh",
+    description: "Dữ liệu mật độ và tốc độ lưu thông tổng hợp từ hệ thống camera, hỗ trợ phân tích ùn tắc và quy hoạch tuyến.",
+    schemaTags: ["traffic_flow", "camera_meta", "incidents"],
+    access: "instant",
+    validity: "30 ngày",
+    quota: "10.000 req/ngày",
+    method: "REST + WebSocket",
+    price: "free",
+  },
+  {
+    id: "MKT-SBX-005",
+    name: "Sandbox Thuế - Tra cứu mã số thuế doanh nghiệp",
+    provider: "Tổng cục Thuế",
+    providerAbbr: "GDT",
+    providerColor: "bg-destructive",
+    tagline: "API tra cứu MST với dữ liệu mẫu 5.000 doanh nghiệp",
+    description: "Endpoint mô phỏng tra cứu MST, trạng thái hoạt động, ngành nghề kinh doanh dùng cho tích hợp e-Invoice.",
+    schemaTags: ["taxpayers", "tax_status", "business_lines"],
+    access: "instant",
+    validity: "15 ngày",
+    quota: "500 req/ngày",
+    method: "REST API",
+    price: "soldout",
+    reopenDate: "01/06/2026",
+  },
+  {
+    id: "MKT-SBX-006",
+    name: "Sandbox BHXH - Lịch sử đóng bảo hiểm xã hội",
+    provider: "BHXH Việt Nam",
+    providerAbbr: "BHXH",
+    providerColor: "bg-[hsl(var(--info))]",
+    tagline: "30.000 bản ghi đóng BHXH ẩn danh cho kiểm thử tích hợp",
+    description: "Dữ liệu lịch sử đóng BHXH theo tháng, hỗ trợ phát triển ứng dụng tra cứu quá trình và tính lương hưu.",
+    schemaTags: ["participants", "contributions", "benefits", "employers"],
+    extraTags: 2,
+    access: "approval",
+    approvalTime: "3-5 ngày",
+    validity: "60 ngày",
+    quota: "3.000 req/ngày",
+    method: "REST API",
+    price: "paid",
+  },
 ];
+
+const filterPills = [
+  "Khả năng truy cập",
+  "Lĩnh vực",
+  "Nhu cầu sử dụng",
+  "Phạm vi địa lý",
+  "Thời gian cập nhật",
+  "Loại giá",
+];
+
+const priceBadge: Record<PriceKind, { label: string; cls: string }> = {
+  free: { label: "Miễn phí", cls: "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] border-[hsl(var(--success))]/30" },
+  trial: { label: "Giới hạn thử", cls: "bg-[hsl(var(--info))]/10 text-[hsl(var(--info))] border-[hsl(var(--info))]/30" },
+  paid: { label: "Có phí", cls: "bg-[hsl(var(--warning))]/10 text-[hsl(var(--warning))] border-[hsl(var(--warning))]/30" },
+  soldout: { label: "Hết slot", cls: "bg-muted text-muted-foreground border-border" },
+};
 
 const BuyerSandbox = () => {
   const navigate = useNavigate();
-  const [activeView, setActiveView] = useState<"my" | "marketplace">("my");
-  const [searchTerm, setSearchTerm] = useState("");
-
-  const filteredMarketplace = marketplaceSandboxes.filter(s =>
-    searchTerm === "" || s.name.toLowerCase().includes(searchTerm.toLowerCase()) || s.category.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const [activeView, setActiveView] = useState<"my" | "marketplace">("marketplace");
+  const [layout, setLayout] = useState<"grid" | "list">("list");
 
   return (
     <div className="min-h-screen flex bg-background">
@@ -104,13 +217,12 @@ const BuyerSandbox = () => {
               <span className="ml-1.5 text-xs bg-muted px-1.5 py-0.5 rounded-full">{sandboxSessions.length}</span>
             </button>
             <button onClick={() => setActiveView("marketplace")} className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${activeView === "marketplace" ? "border-[hsl(var(--primary))] text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
-              Khám phá Sandbox
-              <span className="ml-1.5 text-xs bg-muted px-1.5 py-0.5 rounded-full">{marketplaceSandboxes.length}</span>
+              Danh sách sandbox
+              <span className="ml-1.5 text-xs bg-muted px-1.5 py-0.5 rounded-full">{products.length}</span>
             </button>
           </div>
 
           {activeView === "my" ? (
-            /* My Sandbox Sessions */
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {sandboxSessions.map((session) => (
                 <Card key={session.id} className="p-5">
@@ -138,35 +250,135 @@ const BuyerSandbox = () => {
               ))}
             </div>
           ) : (
-            /* Marketplace */
             <div className="space-y-4">
-              <div className="relative max-w-md">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <Input placeholder="Tìm sandbox theo tên hoặc lĩnh vực..." className="pl-9" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+              {/* Page title */}
+              <div>
+                <h2 className="text-2xl font-bold text-foreground">Sản phẩm</h2>
+                <p className="text-sm text-muted-foreground mt-0.5">127 sản phẩm đang mở thử nghiệm</p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filteredMarketplace.map((sbx) => (
-                  <Card key={sbx.id} className="p-5 flex flex-col">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Badge className={`${sbx.categoryColor} text-white border-0 text-xs`}>{sbx.category}</Badge>
-                      <Badge variant="outline" className="text-xs gap-1">
-                        {sbx.access === "Công khai" ? <Globe className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
-                        {sbx.access}
-                      </Badge>
-                    </div>
-                    <h3 className="font-semibold text-foreground text-sm mb-1">{sbx.name}</h3>
-                    <p className="text-xs text-muted-foreground mb-1">{sbx.provider}</p>
-                    <p className="text-xs text-muted-foreground flex-1 mb-3">{sbx.description}</p>
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs text-muted-foreground flex items-center gap-1">
-                        <Database className="w-3 h-3" />{sbx.sampleRows}
-                      </span>
-                      <Button size="sm" className="gap-1" onClick={() => { navigate("/buyer/sandbox/registration"); toast.info("Đăng ký sandbox: " + sbx.name); }}>
-                        <Plus className="w-3 h-3" /> Đăng ký
-                      </Button>
-                    </div>
-                  </Card>
-                ))}
+
+              {/* Filters bar */}
+              <div className="flex items-center justify-between flex-wrap gap-3">
+                <div className="flex items-center flex-wrap gap-2">
+                  {filterPills.map((p) => (
+                    <button
+                      key={p}
+                      onClick={() => toast.info(`Lọc theo: ${p}`)}
+                      className="inline-flex items-center gap-1 h-8 px-3 rounded-full border border-border bg-background hover:bg-muted text-xs font-medium text-foreground transition-colors"
+                    >
+                      {p}
+                      <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
+                    </button>
+                  ))}
+                  <button
+                    onClick={() => toast.info("Bộ lọc thêm")}
+                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-border bg-background hover:bg-muted text-xs font-medium text-foreground transition-colors"
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                    Bộ lọc thêm
+                  </button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => toast.info("Sắp xếp")}
+                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md hover:bg-muted text-xs font-medium text-foreground transition-colors"
+                  >
+                    <ArrowUpDown className="w-3.5 h-3.5 text-muted-foreground" />
+                    Phổ biến nhất
+                  </button>
+                  <div className="flex items-center border border-border rounded-md overflow-hidden">
+                    <button
+                      onClick={() => setLayout("grid")}
+                      className={`h-8 w-8 inline-flex items-center justify-center ${layout === "grid" ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted/50"}`}
+                      aria-label="Lưới"
+                    >
+                      <LayoutGrid className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => setLayout("list")}
+                      className={`h-8 w-8 inline-flex items-center justify-center ${layout === "list" ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted/50"}`}
+                      aria-label="Danh sách"
+                    >
+                      <ListIcon className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Product list */}
+              <div className="space-y-3">
+                {products.map((p) => {
+                  const sold = p.price === "soldout";
+                  const badge = priceBadge[p.price];
+                  return (
+                    <Card
+                      key={p.id}
+                      className={`p-5 transition-all ${sold ? "opacity-60 pointer-events-none" : "hover:shadow-md hover:border-[hsl(var(--primary))]/40 cursor-pointer"}`}
+                      onClick={() => !sold && navigate("/buyer/sandbox/registration")}
+                    >
+                      <div className="flex items-start gap-4">
+                        {/* Provider icon */}
+                        <div className={`shrink-0 w-14 h-14 rounded-lg ${p.providerColor} text-white flex items-center justify-center font-bold text-sm`}>
+                          {p.providerAbbr}
+                        </div>
+
+                        {/* Main content */}
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-bold text-foreground text-base leading-snug">{p.name}</h3>
+                          <p className="text-xs text-muted-foreground mt-0.5">{p.provider}</p>
+                          <p className="text-sm text-foreground/80 mt-2">{p.tagline}</p>
+                          <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{p.description}</p>
+
+                          {/* Schema tags */}
+                          <div className="flex flex-wrap items-center gap-1.5 mt-3">
+                            {p.schemaTags.slice(0, 5).map((t) => (
+                              <span
+                                key={t}
+                                className="inline-flex items-center gap-1 h-6 px-2 rounded-md bg-muted text-xs text-foreground/80 font-mono"
+                              >
+                                <Table2 className="w-3 h-3 text-muted-foreground" />
+                                {t}
+                              </span>
+                            ))}
+                            {p.extraTags ? (
+                              <span className="text-xs text-muted-foreground">+{p.extraTags} thêm</span>
+                            ) : null}
+                          </div>
+
+                          {/* Access status */}
+                          <div className="mt-3">
+                            {sold ? (
+                              <div className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                                <BellRing className="w-4 h-4 text-[hsl(var(--warning))]" />
+                                <span className="font-medium text-foreground">Đặt thông báo khi mở lại</span>
+                                <span>· dự kiến mở lại {p.reopenDate}</span>
+                              </div>
+                            ) : p.access === "instant" ? (
+                              <div className="inline-flex items-center gap-2 text-xs">
+                                <Zap className="w-4 h-4 text-[hsl(var(--success))]" />
+                                <span className="font-medium text-[hsl(var(--success))]">Truy cập ngay</span>
+                                <span className="text-muted-foreground">· {p.validity} · {p.quota} · {p.method}</span>
+                              </div>
+                            ) : (
+                              <div className="inline-flex items-center gap-2 text-xs">
+                                <Clock className="w-4 h-4 text-[hsl(var(--warning))]" />
+                                <span className="font-medium text-[hsl(var(--warning))]">Cần phê duyệt</span>
+                                <span className="text-muted-foreground">· duyệt {p.approvalTime} · {p.validity} · {p.quota} · {p.method}</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Price badge */}
+                        <div className="shrink-0">
+                          <Badge variant="outline" className={`${badge.cls} text-xs font-semibold`}>
+                            {badge.label}
+                          </Badge>
+                        </div>
+                      </div>
+                    </Card>
+                  );
+                })}
               </div>
             </div>
           )}
