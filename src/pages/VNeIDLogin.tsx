@@ -74,8 +74,8 @@ const VNeIDLogin = () => {
     }
     setRegPhase("done");
     setTimeout(() => {
-      toast.success("Đăng ký thành công! Vui lòng đăng nhập.");
-      navigate("/login");
+      toast.success("Đăng ký thành công! Đang đăng nhập...");
+      navigate("/buyer/dashboard");
     }, 1200);
   };
 
@@ -224,7 +224,7 @@ const VNeIDLogin = () => {
                     <CheckCircle2 className="w-12 h-12 text-success" />
                   </div>
                   <h2 className="text-lg font-semibold text-foreground">Đăng ký thành công</h2>
-                  <p className="text-sm text-muted-foreground">Đang chuyển đến trang đăng nhập...</p>
+                  <p className="text-sm text-muted-foreground">Đang đăng nhập vào hệ thống...</p>
                 </div>
               )}
             </CardContent>

@@ -163,8 +163,7 @@ const Register = () => {
                     ? [
                         { key: "form", title: "Form đăng ký", onClick: () => setStep("info") },
                         { key: "vneid", img: "https://dangky.dichvucong.gov.vn/content/98ffdde91546979c3d4127bf96cd3681.png", title: "VNeID - Bộ Công An", onClick: () => {
-                          window.open("https://sso.dancuquocgia.gov.vn/auth?client_id=sso-icanhan-web&redirect_uri=https%3A%2F%2Fcanhan.gdt.gov.vn%2FICanhan%3Fvnconnect%3Dbcaconnect&response_type=code&scope=openid&state=", "_blank", "noopener,noreferrer");
-                          navigate("/vneid-login", { state: { mode: "register", skipLogin: true } });
+                          navigate("/vneid-login", { state: { mode: "register" } });
                         } },
                       ]
                     : orgType === "nuoc_ngoai"
