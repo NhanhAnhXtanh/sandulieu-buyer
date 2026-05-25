@@ -164,56 +164,7 @@ const VNeIDLogin = () => {
                 </div>
               )}
 
-              {regPhase === "consent" && (
-                <>
-                  <div className="text-center">
-                    <div className="w-14 h-14 rounded-full bg-info/10 flex items-center justify-center mx-auto mb-2">
-                      <ShieldCheck className="w-7 h-7 text-info" />
-                    </div>
-                    <h2 className="text-lg font-semibold text-foreground">Đồng ý chia sẻ thông tin VNeID</h2>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Sàn Dữ liệu Quốc gia yêu cầu truy cập các thông tin sau từ tài khoản VNeID của bạn để hoàn tất đăng ký:
-                    </p>
-                  </div>
-
-                  <div className="rounded-lg border border-border bg-muted/30 divide-y divide-border">
-                    {sharedFields.map((f) => (
-                      <div key={f.label} className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
-                        <span className="text-muted-foreground">{f.label}</span>
-                        <span className="font-medium text-foreground text-right">{f.value}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <label className="flex items-start gap-2.5 cursor-pointer rounded-lg border border-border p-3 hover:bg-muted/30">
-                    <Checkbox
-                      checked={agree}
-                      onCheckedChange={(v) => setAgree(Boolean(v))}
-                      className="mt-0.5"
-                    />
-                    <span className="text-sm text-foreground leading-relaxed">
-                      Tôi đồng ý chia sẻ các thông tin nêu trên từ tài khoản VNeID cho Sàn Dữ liệu Quốc gia
-                      để phục vụ việc đăng ký, định danh và sử dụng dịch vụ.
-                    </span>
-                  </label>
-
-                  <div className="flex gap-3">
-                    <Button
-                      variant="outline"
-                      className="flex-1"
-                      onClick={() => navigate("/register")}
-                    >
-                      Từ chối
-                    </Button>
-                    <Button
-                      onClick={handleConsent}
-                      className="flex-1 bg-info hover:bg-info/90"
-                    >
-                      Đồng ý & Tiếp tục
-                    </Button>
-                  </div>
-                </>
-              )}
+              {regPhase === "consent" && <ConsentScreenInline fields={sharedFields} agree={agree} setAgree={setAgree} onConfirm={handleConsent} onReject={() => navigate("/register")} onRights={() => navigate("/data-subject-rights")} />}
 
               {regPhase === "done" && (
                 <div className="py-8 text-center space-y-4">
