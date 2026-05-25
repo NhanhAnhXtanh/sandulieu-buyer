@@ -15,16 +15,13 @@ const loginSteps = [
   { title: "Đăng nhập thành công", desc: "Đã xác thực thành công qua VNeID" },
 ];
 
-// Mock VNeID profile to share
+// Mock VNeID profile (masked for display)
 const sharedFields = [
-  { label: "Họ và tên", value: "Nguyễn Văn A" },
-  { label: "Số định danh cá nhân", value: "079xxxxxxxxx" },
-  { label: "Ngày sinh", value: "01/01/1990" },
-  { label: "Giới tính", value: "Nam" },
-  { label: "Quốc tịch", value: "Việt Nam" },
-  { label: "Địa chỉ thường trú", value: "Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh" },
-  { label: "Số điện thoại", value: "09xx xxx xxx" },
-  { label: "Email", value: "nguyenvana@example.com" },
+  { label: "Số định danh cá nhân", masked: "******" },
+  { label: "Họ và tên", masked: "******" },
+  { label: "Ngày sinh", masked: "******" },
+  { label: "Mức tài khoản Định danh điện tử", masked: "******" },
+  { label: "Loại tài khoản", masked: "******" },
 ];
 
 const VNeIDLogin = () => {
