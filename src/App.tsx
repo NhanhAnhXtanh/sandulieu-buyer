@@ -8,6 +8,7 @@ import Login from "./pages/Login.tsx";
 import Register from "./pages/Register.tsx";
 import ForgotPassword from "./pages/ForgotPassword.tsx";
 import VNeIDLogin from "./pages/VNeIDLogin.tsx";
+import DataSubjectRights from "./pages/DataSubjectRights.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import BuyerDashboard from "./pages/BuyerDashboard.tsx";
 import BuyerAnalytics from "./pages/BuyerAnalytics.tsx";
@@ -88,6 +89,7 @@ const App = () => (
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/vneid-login" element={<VNeIDLogin />} />
+          <Route path="/data-subject-rights" element={<DataSubjectRights />} />
           <Route path="/buyer" element={<BuyerDashboard />} />
           <Route path="/buyer/catalog" element={<BuyerCatalog />} />
           <Route path="/buyer/catalog/:id" element={<BuyerCatalogDetail />} />
