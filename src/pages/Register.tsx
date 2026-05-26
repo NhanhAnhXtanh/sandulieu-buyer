@@ -27,6 +27,7 @@ const Register = () => {
   const [cccdOcrDone, setCccdOcrDone] = useState(false);
   const [gcnOcrDone, setGcnOcrDone] = useState(false);
   const [qdtlOcrDone, setQdtlOcrDone] = useState(false);
+  const [useFormFlow, setUseFormFlow] = useState(false);
   const [agency, setAgency] = useState({
     tenCoQuan: "", tenVietTat: "", loaiCoQuan: "", coQuanChuQuan: "",
     capHanhChinh: "", maCoQuan: "", diaChi: "",
