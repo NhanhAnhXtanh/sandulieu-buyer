@@ -205,7 +205,7 @@ const Register = () => {
                     : "Xác minh mức độ cao (IAL3)";
                   const methods = orgType === "ca_nhan"
                     ? [
-                        { key: "form", title: "Form đăng ký", onClick: () => { setCccdOcrDone(false); setStep("info"); } },
+                        { key: "form", title: "Form đăng ký", onClick: () => { setCccdOcrDone(false); setUseFormFlow(true); setStep("info"); } },
                         { key: "vneid", img: "https://dangky.dichvucong.gov.vn/content/98ffdde91546979c3d4127bf96cd3681.png", title: "VNeID - Bộ Công An", onClick: () => {
                           window.open("https://sso.dancuquocgia.gov.vn/", "_blank", "noopener,noreferrer");
                           navigate("/vneid-login", { state: { mode: "register", skipLogin: true } });
@@ -217,10 +217,11 @@ const Register = () => {
                       ]
                     : orgType === "doanh_nghiep"
                     ? [
-                        { key: "form", title: "Form đăng ký", onClick: () => { setGcnOcrDone(false); setStep("info"); } },
-                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "usbSign" : "info") },
-                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "simSign" : "info") },
+                        { key: "form", title: "Form đăng ký", onClick: () => { setGcnOcrDone(false); setUseFormFlow(true); setStep("info"); } },
+                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => { setUseFormFlow(false); setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "usbSign" : "info"); } },
+                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => { setUseFormFlow(false); setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "simSign" : "info"); } },
                         { key: "smartca", img: "https://dangky.dichvucong.gov.vn/content/a3471254b4ab0f4c863d963cea3773fd.png", title: "VNPT SmartCA", onClick: () => {
+                          setUseFormFlow(false);
                           if ((role === "ben_mua" || role === "to_chuc_dinh_gia")) {
                             window.open("https://ausca.vnpt.vn/Account/Login?ReturnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fresponse_type%3Dcode%26redirect_uri%3Dhttps%253A%252F%252Fdangky.dichvucong.gov.vn%252Fregister%26client_id%3D4bc8-637770747279189125.apps.smartcaapi.com%26scope%3Dsign%2520offline_access", "_blank", "noopener,noreferrer");
                           } else {
@@ -229,9 +230,9 @@ const Register = () => {
                         } },
                       ]
                     : [
-                        { key: "form", title: "Form đăng ký", onClick: () => { setQdtlOcrDone(false); setStep("info"); } },
-                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "usbSign" : "info") },
-                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "simSign" : "info") },
+                        { key: "form", title: "Form đăng ký", onClick: () => { setQdtlOcrDone(false); setUseFormFlow(true); setStep("info"); } },
+                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => { setUseFormFlow(false); setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "usbSign" : "info"); } },
+                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => { setUseFormFlow(false); setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "simSign" : "info"); } },
                       ];
                   return (
                     <>
