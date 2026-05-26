@@ -1372,7 +1372,7 @@ const Register = () => {
               </div>
             )}
 
-            {step === "info" && orgType === "cqnn" && (role !== "ben_mua" && role !== "to_chuc_dinh_gia") && (
+            {step === "info" && orgType === "cqnn" && role === "ben_ban" && !useFormFlow && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
                 <CardTitle className="text-lg">Thông tin cơ quan nhà nước</CardTitle>
                 <div className="grid grid-cols-2 gap-4">
