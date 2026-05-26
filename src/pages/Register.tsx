@@ -162,7 +162,7 @@ const Register = () => {
                     : "Xác minh mức độ cao (IAL3)";
                   const methods = orgType === "ca_nhan"
                     ? [
-                        { key: "form", title: "Form đăng ký", onClick: () => setStep("info") },
+                        { key: "form", title: "Form đăng ký", onClick: () => { setCccdOcrDone(false); setStep("info"); } },
                         { key: "vneid", img: "https://dangky.dichvucong.gov.vn/content/98ffdde91546979c3d4127bf96cd3681.png", title: "VNeID - Bộ Công An", onClick: () => {
                           window.open("https://sso.dancuquocgia.gov.vn/", "_blank", "noopener,noreferrer");
                           navigate("/vneid-login", { state: { mode: "register", skipLogin: true } });
