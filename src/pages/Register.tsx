@@ -25,6 +25,7 @@ const Register = () => {
   const [loading, setLoading] = useState(false);
   const [otp, setOtp] = useState("");
   const [cccdOcrDone, setCccdOcrDone] = useState(false);
+  const [gcnOcrDone, setGcnOcrDone] = useState(false);
 
   // Business fields
   const [biz, setBiz] = useState({
