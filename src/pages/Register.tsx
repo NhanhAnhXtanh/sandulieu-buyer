@@ -26,6 +26,16 @@ const Register = () => {
   const [otp, setOtp] = useState("");
   const [cccdOcrDone, setCccdOcrDone] = useState(false);
   const [gcnOcrDone, setGcnOcrDone] = useState(false);
+  const [qdtlOcrDone, setQdtlOcrDone] = useState(false);
+  const [agency, setAgency] = useState({
+    tenCoQuan: "", tenVietTat: "", loaiCoQuan: "", coQuanChuQuan: "",
+    capHanhChinh: "", maCoQuan: "", diaChi: "",
+    soQuyetDinhThanhLap: "", ngayThanhLap: "",
+    sdt: "", email: "", website: "",
+    hoTen: "", ngaySinh: "", cccd: "", emailCN: "", sdtCN: "", chucVu: "",
+    dichVuQuanTam: [] as string[],
+    mucDichKhaiThac: "", keHoachKhaiThac: "",
+  });
 
   // Business fields
   const [biz, setBiz] = useState({
