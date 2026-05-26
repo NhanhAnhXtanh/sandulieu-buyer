@@ -595,7 +595,219 @@ const Register = () => {
             )}
 
 
-            {step === "info" && orgType === "doanh_nghiep" && (
+            {step === "info" && orgType === "doanh_nghiep" && role === "ben_mua" && !gcnOcrDone && (
+              <div className="space-y-6">
+                <CardTitle className="text-lg">Xác thực Mã số thuế doanh nghiệp</CardTitle>
+
+                <p className="italic text-sm text-muted-foreground">
+                  Vui lòng chụp ảnh hoặc tải ảnh Giấy chứng nhận đăng ký doanh nghiệp, hệ thống sẽ tự động điền thông tin doanh nghiệp.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {[
+                    { icon: Camera, label: "Chụp GCNĐKDN", desc: "Dùng camera thiết bị" },
+                    { icon: ImageUp, label: "Upload GCNĐKDN", desc: "PDF, JPG, PNG (≤10MB)" },
+                  ].map((opt) => {
+                    const Icon = opt.icon;
+                    return (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        onClick={() => {
+                          toast.success(`${opt.label === "Chụp GCNĐKDN" ? "Đã chụp" : "Đã tải"} ảnh GCNĐKDN, đang nhận diện...`);
+                          setBiz((b) => ({
+                            ...b,
+                            tenDayDu: "Công ty Cổ phần FinTech Việt Nam",
+                            tenTiengAnh: "FTV",
+                            maSoThue: "0108234567",
+                            soDKKD: "0108234567",
+                            ngayCapPhep: "2019-03-15",
+                            noiCapPhep: "Sở KH&ĐT Hà Nội",
+                            vonDieuLe: "50.000.000.000",
+                            loaiHinh: ["Công ty cổ phần"],
+                            linhVucChinh: "Cung cấp giải pháp FinTech",
+                            trangThai: "Đang hoạt động",
+                            diaChi: "Tầng 15, Tòa nhà Việt Tower, 88 Láng Hạ, Đống Đa, Hà Nội",
+                            nguoiDaiDien: "Nguyễn Văn An",
+                            chucVu: "Tổng Giám đốc",
+                            nguoiDaiDienPhapLuat: "Nguyễn Văn An",
+                            namThanhLap: "2019",
+                            nganhNghe: "tai_chinh",
+                            coQuanQuanLy: ["Sở KH&ĐT"],
+                          }));
+                        }}
+                        className="flex flex-col items-center justify-center gap-3 p-6 rounded-xl border-2 border-dashed border-border hover:border-info hover:bg-info/5 transition-colors"
+                      >
+                        <div className="w-14 h-14 rounded-full bg-info/10 flex items-center justify-center">
+                          <Icon className="w-7 h-7 text-info" />
+                        </div>
+                        <span className="font-medium text-foreground">{opt.label}</span>
+                        <span className="text-xs text-muted-foreground">{opt.desc}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex justify-end pt-2">
+                  <Button
+                    onClick={() => {
+                      if (!biz.tenDayDu) {
+                        toast.error("Vui lòng chụp hoặc tải ảnh GCNĐKDN trước");
+                        return;
+                      }
+                      setGcnOcrDone(true);
+                    }}
+                    className="h-11 px-6"
+                  >
+                    Tiếp tục <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {step === "info" && orgType === "doanh_nghiep" && role === "ben_mua" && gcnOcrDone && (
+              <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
+                <p className="italic text-sm text-success">Đã xác thực thông tin Giấy chứng nhận đăng ký doanh nghiệp.</p>
+
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-base text-info">Thông tin doanh nghiệp</h3>
+
+                  <div className="space-y-1.5">
+                    <Label>Tên doanh nghiệp</Label>
+                    <Input value={biz.tenDayDu} disabled readOnly />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <Label>Tên tiếng nước ngoài</Label>
+                      <Input value={biz.tenTiengAnh} onChange={(e) => setBiz({ ...biz, tenTiengAnh: e.target.value })} placeholder="Nhập tên tiếng nước ngoài" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Tên viết tắt</Label>
+                      <Input value={biz.tenTiengAnh} disabled readOnly />
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Mã số thuế / Mã số doanh nghiệp</Label>
+                    <Input value={biz.maSoThue} disabled readOnly />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Địa chỉ trụ sở</Label>
+                    <Input value={biz.diaChi} disabled readOnly />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <Label>Người đại diện pháp luật</Label>
+                      <Input value={biz.nguoiDaiDienPhapLuat} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Chức danh</Label>
+                      <Input value={biz.chucVu} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Ngày thành lập</Label>
+                      <Input type="date" value={biz.ngayCapPhep} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Tình trạng hoạt động</Label>
+                      <Input value={biz.trangThai} disabled readOnly />
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Vốn điều lệ (VNĐ)</Label>
+                    <Input value={biz.vonDieuLe} disabled readOnly />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <Label>Loại hình doanh nghiệp</Label>
+                      <Input value={biz.loaiHinh[0] ?? ""} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Cơ quan quản lý</Label>
+                      <Input value={biz.coQuanQuanLy[0] ?? ""} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Lĩnh vực hoạt động</Label>
+                      <Input value={biz.linhVucChinh} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Ngành nghề</Label>
+                      <Input value={biz.nganhNghe} disabled readOnly />
+                    </div>
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-base text-info">Thông tin cá nhân người đăng ký</h3>
+                  <div className="space-y-1.5">
+                    <Label>Họ và tên *</Label>
+                    <Input placeholder="Nguyễn Văn An" value={biz.nguoiDaiDien} onChange={(e) => setBiz({ ...biz, nguoiDaiDien: e.target.value })} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <Label>Ngày sinh</Label>
+                      <Input type="date" value={biz.ngaySinh} onChange={(e) => setBiz({ ...biz, ngaySinh: e.target.value })} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>CCCD *</Label>
+                      <Input placeholder="079200012345" value={biz.cccd} onChange={(e) => setBiz({ ...biz, cccd: e.target.value })} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Email *</Label>
+                      <Input type="email" placeholder="name@example.com" value={biz.emailDD} onChange={(e) => setBiz({ ...biz, emailDD: e.target.value })} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Số điện thoại *</Label>
+                      <Input placeholder="+84 912 345 678" value={biz.sdtDD} onChange={(e) => setBiz({ ...biz, sdtDD: e.target.value })} />
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Chức vụ *</Label>
+                    <Input placeholder="Tổng Giám đốc" value={biz.chucVu} onChange={(e) => setBiz({ ...biz, chucVu: e.target.value })} />
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-base text-info">Thông tin khai thác sàn</h3>
+
+                  <div className="space-y-2">
+                    <Label>Dịch vụ quan tâm *</Label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {services.map((s) => (
+                        <label key={s} className="flex items-center gap-2 cursor-pointer">
+                          <Checkbox
+                            checked={biz.dichVuQuanTam.includes(s)}
+                            onCheckedChange={(c) => setBiz({
+                              ...biz,
+                              dichVuQuanTam: c ? [...biz.dichVuQuanTam, s] : biz.dichVuQuanTam.filter((x) => x !== s),
+                            })}
+                          />
+                          <span className="text-sm text-foreground">{s}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label>Mục đích khai thác dữ liệu *</Label>
+                    <AutoResizeTextarea maxLength={500} placeholder="Mô tả mục đích khai thác (tối đa 500 ký tự)" value={biz.mucDichKhaiThac} onChange={(e) => setBiz({ ...biz, mucDichKhaiThac: e.target.value })} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Kế hoạch khai thác dữ liệu *</Label>
+                    <AutoResizeTextarea maxLength={1000} placeholder="Mô tả kế hoạch khai thác (tối đa 1000 ký tự)" value={biz.keHoachKhaiThac} onChange={(e) => setBiz({ ...biz, keHoachKhaiThac: e.target.value })} />
+                  </div>
+                </div>
+
+                <Button onClick={() => setStep("account")} className="w-full h-11">
+                  Tiếp tục <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            )}
+
+            {step === "info" && orgType === "doanh_nghiep" && role !== "ben_mua" && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
                 <CardTitle className="text-lg">Thông tin doanh nghiệp</CardTitle>
 
