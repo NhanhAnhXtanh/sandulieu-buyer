@@ -999,7 +999,7 @@ const Register = () => {
 
                 <Separator />
 
-                {(role === "ben_mua" || role === "to_chuc_dinh_gia") ? (
+                {role === "to_chuc_dinh_gia" ? (
                   <div className="space-y-4">
                     <h3 className="font-semibold text-base text-info">Mục đích & kế hoạch khai thác</h3>
                     <div className="space-y-1.5">
