@@ -27,6 +27,7 @@ const Register = () => {
   const [cccdOcrDone, setCccdOcrDone] = useState(false);
   const [gcnOcrDone, setGcnOcrDone] = useState(false);
   const [qdtlOcrDone, setQdtlOcrDone] = useState(false);
+  const [useFormFlow, setUseFormFlow] = useState(false);
   const [agency, setAgency] = useState({
     tenCoQuan: "", tenVietTat: "", loaiCoQuan: "", coQuanChuQuan: "",
     capHanhChinh: "", maCoQuan: "", diaChi: "",
@@ -204,7 +205,7 @@ const Register = () => {
                     : "Xác minh mức độ cao (IAL3)";
                   const methods = orgType === "ca_nhan"
                     ? [
-                        { key: "form", title: "Form đăng ký", onClick: () => { setCccdOcrDone(false); setStep("info"); } },
+                        { key: "form", title: "Form đăng ký", onClick: () => { setCccdOcrDone(false); setUseFormFlow(true); setStep("info"); } },
                         { key: "vneid", img: "https://dangky.dichvucong.gov.vn/content/98ffdde91546979c3d4127bf96cd3681.png", title: "VNeID - Bộ Công An", onClick: () => {
                           window.open("https://sso.dancuquocgia.gov.vn/", "_blank", "noopener,noreferrer");
                           navigate("/vneid-login", { state: { mode: "register", skipLogin: true } });
@@ -216,10 +217,11 @@ const Register = () => {
                       ]
                     : orgType === "doanh_nghiep"
                     ? [
-                        { key: "form", title: "Form đăng ký", onClick: () => { setGcnOcrDone(false); setStep("info"); } },
-                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "usbSign" : "info") },
-                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "simSign" : "info") },
+                        { key: "form", title: "Form đăng ký", onClick: () => { setGcnOcrDone(false); setUseFormFlow(true); setStep("info"); } },
+                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => { setUseFormFlow(false); setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "usbSign" : "info"); } },
+                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => { setUseFormFlow(false); setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "simSign" : "info"); } },
                         { key: "smartca", img: "https://dangky.dichvucong.gov.vn/content/a3471254b4ab0f4c863d963cea3773fd.png", title: "VNPT SmartCA", onClick: () => {
+                          setUseFormFlow(false);
                           if ((role === "ben_mua" || role === "to_chuc_dinh_gia")) {
                             window.open("https://ausca.vnpt.vn/Account/Login?ReturnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fresponse_type%3Dcode%26redirect_uri%3Dhttps%253A%252F%252Fdangky.dichvucong.gov.vn%252Fregister%26client_id%3D4bc8-637770747279189125.apps.smartcaapi.com%26scope%3Dsign%2520offline_access", "_blank", "noopener,noreferrer");
                           } else {
@@ -228,9 +230,9 @@ const Register = () => {
                         } },
                       ]
                     : [
-                        { key: "form", title: "Form đăng ký", onClick: () => { setQdtlOcrDone(false); setStep("info"); } },
-                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "usbSign" : "info") },
-                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "simSign" : "info") },
+                        { key: "form", title: "Form đăng ký", onClick: () => { setQdtlOcrDone(false); setUseFormFlow(true); setStep("info"); } },
+                        { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => { setUseFormFlow(false); setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "usbSign" : "info"); } },
+                        { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => { setUseFormFlow(false); setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "simSign" : "info"); } },
                       ];
                   return (
                     <>
@@ -270,7 +272,7 @@ const Register = () => {
                 <div className="grid grid-cols-3 gap-4 pt-2">
                   {[
                     { value: "ben_mua" as Role, icon: ShoppingCart, title: "Tổ chức/Cá nhân khai thác", desc: "Tổ chức, cá nhân mua, sử dụng dữ liệu, sản phẩm, dịch vụ" },
-                    { value: "ben_ban" as Role, icon: Store, title: "Tổ chức/Cá nhân cung cấp", desc: "Tổ chức, cá nhân kinh doanh cung cấp dữ liệu, sản phẩm, dịch vụ" },
+                    { value: "ben_ban" as Role, icon: Store, title: "Tổ chức cung cấp", desc: "Tổ chức, cá nhân kinh doanh cung cấp dữ liệu, sản phẩm, dịch vụ" },
                     { value: "to_chuc_dinh_gia" as Role, icon: Scale, title: "Tổ chức định giá", desc: "Tổ chức thực hiện hoạt động định giá dữ liệu" },
                   ].map((opt) => (
                     <button
@@ -605,7 +607,7 @@ const Register = () => {
             )}
 
 
-            {step === "info" && orgType === "doanh_nghiep" && role === "ben_mua" && !gcnOcrDone && (
+            {step === "info" && orgType === "doanh_nghiep" && (role === "ben_mua" || (role === "ben_ban" && useFormFlow)) && !gcnOcrDone && (
               <div className="space-y-6">
                 <CardTitle className="text-lg">Xác thực Mã số thuế doanh nghiệp</CardTitle>
 
@@ -675,7 +677,7 @@ const Register = () => {
               </div>
             )}
 
-            {step === "info" && orgType === "doanh_nghiep" && role === "ben_mua" && gcnOcrDone && (
+            {step === "info" && orgType === "doanh_nghiep" && (role === "ben_mua" || (role === "ben_ban" && useFormFlow)) && gcnOcrDone && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
                 <p className="italic text-sm text-success">Đã xác thực thông tin Giấy chứng nhận đăng ký doanh nghiệp.</p>
 
@@ -781,10 +783,10 @@ const Register = () => {
                 <Separator />
 
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-base text-info">Thông tin khai thác sàn</h3>
+                  <h3 className="font-semibold text-base text-info">Thông tin tham gia sàn</h3>
 
                   <div className="space-y-2">
-                    <Label>Dịch vụ quan tâm *</Label>
+                    <Label>{role === "ben_ban" ? "Dịch vụ cung cấp *" : "Dịch vụ quan tâm *"}</Label>
                     <div className="grid grid-cols-2 gap-2">
                       {services.map((s) => (
                         <label key={s} className="flex items-center gap-2 cursor-pointer">
@@ -802,12 +804,12 @@ const Register = () => {
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label>Mục đích khai thác dữ liệu *</Label>
-                    <AutoResizeTextarea maxLength={500} placeholder="Mô tả mục đích khai thác (tối đa 500 ký tự)" value={biz.mucDichKhaiThac} onChange={(e) => setBiz({ ...biz, mucDichKhaiThac: e.target.value })} />
+                    <Label>{role === "ben_ban" ? "Mục đích sử dụng sàn dữ liệu *" : "Mục đích khai thác dữ liệu *"}</Label>
+                    <AutoResizeTextarea maxLength={500} placeholder={role === "ben_ban" ? "Mô tả mục đích sử dụng (tối đa 500 ký tự)" : "Mô tả mục đích khai thác (tối đa 500 ký tự)"} value={biz.mucDichKhaiThac} onChange={(e) => setBiz({ ...biz, mucDichKhaiThac: e.target.value })} />
                   </div>
                   <div className="space-y-1.5">
-                    <Label>Kế hoạch khai thác dữ liệu *</Label>
-                    <AutoResizeTextarea maxLength={1000} placeholder="Mô tả kế hoạch khai thác (tối đa 1000 ký tự)" value={biz.keHoachKhaiThac} onChange={(e) => setBiz({ ...biz, keHoachKhaiThac: e.target.value })} />
+                    <Label>{role === "ben_ban" ? "Quy mô dự kiến *" : "Kế hoạch khai thác dữ liệu *"}</Label>
+                    <AutoResizeTextarea maxLength={1000} placeholder={role === "ben_ban" ? "Mô tả quy mô dự kiến (tối đa 1000 ký tự)" : "Mô tả kế hoạch khai thác (tối đa 1000 ký tự)"} value={biz.keHoachKhaiThac} onChange={(e) => setBiz({ ...biz, keHoachKhaiThac: e.target.value })} />
                   </div>
                 </div>
 
@@ -817,7 +819,7 @@ const Register = () => {
               </div>
             )}
 
-            {step === "info" && orgType === "doanh_nghiep" && role !== "ben_mua" && (
+            {step === "info" && orgType === "doanh_nghiep" && (role === "to_chuc_dinh_gia" || (role === "ben_ban" && !useFormFlow)) && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
                 <CardTitle className="text-lg">Thông tin doanh nghiệp</CardTitle>
 
@@ -1041,7 +1043,7 @@ const Register = () => {
               </div>
             )}
 
-            {step === "info" && orgType === "cqnn" && role === "ben_mua" && !qdtlOcrDone && (
+            {step === "info" && orgType === "cqnn" && (role === "ben_mua" || (role === "ben_ban" && useFormFlow)) && !qdtlOcrDone && (
               <div className="space-y-6">
                 <CardTitle className="text-lg">Xác thực thông tin cơ quan/đơn vị</CardTitle>
 
@@ -1103,7 +1105,7 @@ const Register = () => {
               </div>
             )}
 
-            {step === "info" && orgType === "cqnn" && role === "ben_mua" && qdtlOcrDone && (
+            {step === "info" && orgType === "cqnn" && (role === "ben_mua" || (role === "ben_ban" && useFormFlow)) && qdtlOcrDone && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
                 <p className="italic text-sm text-success">Đã xác thực thông tin cơ quan/đơn vị.</p>
 
@@ -1196,10 +1198,10 @@ const Register = () => {
                 <Separator />
 
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-base text-info">Thông tin khai thác sàn</h3>
+                  <h3 className="font-semibold text-base text-info">Thông tin tham gia sàn</h3>
 
                   <div className="space-y-2">
-                    <Label>Dịch vụ quan tâm *</Label>
+                    <Label>{role === "ben_ban" ? "Dịch vụ cung cấp *" : "Dịch vụ quan tâm *"}</Label>
                     <div className="grid grid-cols-2 gap-2">
                       {services.map((s) => (
                         <label key={s} className="flex items-center gap-2 cursor-pointer">
@@ -1217,12 +1219,12 @@ const Register = () => {
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label>Mục đích khai thác dữ liệu *</Label>
-                    <AutoResizeTextarea maxLength={500} placeholder="Mô tả mục đích khai thác (tối đa 500 ký tự)" value={agency.mucDichKhaiThac} onChange={(e) => setAgency({ ...agency, mucDichKhaiThac: e.target.value })} />
+                    <Label>{role === "ben_ban" ? "Mục đích sử dụng sàn dữ liệu *" : "Mục đích khai thác dữ liệu *"}</Label>
+                    <AutoResizeTextarea maxLength={500} placeholder={role === "ben_ban" ? "Mô tả mục đích sử dụng (tối đa 500 ký tự)" : "Mô tả mục đích khai thác (tối đa 500 ký tự)"} value={agency.mucDichKhaiThac} onChange={(e) => setAgency({ ...agency, mucDichKhaiThac: e.target.value })} />
                   </div>
                   <div className="space-y-1.5">
-                    <Label>Kế hoạch khai thác dữ liệu *</Label>
-                    <AutoResizeTextarea maxLength={1000} placeholder="Mô tả kế hoạch khai thác (tối đa 1000 ký tự)" value={agency.keHoachKhaiThac} onChange={(e) => setAgency({ ...agency, keHoachKhaiThac: e.target.value })} />
+                    <Label>{role === "ben_ban" ? "Quy mô dự kiến *" : "Kế hoạch khai thác dữ liệu *"}</Label>
+                    <AutoResizeTextarea maxLength={1000} placeholder={role === "ben_ban" ? "Mô tả quy mô dự kiến (tối đa 1000 ký tự)" : "Mô tả kế hoạch khai thác (tối đa 1000 ký tự)"} value={agency.keHoachKhaiThac} onChange={(e) => setAgency({ ...agency, keHoachKhaiThac: e.target.value })} />
                   </div>
                 </div>
 
@@ -1370,7 +1372,7 @@ const Register = () => {
               </div>
             )}
 
-            {step === "info" && orgType === "cqnn" && (role !== "ben_mua" && role !== "to_chuc_dinh_gia") && (
+            {step === "info" && orgType === "cqnn" && role === "ben_ban" && !useFormFlow && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
                 <CardTitle className="text-lg">Thông tin cơ quan nhà nước</CardTitle>
                 <div className="grid grid-cols-2 gap-4">
