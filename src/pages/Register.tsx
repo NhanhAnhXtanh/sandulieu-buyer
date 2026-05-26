@@ -26,6 +26,16 @@ const Register = () => {
   const [otp, setOtp] = useState("");
   const [cccdOcrDone, setCccdOcrDone] = useState(false);
   const [gcnOcrDone, setGcnOcrDone] = useState(false);
+  const [qdtlOcrDone, setQdtlOcrDone] = useState(false);
+  const [agency, setAgency] = useState({
+    tenCoQuan: "", tenVietTat: "", loaiCoQuan: "", coQuanChuQuan: "",
+    capHanhChinh: "", maCoQuan: "", diaChi: "",
+    soQuyetDinhThanhLap: "", ngayThanhLap: "",
+    sdt: "", email: "", website: "",
+    hoTen: "", ngaySinh: "", cccd: "", emailCN: "", sdtCN: "", chucVu: "",
+    dichVuQuanTam: [] as string[],
+    mucDichKhaiThac: "", keHoachKhaiThac: "",
+  });
 
   // Business fields
   const [biz, setBiz] = useState({
@@ -218,7 +228,7 @@ const Register = () => {
                         } },
                       ]
                     : [
-                        { key: "form", title: "Form đăng ký", onClick: () => setStep("info") },
+                        { key: "form", title: "Form đăng ký", onClick: () => { setQdtlOcrDone(false); setStep("info"); } },
                         { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "usbSign" : "info") },
                         { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "simSign" : "info") },
                       ];
@@ -1031,7 +1041,198 @@ const Register = () => {
               </div>
             )}
 
-            {step === "info" && orgType === "cqnn" && (role === "ben_mua" || role === "to_chuc_dinh_gia") && (
+            {step === "info" && orgType === "cqnn" && role === "ben_mua" && !qdtlOcrDone && (
+              <div className="space-y-6">
+                <CardTitle className="text-lg">Xác thực thông tin cơ quan/đơn vị</CardTitle>
+
+                <p className="italic text-sm text-muted-foreground">
+                  Vui lòng chụp ảnh hoặc tải ảnh Quyết định thành lập/Văn bản pháp lý, hệ thống sẽ tự động điền thông tin cơ quan/đơn vị.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {[
+                    { icon: Camera, label: "Chụp QĐTL/VBPL", desc: "Dùng camera thiết bị" },
+                    { icon: ImageUp, label: "Upload QĐTL/VBPL", desc: "PDF, JPG, PNG (≤10MB)" },
+                  ].map((opt) => {
+                    const Icon = opt.icon;
+                    return (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        onClick={() => {
+                          toast.success(`${opt.label.startsWith("Chụp") ? "Đã chụp" : "Đã tải"} ảnh, đang nhận diện...`);
+                          setAgency((a) => ({
+                            ...a,
+                            tenCoQuan: "Bộ Tài chính",
+                            tenVietTat: "BTC",
+                            loaiCoQuan: "Bộ",
+                            coQuanChuQuan: "Chính phủ",
+                            capHanhChinh: "Trung ương",
+                            maCoQuan: "BTC-001",
+                            diaChi: "Số 28 Trần Hưng Đạo, Hoàn Kiếm, Hà Nội",
+                            soQuyetDinhThanhLap: "183/2017/NĐ-CP",
+                            ngayThanhLap: "1945-08-28",
+                          }));
+                        }}
+                        className="flex flex-col items-center justify-center gap-3 p-6 rounded-xl border-2 border-dashed border-border hover:border-info hover:bg-info/5 transition-colors"
+                      >
+                        <div className="w-14 h-14 rounded-full bg-info/10 flex items-center justify-center">
+                          <Icon className="w-7 h-7 text-info" />
+                        </div>
+                        <span className="font-medium text-foreground">{opt.label}</span>
+                        <span className="text-xs text-muted-foreground">{opt.desc}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex justify-end pt-2">
+                  <Button
+                    onClick={() => {
+                      if (!agency.tenCoQuan) {
+                        toast.error("Vui lòng chụp hoặc tải ảnh QĐTL/VBPL trước");
+                        return;
+                      }
+                      setQdtlOcrDone(true);
+                    }}
+                    className="h-11 px-6"
+                  >
+                    Tiếp tục <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {step === "info" && orgType === "cqnn" && role === "ben_mua" && qdtlOcrDone && (
+              <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
+                <p className="italic text-sm text-success">Đã xác thực thông tin cơ quan/đơn vị.</p>
+
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-base text-info">Thông tin cơ quan/đơn vị</h3>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5 col-span-2">
+                      <Label>Tên cơ quan</Label>
+                      <Input value={agency.tenCoQuan} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Tên viết tắt</Label>
+                      <Input value={agency.tenVietTat} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Loại cơ quan</Label>
+                      <Input value={agency.loaiCoQuan} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Cơ quan chủ quản</Label>
+                      <Input value={agency.coQuanChuQuan} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Cấp hành chính</Label>
+                      <Input value={agency.capHanhChinh} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5 col-span-2">
+                      <Label>Mã cơ quan/đơn vị</Label>
+                      <Input value={agency.maCoQuan} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5 col-span-2">
+                      <Label>Địa chỉ trụ sở</Label>
+                      <Input value={agency.diaChi} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Số quyết định thành lập</Label>
+                      <Input value={agency.soQuyetDinhThanhLap} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Ngày thành lập</Label>
+                      <Input type="date" value={agency.ngayThanhLap} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Số điện thoại cơ quan *</Label>
+                      <Input placeholder="024.xxxx.xxxx" value={agency.sdt} onChange={(e) => setAgency({ ...agency, sdt: e.target.value })} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Email công vụ *</Label>
+                      <Input type="email" placeholder="contact@mof.gov.vn" value={agency.email} onChange={(e) => setAgency({ ...agency, email: e.target.value })} />
+                    </div>
+                    <div className="space-y-1.5 col-span-2">
+                      <Label>Website cơ quan</Label>
+                      <Input placeholder="https://mof.gov.vn" value={agency.website} onChange={(e) => setAgency({ ...agency, website: e.target.value })} />
+                    </div>
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-base text-info">Thông tin cá nhân người đăng ký</h3>
+                  <div className="space-y-1.5">
+                    <Label>Họ và tên *</Label>
+                    <Input placeholder="Nguyễn Văn A" value={agency.hoTen} onChange={(e) => setAgency({ ...agency, hoTen: e.target.value })} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <Label>Ngày sinh</Label>
+                      <Input type="date" value={agency.ngaySinh} onChange={(e) => setAgency({ ...agency, ngaySinh: e.target.value })} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>CCCD *</Label>
+                      <Input placeholder="079xxxxxxxxx" value={agency.cccd} onChange={(e) => setAgency({ ...agency, cccd: e.target.value })} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Email *</Label>
+                      <Input type="email" placeholder="a.nguyen@mof.gov.vn" value={agency.emailCN} onChange={(e) => setAgency({ ...agency, emailCN: e.target.value })} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Số điện thoại *</Label>
+                      <Input placeholder="09xxxxxxxx" value={agency.sdtCN} onChange={(e) => setAgency({ ...agency, sdtCN: e.target.value })} />
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Chức vụ *</Label>
+                    <Input placeholder="Trưởng phòng" value={agency.chucVu} onChange={(e) => setAgency({ ...agency, chucVu: e.target.value })} />
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-base text-info">Thông tin khai thác sàn</h3>
+
+                  <div className="space-y-2">
+                    <Label>Dịch vụ quan tâm *</Label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {services.map((s) => (
+                        <label key={s} className="flex items-center gap-2 cursor-pointer">
+                          <Checkbox
+                            checked={agency.dichVuQuanTam.includes(s)}
+                            onCheckedChange={(c) => setAgency({
+                              ...agency,
+                              dichVuQuanTam: c ? [...agency.dichVuQuanTam, s] : agency.dichVuQuanTam.filter((x) => x !== s),
+                            })}
+                          />
+                          <span className="text-sm text-foreground">{s}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label>Mục đích khai thác dữ liệu *</Label>
+                    <AutoResizeTextarea maxLength={500} placeholder="Mô tả mục đích khai thác (tối đa 500 ký tự)" value={agency.mucDichKhaiThac} onChange={(e) => setAgency({ ...agency, mucDichKhaiThac: e.target.value })} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Kế hoạch khai thác dữ liệu *</Label>
+                    <AutoResizeTextarea maxLength={1000} placeholder="Mô tả kế hoạch khai thác (tối đa 1000 ký tự)" value={agency.keHoachKhaiThac} onChange={(e) => setAgency({ ...agency, keHoachKhaiThac: e.target.value })} />
+                  </div>
+                </div>
+
+                <Button onClick={() => setStep("account")} className="w-full h-11">
+                  Tiếp tục <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            )}
+
+            {step === "info" && orgType === "cqnn" && role === "to_chuc_dinh_gia" && (
               <div className="space-y-6 max-h-[60vh] overflow-y-auto pr-2">
                 <CardTitle className="text-lg">Thông tin đăng ký – Cơ quan nhà nước</CardTitle>
 
