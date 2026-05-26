@@ -819,7 +819,7 @@ const Register = () => {
               </div>
             )}
 
-            {step === "info" && orgType === "doanh_nghiep" && role !== "ben_mua" && (
+            {step === "info" && orgType === "doanh_nghiep" && (role === "to_chuc_dinh_gia" || (role === "ben_ban" && !useFormFlow)) && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
                 <CardTitle className="text-lg">Thông tin doanh nghiệp</CardTitle>
 
