@@ -1105,7 +1105,7 @@ const Register = () => {
               </div>
             )}
 
-            {step === "info" && orgType === "cqnn" && role === "ben_mua" && qdtlOcrDone && (
+            {step === "info" && orgType === "cqnn" && (role === "ben_mua" || (role === "ben_ban" && useFormFlow)) && qdtlOcrDone && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
                 <p className="italic text-sm text-success">Đã xác thực thông tin cơ quan/đơn vị.</p>
 
