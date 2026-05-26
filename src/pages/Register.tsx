@@ -64,6 +64,37 @@ const Register = () => {
 
   const services = ["Xác thực VNeID", "Mã số thuế cá nhân", "Thông tin doanh nghiệp", "BHXH lookup", "Cư trú điện tử"];
 
+  const AutoResizeTextarea = React.forwardRef<HTMLTextAreaElement, React.ComponentProps<typeof Textarea>>(
+    ({ className, ...props }, forwardedRef) => {
+      const innerRef = React.useRef<HTMLTextAreaElement>(null);
+      React.useImperativeHandle(forwardedRef, () => innerRef.current!);
+
+      const resize = React.useCallback(() => {
+        const el = innerRef.current;
+        if (!el) return;
+        el.style.height = "auto";
+        el.style.height = el.scrollHeight + "px";
+      }, []);
+
+      React.useEffect(() => {
+        resize();
+      }, [props.value, resize]);
+
+      return (
+        <Textarea
+          ref={innerRef}
+          className={`!min-h-[40px] resize-none overflow-hidden ${className || ""}`}
+          onInput={(e) => {
+            resize();
+            props.onInput?.(e);
+          }}
+          {...props}
+        />
+      );
+    }
+  );
+  AutoResizeTextarea.displayName = "AutoResizeTextarea";
+
   const handleSendOTP = () => {
     if (!account.email) { toast.error("Vui lòng nhập email"); return; }
     if (account.password.length < 8) { toast.error("Mật khẩu tối thiểu 8 ký tự"); return; }
