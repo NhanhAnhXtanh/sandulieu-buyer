@@ -228,7 +228,7 @@ const Register = () => {
                         } },
                       ]
                     : [
-                        { key: "form", title: "Form đăng ký", onClick: () => setStep("info") },
+                        { key: "form", title: "Form đăng ký", onClick: () => { setQdtlOcrDone(false); setStep("info"); } },
                         { key: "usb", img: "https://dangky.dichvucong.gov.vn/content/2a73e774b9261ccfc8dd24a470953d65.png", title: "USB ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "usbSign" : "info") },
                         { key: "sim", img: "https://dangky.dichvucong.gov.vn/content/4189535f63847090af7b2b8d64ae502b.png", title: "SIM ký số", onClick: () => setStep((role === "ben_mua" || role === "to_chuc_dinh_gia") ? "simSign" : "info") },
                       ];
