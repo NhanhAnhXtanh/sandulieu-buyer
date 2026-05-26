@@ -1198,10 +1198,10 @@ const Register = () => {
                 <Separator />
 
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-base text-info">Thông tin khai thác sàn</h3>
+                  <h3 className="font-semibold text-base text-info">Thông tin tham gia sàn</h3>
 
                   <div className="space-y-2">
-                    <Label>Dịch vụ quan tâm *</Label>
+                    <Label>{role === "ben_ban" ? "Dịch vụ cung cấp *" : "Dịch vụ quan tâm *"}</Label>
                     <div className="grid grid-cols-2 gap-2">
                       {services.map((s) => (
                         <label key={s} className="flex items-center gap-2 cursor-pointer">
@@ -1219,12 +1219,12 @@ const Register = () => {
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label>Mục đích khai thác dữ liệu *</Label>
-                    <AutoResizeTextarea maxLength={500} placeholder="Mô tả mục đích khai thác (tối đa 500 ký tự)" value={agency.mucDichKhaiThac} onChange={(e) => setAgency({ ...agency, mucDichKhaiThac: e.target.value })} />
+                    <Label>{role === "ben_ban" ? "Mục đích sử dụng sàn dữ liệu *" : "Mục đích khai thác dữ liệu *"}</Label>
+                    <AutoResizeTextarea maxLength={500} placeholder={role === "ben_ban" ? "Mô tả mục đích sử dụng (tối đa 500 ký tự)" : "Mô tả mục đích khai thác (tối đa 500 ký tự)"} value={agency.mucDichKhaiThac} onChange={(e) => setAgency({ ...agency, mucDichKhaiThac: e.target.value })} />
                   </div>
                   <div className="space-y-1.5">
-                    <Label>Kế hoạch khai thác dữ liệu *</Label>
-                    <AutoResizeTextarea maxLength={1000} placeholder="Mô tả kế hoạch khai thác (tối đa 1000 ký tự)" value={agency.keHoachKhaiThac} onChange={(e) => setAgency({ ...agency, keHoachKhaiThac: e.target.value })} />
+                    <Label>{role === "ben_ban" ? "Quy mô dự kiến *" : "Kế hoạch khai thác dữ liệu *"}</Label>
+                    <AutoResizeTextarea maxLength={1000} placeholder={role === "ben_ban" ? "Mô tả quy mô dự kiến (tối đa 1000 ký tự)" : "Mô tả kế hoạch khai thác (tối đa 1000 ký tự)"} value={agency.keHoachKhaiThac} onChange={(e) => setAgency({ ...agency, keHoachKhaiThac: e.target.value })} />
                   </div>
                 </div>
 
