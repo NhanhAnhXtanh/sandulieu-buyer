@@ -607,7 +607,7 @@ const Register = () => {
             )}
 
 
-            {step === "info" && orgType === "doanh_nghiep" && role === "ben_mua" && !gcnOcrDone && (
+            {step === "info" && orgType === "doanh_nghiep" && (role === "ben_mua" || (role === "ben_ban" && useFormFlow)) && !gcnOcrDone && (
               <div className="space-y-6">
                 <CardTitle className="text-lg">Xác thực Mã số thuế doanh nghiệp</CardTitle>
 
