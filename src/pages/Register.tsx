@@ -677,7 +677,7 @@ const Register = () => {
               </div>
             )}
 
-            {step === "info" && orgType === "doanh_nghiep" && role === "ben_mua" && gcnOcrDone && (
+            {step === "info" && orgType === "doanh_nghiep" && (role === "ben_mua" || (role === "ben_ban" && useFormFlow)) && gcnOcrDone && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
                 <p className="italic text-sm text-success">Đã xác thực thông tin Giấy chứng nhận đăng ký doanh nghiệp.</p>
 
