@@ -371,134 +371,181 @@ const Register = () => {
             )}
 
             {/* Step 3: Info */}
-            {step === "info" && orgType === "ca_nhan" && (
-              <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
-                <CardTitle className="text-lg">Thông tin cá nhân</CardTitle>
+            {step === "info" && orgType === "ca_nhan" && !cccdOcrDone && (
+              <div className="space-y-6">
+                <CardTitle className="text-lg">Xác thực CCCD</CardTitle>
 
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-1.5 col-span-2">
-                    <Label>Họ & tên *</Label>
-                    <Input placeholder="Nguyễn Văn A" value={personal.hoTen} onChange={(e) => setPersonal({...personal, hoTen: e.target.value})} />
-                  </div>
-                  <div className="space-y-1.5 col-span-2">
-                    <Label>CCCD/Mã định danh cá nhân *</Label>
-                    <Input placeholder="079xxxxxxxxx" value={personal.soDinhDanh} onChange={(e) => setPersonal({...personal, soDinhDanh: e.target.value})} />
-                  </div>
-                </div>
+                <p className="italic text-sm text-muted-foreground">
+                  Vui lòng chụp ảnh hoặc tải ảnh CCCD lên, hệ thống sẽ tự động điền thông tin cá nhân.
+                </p>
 
-                <div className="grid grid-cols-3 gap-4">
-                  <div className="space-y-1.5">
-                    <Label>Ngày cấp *</Label>
-                    <Input type="date" value={personal.ngayCap} onChange={(e) => setPersonal({...personal, ngayCap: e.target.value})} />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label>Nơi cấp *</Label>
-                    <Input placeholder="Cục CS QLHC về TTXH" value={personal.noiCap} onChange={(e) => setPersonal({...personal, noiCap: e.target.value})} />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label>Ngày hết hạn *</Label>
-                    <Input type="date" value={personal.ngayHetHan} onChange={(e) => setPersonal({...personal, ngayHetHan: e.target.value})} />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <Label>Ngày sinh *</Label>
-                    <Input type="date" value={personal.ngaySinh} onChange={(e) => setPersonal({...personal, ngaySinh: e.target.value})} />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label>Số điện thoại *</Label>
-                    <Input placeholder="+84 912 345 678" value={personal.soDienThoai} onChange={(e) => setPersonal({...personal, soDienThoai: e.target.value})} />
-                  </div>
-                  <div className="space-y-1.5 col-span-2">
-                    <Label>Địa chỉ *</Label>
-                    <Input placeholder="Số nhà, đường, phường, quận, tỉnh/TP" value={personal.diaChi} onChange={(e) => setPersonal({...personal, diaChi: e.target.value})} />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label>Email *</Label>
-                    <Input type="email" placeholder="name@example.com" value={personal.email} onChange={(e) => setPersonal({...personal, email: e.target.value})} />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label>Giới tính *</Label>
-                    <Select value={personal.gioiTinh} onValueChange={(v) => setPersonal({...personal, gioiTinh: v})}>
-                      <SelectTrigger><SelectValue placeholder="Chọn giới tính" /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="nam">Nam</SelectItem>
-                        <SelectItem value="nu">Nữ</SelectItem>
-                        <SelectItem value="khac">Khác</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label>Mã số thuế cá nhân *</Label>
-                    <Input placeholder="8xxxxxxxxx" value={personal.maSoThue} onChange={(e) => setPersonal({...personal, maSoThue: e.target.value})} />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label>Quốc tịch *</Label>
-                    <Select value={personal.quocTich} onValueChange={(v) => setPersonal({...personal, quocTich: v})}>
-                      <SelectTrigger><SelectValue placeholder="Chọn quốc tịch" /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="Việt Nam">Việt Nam</SelectItem>
-                        <SelectItem value="Hoa Kỳ">Hoa Kỳ</SelectItem>
-                        <SelectItem value="Nhật Bản">Nhật Bản</SelectItem>
-                        <SelectItem value="Hàn Quốc">Hàn Quốc</SelectItem>
-                        <SelectItem value="Trung Quốc">Trung Quốc</SelectItem>
-                        <SelectItem value="Singapore">Singapore</SelectItem>
-                        <SelectItem value="Khác">Khác</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-1.5 col-span-2">
-                    <Label>Hộ chiếu *</Label>
-                    <Input placeholder="Số hộ chiếu hoặc CCCD" value={personal.hoChieu} onChange={(e) => setPersonal({...personal, hoChieu: e.target.value})} />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label>Đơn vị công tác *</Label>
-                    <Input placeholder="Công ty / Tổ chức" value={personal.donViCongTac} onChange={(e) => setPersonal({...personal, donViCongTac: e.target.value})} />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label>Chức vụ *</Label>
-                    <Input placeholder="Chuyên viên" value={personal.chucVu} onChange={(e) => setPersonal({...personal, chucVu: e.target.value})} />
-                  </div>
-                </div>
-
-                <Separator />
-                <h3 className="font-semibold text-base text-info">Hồ sơ đính kèm *</h3>
-                <div className="grid grid-cols-1 gap-3">
-                  {["Ảnh CCCD mặt trước", "Ảnh CCCD mặt sau"].map((doc) => (
-                    <div key={doc} className="flex items-center justify-between gap-2 p-3 border border-dashed border-border rounded-lg cursor-pointer hover:border-info/50 hover:bg-muted/30 transition-colors">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <Upload className="w-4 h-4 text-muted-foreground shrink-0" />
-                        <span className="text-sm text-foreground truncate">{doc}</span>
-                      </div>
-                      <span className="text-xs text-muted-foreground shrink-0">PDF, JPG, PNG (≤10MB)</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      toast.success("Đã chụp ảnh CCCD, đang nhận diện...");
+                      setPersonal((p) => ({
+                        ...p,
+                        hoTen: "Nguyễn Văn A",
+                        soDinhDanh: "079200012345",
+                        ngayCap: "2021-05-12",
+                        noiCap: "Cục CS QLHC về TTXH",
+                        ngayHetHan: "2041-05-12",
+                        ngaySinh: "1990-01-01",
+                        gioiTinh: "nam",
+                        quocTich: "Việt Nam",
+                        diaChi: "12 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP.HCM",
+                      }));
+                    }}
+                    className="flex flex-col items-center justify-center gap-3 p-6 rounded-xl border-2 border-dashed border-border hover:border-info hover:bg-info/5 transition-colors"
+                  >
+                    <div className="w-14 h-14 rounded-full bg-info/10 flex items-center justify-center">
+                      <Camera className="w-7 h-7 text-info" />
                     </div>
-                  ))}
+                    <span className="font-medium text-foreground">Chụp CCCD</span>
+                    <span className="text-xs text-muted-foreground">Dùng camera thiết bị</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      toast.success("Đã tải ảnh CCCD, đang nhận diện...");
+                      setPersonal((p) => ({
+                        ...p,
+                        hoTen: "Nguyễn Văn A",
+                        soDinhDanh: "079200012345",
+                        ngayCap: "2021-05-12",
+                        noiCap: "Cục CS QLHC về TTXH",
+                        ngayHetHan: "2041-05-12",
+                        ngaySinh: "1990-01-01",
+                        gioiTinh: "nam",
+                        quocTich: "Việt Nam",
+                        diaChi: "12 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP.HCM",
+                      }));
+                    }}
+                    className="flex flex-col items-center justify-center gap-3 p-6 rounded-xl border-2 border-dashed border-border hover:border-info hover:bg-info/5 transition-colors"
+                  >
+                    <div className="w-14 h-14 rounded-full bg-info/10 flex items-center justify-center">
+                      <ImageUp className="w-7 h-7 text-info" />
+                    </div>
+                    <span className="font-medium text-foreground">Upload CCCD</span>
+                    <span className="text-xs text-muted-foreground">PDF, JPG, PNG (≤10MB)</span>
+                  </button>
                 </div>
 
-                <Separator />
-                <div className="space-y-2">
-                  <Label>Dịch vụ quan tâm *</Label>
-                  <div className="grid grid-cols-2 gap-2">
-                    {services.map((s) => (
-                      <label key={s} className="flex items-center gap-2 cursor-pointer">
-                        <Checkbox
-                          checked={personal.dichVuQuanTam.includes(s)}
-                          onCheckedChange={(c) => setPersonal({
-                            ...personal,
-                            dichVuQuanTam: c ? [...personal.dichVuQuanTam, s] : personal.dichVuQuanTam.filter((x) => x !== s),
-                          })}
-                        />
-                        <span className="text-sm text-foreground">{s}</span>
-                      </label>
-                    ))}
+                <div className="flex justify-end pt-2">
+                  <Button
+                    onClick={() => {
+                      if (!personal.hoTen) {
+                        toast.error("Vui lòng chụp hoặc tải ảnh CCCD trước");
+                        return;
+                      }
+                      setCccdOcrDone(true);
+                    }}
+                    className="h-11 px-6"
+                  >
+                    Tiếp tục <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {step === "info" && orgType === "ca_nhan" && cccdOcrDone && (
+              <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
+                <p className="italic text-sm text-success">Đã nhận diện thông tin CCCD.</p>
+
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-base text-info">Thông tin cá nhân</h3>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5 col-span-2">
+                      <Label>Họ và tên</Label>
+                      <Input value={personal.hoTen} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5 col-span-2">
+                      <Label>Số CCCD</Label>
+                      <Input value={personal.soDinhDanh} disabled readOnly />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-4">
+                    <div className="space-y-1.5">
+                      <Label>Ngày cấp</Label>
+                      <Input type="date" value={personal.ngayCap} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Nơi cấp</Label>
+                      <Input value={personal.noiCap} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Ngày hết hạn</Label>
+                      <Input type="date" value={personal.ngayHetHan} disabled readOnly />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-4">
+                    <div className="space-y-1.5">
+                      <Label>Ngày sinh</Label>
+                      <Input type="date" value={personal.ngaySinh} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Giới tính</Label>
+                      <Input value={personal.gioiTinh === "nam" ? "Nam" : personal.gioiTinh === "nu" ? "Nữ" : "Khác"} disabled readOnly />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Quốc tịch</Label>
+                      <Input value={personal.quocTich} disabled readOnly />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label>Địa chỉ thường trú</Label>
+                    <Input value={personal.diaChi} disabled readOnly />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <Label>Số điện thoại *</Label>
+                      <Input placeholder="+84 912 345 678" value={personal.soDienThoai} onChange={(e) => setPersonal({ ...personal, soDienThoai: e.target.value })} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Email *</Label>
+                      <Input type="email" placeholder="name@example.com" value={personal.email} onChange={(e) => setPersonal({ ...personal, email: e.target.value })} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Đơn vị công tác *</Label>
+                      <Input placeholder="Công ty / Tổ chức" value={personal.donViCongTac} onChange={(e) => setPersonal({ ...personal, donViCongTac: e.target.value })} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Chức vụ *</Label>
+                      <Input placeholder="Chuyên viên" value={personal.chucVu} onChange={(e) => setPersonal({ ...personal, chucVu: e.target.value })} />
+                    </div>
                   </div>
                 </div>
 
                 <Separator />
 
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-base text-info">Mục đích & kế hoạch khai thác</h3>
+                  <h3 className="font-semibold text-base text-info">Thông tin tham gia sàn</h3>
+
+                  <div className="space-y-2">
+                    <Label>Dịch vụ quan tâm *</Label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {services.map((s) => (
+                        <label key={s} className="flex items-center gap-2 cursor-pointer">
+                          <Checkbox
+                            checked={personal.dichVuQuanTam.includes(s)}
+                            onCheckedChange={(c) => setPersonal({
+                              ...personal,
+                              dichVuQuanTam: c ? [...personal.dichVuQuanTam, s] : personal.dichVuQuanTam.filter((x) => x !== s),
+                            })}
+                          />
+                          <span className="text-sm text-foreground">{s}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
                   <div className="space-y-1.5">
                     <Label>Mục đích khai thác dữ liệu *</Label>
                     <Textarea maxLength={500} rows={3} placeholder="Mô tả mục đích khai thác (tối đa 500 ký tự)" />
@@ -514,6 +561,7 @@ const Register = () => {
                 </Button>
               </div>
             )}
+
 
             {step === "info" && orgType === "doanh_nghiep" && (
               <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
