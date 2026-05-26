@@ -272,7 +272,7 @@ const Register = () => {
                 <div className="grid grid-cols-3 gap-4 pt-2">
                   {[
                     { value: "ben_mua" as Role, icon: ShoppingCart, title: "Tổ chức/Cá nhân khai thác", desc: "Tổ chức, cá nhân mua, sử dụng dữ liệu, sản phẩm, dịch vụ" },
-                    { value: "ben_ban" as Role, icon: Store, title: "Tổ chức/Cá nhân cung cấp", desc: "Tổ chức, cá nhân kinh doanh cung cấp dữ liệu, sản phẩm, dịch vụ" },
+                    { value: "ben_ban" as Role, icon: Store, title: "Tổ chức cung cấp", desc: "Tổ chức, cá nhân kinh doanh cung cấp dữ liệu, sản phẩm, dịch vụ" },
                     { value: "to_chuc_dinh_gia" as Role, icon: Scale, title: "Tổ chức định giá", desc: "Tổ chức thực hiện hoạt động định giá dữ liệu" },
                   ].map((opt) => (
                     <button
