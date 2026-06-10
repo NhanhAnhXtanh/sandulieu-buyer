@@ -337,8 +337,11 @@ const ReviewsSection = ({ item }: { item: MarketSandbox }) => {
 
 /* ===================== MARKETPLACE DETAIL PAGE ===================== */
 
+const grantedIds = new Set(["MKT-SBX-001", "MKT-SBX-003", "MKT-SBX-010"]);
+
 const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
   const navigate = useNavigate();
+  const isGranted = grantedIds.has(item.id);
 
   const apiSchemaSample = `{
   "request_id": "req_abc123",
