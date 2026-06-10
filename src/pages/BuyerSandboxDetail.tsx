@@ -261,37 +261,37 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
       <div className="p-6 max-w-5xl space-y-8">
         {/* Section 1 — Thông tin chung */}
         <section>
-          <SectionTitle>Thông tin chung</SectionTitle>
-          <div className="divide-y divide-border">
-            <KV label="Mã sandbox" value={item.id} />
-            <KV label="Tên sandbox" value={item.name} />
-            <KV label="Tên tiếng Anh" value={item.nameEn} />
-            <KV label="Phiên bản" value={item.version} />
-            <KV label="Lĩnh vực chính" value={item.field} />
-            <KV label="Danh mục con" value={item.subField} />
-            <KV label="Nhà cung cấp" value={item.provider} />
-            <KV label="Ngày cập nhật" value={item.updatedAt} />
-            <KV label="Mô tả" value={item.shortDesc} />
-            <KV label="Tổng quan" value={item.overview} />
-            <KV label="Nội dung phục vụ" value={item.servesFor} />
-            <KV label="Tag & từ khoá" value={
-              <div className="flex flex-wrap gap-1.5">
-                {item.tags.map((t) => (
-                  <span key={t} className="inline-flex items-center h-6 px-2 rounded-full bg-muted text-xs text-foreground">{t}</span>
-                ))}
+          <p className="font-semibold text-base mb-3 flex items-center gap-2">
+            <FileText className="w-4 h-4 text-[hsl(var(--info))]" /> 1. Thông tin chung
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <Field label="Mã sandbox" value={item.id} />
+            <Field label="Tên sandbox" value={item.name} />
+            <Field label="Tên tiếng Anh" value={item.nameEn} />
+            <Field label="Phiên bản" value={item.version} />
+            <Field label="Lĩnh vực chính" value={item.field} />
+            <Field label="Danh mục con" value={item.subField} />
+            <Field label="Nhà cung cấp" value={item.provider} />
+            <Field label="Ngày cập nhật" value={item.updatedAt} />
+            <Field full label="Mô tả (card catalog)" value={item.shortDesc} />
+            <Field full label="Tổng quan" value={item.overview} />
+            <Field full label="Nội dung sandbox phục vụ" value={item.servesFor} />
+            <Field full label="Tag & từ khoá" value={
+              <div className="flex flex-wrap gap-1">
+                {item.tags.map((t) => <Badge key={t} variant="secondary">{t}</Badge>)}
               </div>
             } />
-            <KV label="Ảnh minh hoạ" value={
-              <div className="flex flex-wrap gap-2">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="w-28 h-20 rounded-md bg-muted flex items-center justify-center text-muted-foreground">
-                    <ImageIcon className="w-6 h-6" />
-                  </div>
+            <Field full label="Ảnh minh hoạ" value={
+              <ul className="list-disc pl-5 space-y-0.5 font-normal">
+                {["sandbox-overview.png", "schema-diagram.png", "sample-response.png"].map((n) => (
+                  <li key={n}>{n}</li>
                 ))}
-              </div>
+              </ul>
             } />
           </div>
         </section>
+
+
 
         {/* Section 2 — Thông tin khai thác */}
         <section>
