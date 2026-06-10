@@ -370,21 +370,21 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
     <main className="flex-1 overflow-auto">
       {/* Sticky Header */}
       <div className="sticky top-4 z-20 px-6 pt-4">
-        <div className="max-w-5xl bg-[#7f1d1d] text-white rounded-xl p-6 shadow-lg border border-[#5c1212]">
+        <div className="max-w-5xl bg-card rounded-xl p-6 shadow-lg border-2 border-[#991b1b]">
           <button
             onClick={() => navigate("/buyer/sandbox")}
-            className="flex items-center gap-1 text-sm text-white/80 hover:text-white mb-3 transition-colors"
+            className="flex items-center gap-1 text-sm text-[#991b1b]/70 hover:text-[#991b1b] mb-3 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> Quay lại Danh sách sandbox
           </button>
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div className="flex items-start gap-4 min-w-0">
-              <div className="shrink-0 w-14 h-14 rounded-lg bg-white text-[#7f1d1d] flex items-center justify-center font-bold text-sm">
+              <div className="shrink-0 w-14 h-14 rounded-lg bg-[#991b1b] text-white flex items-center justify-center font-bold text-sm">
                 {item.providerAbbr}
               </div>
               <div className="min-w-0">
-                <h1 className="text-xl md:text-2xl font-bold text-white leading-tight">{item.name}</h1>
-                <div className="flex items-center gap-1.5 mt-1 text-sm text-white/80">
+                <h1 className="text-xl md:text-2xl font-bold text-[#991b1b] leading-tight">{item.name}</h1>
+                <div className="flex items-center gap-1.5 mt-1 text-sm text-[#991b1b]/70">
                   <Building2 className="w-4 h-4" />
                   <span className="truncate">{item.provider}</span>
                 </div>
@@ -393,7 +393,7 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
             {isGranted ? (
               <Button
                 size="lg"
-                className="gap-2 bg-white text-[#7f1d1d] hover:bg-white/90"
+                className="gap-2 bg-[#991b1b] text-white hover:bg-[#991b1b]/90"
                 onClick={() => toast.success("Đang mở sandbox...")}
               >
                 <Play className="w-4 h-4" /> Mở sandbox
@@ -401,7 +401,7 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
             ) : (
               <Button
                 size="lg"
-                className="gap-2 bg-white text-[#7f1d1d] hover:bg-white/90"
+                className="gap-2 bg-[#991b1b] text-white hover:bg-[#991b1b]/90"
                 onClick={() => navigate("/buyer/sandbox/registration")}
               >
                 <Play className="w-4 h-4" /> Đăng ký dùng thử
@@ -410,19 +410,19 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
           </div>
 
           {/* Quick meta strip */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-sm text-white/90">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-sm text-[#991b1b]/80">
             <span className="inline-flex items-center gap-1">
               <Star className="w-4 h-4 fill-[hsl(var(--warning))] text-[hsl(var(--warning))]" />
-              <span className="font-semibold text-white">{item.rating.toFixed(1)}</span>
-              <span className="text-white/80">({item.reviews} đánh giá)</span>
+              <span className="font-semibold text-[#991b1b]">{item.rating.toFixed(1)}</span>
+              <span className="text-[#991b1b]/60">({item.reviews} đánh giá)</span>
             </span>
-            <span className="text-white/60">·</span>
+            <span className="text-[#991b1b]/40">·</span>
             {methodPill(item.method)}
-            <span className="text-white/60">·</span>
-            <span className="text-white/80">Hạn mức: <span className="font-medium text-white">{item.quota}</span></span>
-            <span className="text-white/60">·</span>
-            <span className="text-white/80">Tổng số phiên: <span className="font-medium text-white">{item.totalSessions.toLocaleString()}</span></span>
-            <Badge className="bg-white/15 text-white border-white/30 hover:bg-white/15">Miễn phí</Badge>
+            <span className="text-[#991b1b]/40">·</span>
+            <span className="text-[#991b1b]/70">Hạn mức: <span className="font-medium text-[#991b1b]">{item.quota}</span></span>
+            <span className="text-[#991b1b]/40">·</span>
+            <span className="text-[#991b1b]/70">Tổng số phiên: <span className="font-medium text-[#991b1b]">{item.totalSessions.toLocaleString()}</span></span>
+            <Badge className="bg-[#991b1b]/10 text-[#991b1b] border-[#991b1b]/30 hover:bg-[#991b1b]/10">Miễn phí</Badge>
           </div>
         </div>
       </div>
