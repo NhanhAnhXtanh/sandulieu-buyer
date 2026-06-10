@@ -405,6 +405,10 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
           </div>
         </section>
 
+        {/* Section 5 — Đánh giá từ người dùng */}
+        <ReviewsSection item={item} />
+
+
         {/* Bottom CTA */}
         <div className="flex justify-end pt-2">
           <Button size="lg" className="gap-2" onClick={() => navigate("/buyer/sandbox/registration")}>
