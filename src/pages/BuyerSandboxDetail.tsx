@@ -369,8 +369,8 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
   return (
     <main className="flex-1 overflow-auto">
       {/* Sticky Header */}
-      <div className="sticky top-0 z-20 bg-[#b91c1c] text-white border-b border-[#7f1d1d]">
-        <div className="p-6">
+      <div className="sticky top-4 z-20 px-6 pt-4">
+        <div className="max-w-5xl bg-[#7f1d1d] text-white rounded-xl p-6 shadow-lg border border-[#5c1212]">
           <button
             onClick={() => navigate("/buyer/sandbox")}
             className="flex items-center gap-1 text-sm text-white/80 hover:text-white mb-3 transition-colors"
@@ -379,7 +379,7 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
           </button>
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div className="flex items-start gap-4 min-w-0">
-              <div className="shrink-0 w-14 h-14 rounded-lg bg-white text-[#b91c1c] flex items-center justify-center font-bold text-sm">
+              <div className="shrink-0 w-14 h-14 rounded-lg bg-white text-[#7f1d1d] flex items-center justify-center font-bold text-sm">
                 {item.providerAbbr}
               </div>
               <div className="min-w-0">
@@ -393,7 +393,7 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
             {isGranted ? (
               <Button
                 size="lg"
-                className="gap-2 bg-white text-[#b91c1c] hover:bg-white/90"
+                className="gap-2 bg-white text-[#7f1d1d] hover:bg-white/90"
                 onClick={() => toast.success("Đang mở sandbox...")}
               >
                 <Play className="w-4 h-4" /> Mở sandbox
@@ -401,7 +401,7 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
             ) : (
               <Button
                 size="lg"
-                className="gap-2 bg-white text-[#b91c1c] hover:bg-white/90"
+                className="gap-2 bg-white text-[#7f1d1d] hover:bg-white/90"
                 onClick={() => navigate("/buyer/sandbox/registration")}
               >
                 <Play className="w-4 h-4" /> Đăng ký dùng thử
