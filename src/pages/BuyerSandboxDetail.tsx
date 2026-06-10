@@ -51,7 +51,7 @@ const marketItems: Record<string, MarketSandbox> = {
     overview: "Sandbox mô phỏng dịch vụ xác minh danh tính dựa trên CCCD và VNeID, gồm 10.000 bản ghi ẩn danh phục vụ kiểm thử tích hợp end-to-end mà không ảnh hưởng dữ liệu thật.",
     servesFor: "Phù hợp cho fintech, ví điện tử, ngân hàng số, sàn TMĐT cần kiểm thử luồng KYC trước khi tích hợp chính thức.",
     tags: ["KYC", "CCCD", "VNeID", "Định danh", "eKYC", "Xác thực"],
-    rating: 4.8, reviews: 124, totalSessions: 2840, quota: "1.000 request/ngày",
+    rating: 4.8, reviews: 124, totalSessions: 2840, quota: "10.000 request",
   },
   "MKT-SBX-002": {
     id: "MKT-SBX-002", name: "Sandbox Tài chính - Giao dịch thẻ tín dụng", nameEn: "Credit Card Transactions Sandbox",
@@ -71,7 +71,7 @@ const marketItems: Record<string, MarketSandbox> = {
     overview: "Dữ liệu khám chữa bệnh ẩn danh từ hệ thống HIS, phù hợp cho nghiên cứu dịch tễ và tối ưu vận hành bệnh viện.",
     servesFor: "Phù hợp cho viện nghiên cứu, bệnh viện, startup HealthTech.",
     tags: ["EHR", "HIS", "Dịch tễ", "Bệnh án", "Y tế công cộng"],
-    rating: 4.5, reviews: 56, totalSessions: 940, quota: "500 query/ngày",
+    rating: 4.5, reviews: 56, totalSessions: 940, quota: "5.000 query",
   },
   "MKT-SBX-004": {
     id: "MKT-SBX-004", name: "Sandbox Giao thông - Mật độ lưu thông Hà Nội", nameEn: "Hanoi Traffic Density Sandbox",
@@ -81,7 +81,7 @@ const marketItems: Record<string, MarketSandbox> = {
     overview: "Dữ liệu mật độ và tốc độ lưu thông tổng hợp từ hệ thống camera, hỗ trợ phân tích ùn tắc và quy hoạch tuyến.",
     servesFor: "Phù hợp cho ứng dụng dẫn đường, smart city, quy hoạch đô thị.",
     tags: ["Traffic", "Camera", "Smart City", "Hà Nội"],
-    rating: 4.7, reviews: 92, totalSessions: 2150, quota: "10.000 request/ngày",
+    rating: 4.7, reviews: 92, totalSessions: 2150, quota: "100.000 request",
   },
   "MKT-SBX-005": {
     id: "MKT-SBX-005", name: "Sandbox Thuế - Tra cứu mã số thuế doanh nghiệp", nameEn: "Enterprise Tax Lookup Sandbox",
@@ -91,7 +91,7 @@ const marketItems: Record<string, MarketSandbox> = {
     overview: "Endpoint mô phỏng tra cứu MST, trạng thái hoạt động, ngành nghề kinh doanh dùng cho tích hợp e-Invoice.",
     servesFor: "Phù hợp cho phần mềm kế toán, hoá đơn điện tử, cổng B2B.",
     tags: ["MST", "e-Invoice", "Doanh nghiệp", "Tra cứu"],
-    rating: 4.3, reviews: 41, totalSessions: 510, quota: "500 request/ngày",
+    rating: 4.3, reviews: 41, totalSessions: 510, quota: "5.000 request",
   },
   "MKT-SBX-006": {
     id: "MKT-SBX-006", name: "Sandbox BHXH - Lịch sử đóng bảo hiểm xã hội", nameEn: "Social Insurance History Sandbox",
@@ -101,7 +101,7 @@ const marketItems: Record<string, MarketSandbox> = {
     overview: "Dữ liệu lịch sử đóng BHXH theo tháng, hỗ trợ phát triển ứng dụng tra cứu quá trình và tính lương hưu.",
     servesFor: "Phù hợp cho HR tech, ứng dụng tra cứu BHXH, fintech hưu trí.",
     tags: ["BHXH", "Lương hưu", "An sinh", "HR Tech"],
-    rating: 4.4, reviews: 63, totalSessions: 780, quota: "3.000 query/ngày",
+    rating: 4.4, reviews: 63, totalSessions: 780, quota: "30.000 query",
   },
 };
 
@@ -310,8 +310,7 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
         <section>
           <SectionTitle>Thông tin khai thác</SectionTitle>
 
-          {/* Hidden-fields notice */}
-          <div className="mb-3 flex items-start gap-2 p-3 rounded-md bg-[hsl(var(--info))]/10 text-sm">
+          <div className="mb-2 flex items-start gap-2 p-2 rounded-md bg-[hsl(var(--info))]/10 text-sm">
             <Info className="w-4 h-4 text-[hsl(var(--info))] mt-0.5 shrink-0" />
             <p className="text-foreground/80">
               Các thông tin kết nối nhạy cảm (Base URL, connection string, API Key, link tải dữ liệu thật) chỉ được
@@ -319,56 +318,54 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
             </p>
           </div>
 
-          <div className="divide-y divide-border">
-            {item.method === "API" && (
-              <>
-                <KV label="Định dạng" value="API" />
-                <KV label="Hình thức" value="Call request" />
-                <KV label="Kiểu API" value="REST" />
-                <KV label="Cơ chế xác thực" value="API Key" />
-                <KV label="Định dạng response" value="JSON" />
-                <KV label="Base URL" value={<HiddenBadge />} />
-                <KV label="API Key" value={<HiddenBadge />} />
-                <KV label="Tài liệu API" value={
-                  <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải tài liệu API")}>
-                    <FileDown className="w-3.5 h-3.5" /> api-documentation-v1.4.pdf
-                  </Button>
-                } />
-                <KV label="Schema response mẫu" value={
-                  <pre className="p-3 rounded-md bg-muted text-xs font-mono text-foreground overflow-x-auto whitespace-pre">
+          {item.method === "API" && (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <Field label="Định dạng" value="API" />
+              <Field label="Hình thức" value="Call request" />
+              <Field label="Kiểu API" value="REST" />
+              <Field label="Cơ chế xác thực" value="API Key" />
+              <Field label="Định dạng response" value="JSON" />
+              <Field label="Base URL" value={<HiddenBadge />} />
+              <Field label="API Key" value={<HiddenBadge />} />
+              <Field label="Tài liệu API" value={
+                <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải tài liệu API")}>
+                  <FileDown className="w-3.5 h-3.5" /> api-documentation-v1.4.pdf
+                </Button>
+              } />
+              <Field full label="Schema response mẫu" value={
+                <pre className="p-3 rounded-md bg-muted text-xs font-mono text-foreground overflow-x-auto whitespace-pre">
 {apiSchemaSample}
-                  </pre>
-                } />
-              </>
-            )}
+                </pre>
+              } />
+            </div>
+          )}
 
-            {item.method === "File" && (
-              <>
-                <KV label="Định dạng" value="File" />
-                <KV label="Hình thức" value="Preview / Xem trước" />
-                <KV label="Link tải dữ liệu thật" value={<HiddenBadge />} />
-                <KV label="Data Dictionary" value={
-                  <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải Data Dictionary")}>
-                    <FileDown className="w-3.5 h-3.5" /> data-dictionary.xlsx
-                  </Button>
-                } />
-              </>
-            )}
+          {item.method === "File" && (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <Field label="Định dạng" value="File" />
+              <Field label="Hình thức" value="Preview / Xem trước" />
+              <Field label="Link tải dữ liệu thật" value={<HiddenBadge />} />
+              <Field label="Data Dictionary" value={
+                <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải Data Dictionary")}>
+                  <FileDown className="w-3.5 h-3.5" /> data-dictionary.xlsx
+                </Button>
+              } />
+            </div>
+          )}
 
-            {item.method === "DB" && (
-              <>
-                <KV label="Định dạng" value="Database" />
-                <KV label="Hình thức" value="Query" />
-                <KV label="Connection string" value={<HiddenBadge />} />
-                <KV label="Database demo" value={<HiddenBadge />} />
-                <KV label="Data Dictionary" value={
-                  <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải Data Dictionary")}>
-                    <FileDown className="w-3.5 h-3.5" /> data-dictionary.xlsx
-                  </Button>
-                } />
-              </>
-            )}
-          </div>
+          {item.method === "DB" && (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <Field label="Định dạng" value="Database" />
+              <Field label="Hình thức" value="Query" />
+              <Field label="Connection string" value={<HiddenBadge />} />
+              <Field label="Database demo" value={<HiddenBadge />} />
+              <Field label="Data Dictionary" value={
+                <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải Data Dictionary")}>
+                  <FileDown className="w-3.5 h-3.5" /> data-dictionary.xlsx
+                </Button>
+              } />
+            </div>
+          )}
         </section>
 
         {/* Section 3 — Chính sách khai thác */}
