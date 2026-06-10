@@ -104,6 +104,7 @@ const App = () => (
           <Route path="/buyer/api-keys/:id" element={<BuyerApiKeyDetail />} />
           <Route path="/buyer/api-keys/:id/edit" element={<BuyerApiKeyEdit />} />
           <Route path="/buyer/sandbox" element={<BuyerSandbox />} />
+          <Route path="/buyer/sandbox/my" element={<BuyerSandboxMy />} />
           <Route path="/buyer/sandbox/registration" element={<BuyerSandboxRegistration />} />
           <Route path="/buyer/sandbox/:id" element={<BuyerSandboxDetail />} />
           <Route path="/buyer/cart" element={<BuyerCart />} />
