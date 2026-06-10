@@ -594,17 +594,16 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
 
 
 
-        {/* Bottom CTA */}
-        <div className="flex justify-end pt-2">
-          {isGranted ? (
-            <Button size="lg" className="gap-2" onClick={() => toast.success("Đang mở sandbox...")}>
-              <Play className="w-4 h-4" /> Mở sandbox
-            </Button>
-          ) : (
-            <Button size="lg" className="gap-2" onClick={() => navigate("/buyer/sandbox/registration")}>
-              <ShieldCheck className="w-4 h-4" /> Đăng ký dùng thử
-            </Button>
-          )}
+        {/* Scroll to top */}
+        <div className="flex justify-center pt-4">
+          <Button
+            variant="outline"
+            size="lg"
+            className="gap-2"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
+            <ArrowUp className="w-4 h-4" /> Quay lên đầu trang
+          </Button>
         </div>
       </div>
     </main>
