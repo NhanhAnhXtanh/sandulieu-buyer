@@ -507,7 +507,6 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <Field label="Định dạng" value="File" />
                 <Field label="Hình thức" value="Preview / Xem trước" />
-                <Field label="Link tải dữ liệu thật" value={<HiddenBadge />} />
                 <Field label="Data Dictionary" value={
                   <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải Data Dictionary")}>
                     <FileDown className="w-3.5 h-3.5" /> data-dictionary.xlsx
