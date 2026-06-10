@@ -46,6 +46,7 @@ const sidebarSections: SidebarSection[] = [
         icon: Box, label: "Sandbox", path: "/buyer/sandbox",
         children: [
           { label: "Danh sách sandbox", path: "/buyer/sandbox" },
+          { label: "Sandbox của tôi", path: "/buyer/sandbox/my" },
           { label: "Đăng ký sử dụng", path: "/buyer/sandbox/registration" },
         ],
       },

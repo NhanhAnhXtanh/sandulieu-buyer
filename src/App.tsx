@@ -22,6 +22,7 @@ import BuyerApiKeyCreate from "./pages/BuyerApiKeyCreate.tsx";
 import BuyerApiKeyDetail from "./pages/BuyerApiKeyDetail.tsx";
 import BuyerApiKeyEdit from "./pages/BuyerApiKeyEdit.tsx";
 import BuyerSandbox from "./pages/BuyerSandbox.tsx";
+import BuyerSandboxMy from "./pages/BuyerSandboxMy.tsx";
 import BuyerSandboxDetail from "./pages/BuyerSandboxDetail.tsx";
 import BuyerSandboxRegistration from "./pages/BuyerSandboxRegistration.tsx";
 import BuyerCart from "./pages/BuyerCart.tsx";
@@ -103,6 +104,7 @@ const App = () => (
           <Route path="/buyer/api-keys/:id" element={<BuyerApiKeyDetail />} />
           <Route path="/buyer/api-keys/:id/edit" element={<BuyerApiKeyEdit />} />
           <Route path="/buyer/sandbox" element={<BuyerSandbox />} />
+          <Route path="/buyer/sandbox/my" element={<BuyerSandboxMy />} />
           <Route path="/buyer/sandbox/registration" element={<BuyerSandboxRegistration />} />
           <Route path="/buyer/sandbox/:id" element={<BuyerSandboxDetail />} />
           <Route path="/buyer/cart" element={<BuyerCart />} />
