@@ -5,7 +5,8 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  ArrowLeft, Clock, Play, Save, Download, Database, CheckCircle2, XCircle, Info, Lock, FileText,
+  ArrowLeft, Clock, Play, Save, Download, Database, CheckCircle2, XCircle, FileText,
+  Lock, Star, Building2, Image as ImageIcon, ShieldCheck, FileDown, Info, Check,
 } from "lucide-react";
 import { useState } from "react";
 import {
@@ -15,6 +16,98 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
+
+/* ===================== MARKETPLACE SANDBOX DETAIL ===================== */
+
+type Method = "API" | "File" | "DB";
+
+interface MarketSandbox {
+  id: string;
+  name: string;
+  nameEn: string;
+  version: string;
+  provider: string;
+  providerAbbr: string;
+  field: string;
+  subField: string;
+  method: Method;
+  updatedAt: string;
+  shortDesc: string;
+  overview: string;
+  servesFor: string;
+  tags: string[];
+  rating: number;
+  reviews: number;
+  totalSessions: number;
+  quota: string;
+}
+
+const marketItems: Record<string, MarketSandbox> = {
+  "MKT-SBX-001": {
+    id: "MKT-SBX-001", name: "Sandbox KYC - Xác minh danh tính công dân", nameEn: "Citizen Identity Verification Sandbox",
+    version: "v1.4.2", provider: "Trung tâm Dữ liệu Dân cư - Bộ Công an", providerAbbr: "C06",
+    field: "Dân cư", subField: "Định danh & xác thực", method: "API", updatedAt: "08/04/2026",
+    shortDesc: "Bộ dữ liệu mẫu ẩn danh cho luồng xác minh CCCD/VNeID",
+    overview: "Sandbox mô phỏng dịch vụ xác minh danh tính dựa trên CCCD và VNeID, gồm 10.000 bản ghi ẩn danh phục vụ kiểm thử tích hợp end-to-end mà không ảnh hưởng dữ liệu thật.",
+    servesFor: "Phù hợp cho fintech, ví điện tử, ngân hàng số, sàn TMĐT cần kiểm thử luồng KYC trước khi tích hợp chính thức.",
+    tags: ["KYC", "CCCD", "VNeID", "Định danh", "eKYC", "Xác thực"],
+    rating: 4.8, reviews: 124, totalSessions: 2840, quota: "1.000 request/ngày",
+  },
+  "MKT-SBX-002": {
+    id: "MKT-SBX-002", name: "Sandbox Tài chính - Giao dịch thẻ tín dụng", nameEn: "Credit Card Transactions Sandbox",
+    version: "v2.0.1", provider: "CTCP Dữ liệu Tài chính Việt", providerAbbr: "VFD",
+    field: "Tài chính", subField: "Giao dịch & rủi ro", method: "File", updatedAt: "02/04/2026",
+    shortDesc: "50.000 giao dịch thẻ ẩn danh cho mô hình rủi ro",
+    overview: "Dataset chuẩn hoá phục vụ huấn luyện mô hình phát hiện gian lận, scoring tín dụng; đã loại bỏ toàn bộ thông tin định danh cá nhân.",
+    servesFor: "Phù hợp cho đội ngũ data science xây dựng mô hình fraud detection và credit risk scoring.",
+    tags: ["Fraud", "Credit Score", "Transactions", "Risk", "ML"],
+    rating: 4.6, reviews: 87, totalSessions: 1620, quota: "30 ngày preview",
+  },
+  "MKT-SBX-003": {
+    id: "MKT-SBX-003", name: "Sandbox Y tế - Hồ sơ bệnh án điện tử", nameEn: "Electronic Health Records Sandbox",
+    version: "v1.2.0", provider: "Cục CNTT - Bộ Y tế", providerAbbr: "MOH",
+    field: "Y tế", subField: "Hồ sơ bệnh án", method: "DB", updatedAt: "20/03/2026",
+    shortDesc: "25.000 hồ sơ bệnh án ẩn danh phục vụ phân tích y tế",
+    overview: "Dữ liệu khám chữa bệnh ẩn danh từ hệ thống HIS, phù hợp cho nghiên cứu dịch tễ và tối ưu vận hành bệnh viện.",
+    servesFor: "Phù hợp cho viện nghiên cứu, bệnh viện, startup HealthTech.",
+    tags: ["EHR", "HIS", "Dịch tễ", "Bệnh án", "Y tế công cộng"],
+    rating: 4.5, reviews: 56, totalSessions: 940, quota: "500 query/ngày",
+  },
+  "MKT-SBX-004": {
+    id: "MKT-SBX-004", name: "Sandbox Giao thông - Mật độ lưu thông Hà Nội", nameEn: "Hanoi Traffic Density Sandbox",
+    version: "v3.1.0", provider: "Sở GTVT Hà Nội", providerAbbr: "GTVT",
+    field: "Giao thông", subField: "Mật độ & camera", method: "API", updatedAt: "05/04/2026",
+    shortDesc: "100.000 bản ghi camera giao thông ẩn danh",
+    overview: "Dữ liệu mật độ và tốc độ lưu thông tổng hợp từ hệ thống camera, hỗ trợ phân tích ùn tắc và quy hoạch tuyến.",
+    servesFor: "Phù hợp cho ứng dụng dẫn đường, smart city, quy hoạch đô thị.",
+    tags: ["Traffic", "Camera", "Smart City", "Hà Nội"],
+    rating: 4.7, reviews: 92, totalSessions: 2150, quota: "10.000 request/ngày",
+  },
+  "MKT-SBX-005": {
+    id: "MKT-SBX-005", name: "Sandbox Thuế - Tra cứu mã số thuế doanh nghiệp", nameEn: "Enterprise Tax Lookup Sandbox",
+    version: "v1.0.5", provider: "Tổng cục Thuế", providerAbbr: "GDT",
+    field: "Tài chính", subField: "Thuế doanh nghiệp", method: "API", updatedAt: "28/03/2026",
+    shortDesc: "API tra cứu MST với dữ liệu mẫu 5.000 doanh nghiệp",
+    overview: "Endpoint mô phỏng tra cứu MST, trạng thái hoạt động, ngành nghề kinh doanh dùng cho tích hợp e-Invoice.",
+    servesFor: "Phù hợp cho phần mềm kế toán, hoá đơn điện tử, cổng B2B.",
+    tags: ["MST", "e-Invoice", "Doanh nghiệp", "Tra cứu"],
+    rating: 4.3, reviews: 41, totalSessions: 510, quota: "500 request/ngày",
+  },
+  "MKT-SBX-006": {
+    id: "MKT-SBX-006", name: "Sandbox BHXH - Lịch sử đóng bảo hiểm xã hội", nameEn: "Social Insurance History Sandbox",
+    version: "v1.3.1", provider: "BHXH Việt Nam", providerAbbr: "BHXH",
+    field: "An sinh xã hội", subField: "Bảo hiểm xã hội", method: "DB", updatedAt: "28/02/2026",
+    shortDesc: "30.000 bản ghi đóng BHXH ẩn danh cho kiểm thử tích hợp",
+    overview: "Dữ liệu lịch sử đóng BHXH theo tháng, hỗ trợ phát triển ứng dụng tra cứu quá trình và tính lương hưu.",
+    servesFor: "Phù hợp cho HR tech, ứng dụng tra cứu BHXH, fintech hưu trí.",
+    tags: ["BHXH", "Lương hưu", "An sinh", "HR Tech"],
+    rating: 4.4, reviews: 63, totalSessions: 780, quota: "3.000 query/ngày",
+  },
+};
+
+const isMarketId = (id?: string) => !!id && id.startsWith("MKT-SBX");
+
+/* ===================== EXISTING SESSION CONSTANTS ===================== */
 
 const sampleQuery = `-- Phân tích phân bổ điểm tín dụng SME theo ngành nghề
 SELECT
@@ -49,31 +142,273 @@ const queryHistory = [
 ];
 
 const schemaData = [
-  {
-    table: "dv_tckt_001.credit_scores",
-    fields: [
-      { name: "mst", type: "chuỗi (ID chủ)" },
-      { name: "credit_score_number", type: "" },
-      { name: "risk_grade", type: "enum" },
-      { name: "score_date", type: "date" },
-      { name: "industry_code", type: "string" },
-    ],
-  },
-  {
-    table: "dv_dn_042.companies",
-    fields: [
-      { name: "mst", type: "chuỗi (ID chủ)" },
-      { name: "company_name", type: "string (PII)" },
-      { name: "industry_code", type: "string" },
-      { name: "industry_name", type: "string" },
-      { name: "revenue_tier", type: "enum" },
-      { name: "founded_year", type: "int" },
-    ],
-  },
+  { table: "dv_tckt_001.credit_scores", fields: [
+    { name: "mst", type: "chuỗi (ID chủ)" }, { name: "credit_score_number", type: "" },
+    { name: "risk_grade", type: "enum" }, { name: "score_date", type: "date" },
+    { name: "industry_code", type: "string" }] },
+  { table: "dv_dn_042.companies", fields: [
+    { name: "mst", type: "chuỗi (ID chủ)" }, { name: "company_name", type: "string (PII)" },
+    { name: "industry_code", type: "string" }, { name: "industry_name", type: "string" },
+    { name: "revenue_tier", type: "enum" }, { name: "founded_year", type: "int" }] },
 ];
 
-const BuyerSandboxDetail = () => {
-  const { id } = useParams();
+/* ===================== COMPONENTS ===================== */
+
+const KV = ({ label, value }: { label: string; value: React.ReactNode }) => (
+  <div className="py-2 grid grid-cols-12 gap-3 border-b border-border last:border-0">
+    <span className="col-span-12 sm:col-span-4 text-sm text-muted-foreground">{label}</span>
+    <span className="col-span-12 sm:col-span-8 text-sm text-foreground">{value}</span>
+  </div>
+);
+
+const SectionTitle = ({ children }: { children: React.ReactNode }) => (
+  <h3 className="text-base font-semibold text-foreground mb-2 pb-2 border-b-2 border-[hsl(var(--primary))]/20">{children}</h3>
+);
+
+const HiddenBadge = () => (
+  <Badge variant="outline" className="gap-1 bg-muted text-muted-foreground border-border font-normal">
+    <Lock className="w-3 h-3" /> Ẩn — cấp sau khi được duyệt
+  </Badge>
+);
+
+const methodPill = (m: Method) => {
+  const cls =
+    m === "API" ? "bg-[hsl(var(--info))]/10 text-[hsl(var(--info))] border-[hsl(var(--info))]/30"
+    : m === "File" ? "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] border-[hsl(var(--success))]/30"
+    : "bg-[hsl(var(--warning))]/10 text-[hsl(var(--warning))] border-[hsl(var(--warning))]/30";
+  return <span className={`inline-flex items-center h-6 px-2.5 rounded-full border text-xs font-semibold ${cls}`}>{m}</span>;
+};
+
+/* ===================== MARKETPLACE DETAIL PAGE ===================== */
+
+const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
+  const navigate = useNavigate();
+
+  const apiSchemaSample = `{
+  "request_id": "req_abc123",
+  "verified": true,
+  "match_score": 0.987,
+  "citizen": {
+    "id_hash": "********",
+    "full_name_masked": "Nguyễn V*** A",
+    "dob_year": 1990,
+    "gender": "M"
+  },
+  "issued_at": "2026-04-08T10:24:00Z"
+}`;
+
+  const securityChecklist = [
+    "Dữ liệu không rời nguồn",
+    "Laplace noise auto-injected",
+    "k-anonymity ≥ 100",
+    "Chặn SELECT *",
+    "Chỉ ghép bảng khoá đã che",
+    "Mọi query ghi NDAChain",
+    "Export cần approval",
+  ];
+
+  return (
+    <main className="flex-1 overflow-auto">
+      {/* Sticky Header */}
+      <div className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b border-border">
+        <div className="p-6">
+          <button
+            onClick={() => navigate("/buyer/sandbox")}
+            className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-3 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" /> Quay lại Danh sách sandbox
+          </button>
+          <div className="flex items-start justify-between gap-4 flex-wrap">
+            <div className="flex items-start gap-4 min-w-0">
+              <div className="shrink-0 w-14 h-14 rounded-lg bg-[hsl(var(--primary))] text-primary-foreground flex items-center justify-center font-bold text-sm">
+                {item.providerAbbr}
+              </div>
+              <div className="min-w-0">
+                <h1 className="text-xl md:text-2xl font-bold text-foreground leading-tight">{item.name}</h1>
+                <div className="flex items-center gap-1.5 mt-1 text-sm text-muted-foreground">
+                  <Building2 className="w-4 h-4" />
+                  <span className="truncate">{item.provider}</span>
+                </div>
+              </div>
+            </div>
+            <Button
+              size="lg"
+              className="gap-2"
+              onClick={() => navigate("/buyer/sandbox/registration")}
+            >
+              <Play className="w-4 h-4" /> Đăng ký dùng thử
+            </Button>
+          </div>
+
+          {/* Quick meta strip */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-sm">
+            <span className="inline-flex items-center gap-1">
+              <Star className="w-4 h-4 fill-[hsl(var(--warning))] text-[hsl(var(--warning))]" />
+              <span className="font-semibold text-foreground">{item.rating.toFixed(1)}</span>
+              <span className="text-muted-foreground">({item.reviews} đánh giá)</span>
+            </span>
+            <span className="text-muted-foreground">·</span>
+            {methodPill(item.method)}
+            <span className="text-muted-foreground">·</span>
+            <span className="text-muted-foreground">Hạn mức: <span className="font-medium text-foreground">{item.quota}</span></span>
+            <span className="text-muted-foreground">·</span>
+            <span className="text-muted-foreground">Tổng số phiên: <span className="font-medium text-foreground">{item.totalSessions.toLocaleString()}</span></span>
+            <Badge className="bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] border-[hsl(var(--success))]/30 hover:bg-[hsl(var(--success))]/10">Miễn phí</Badge>
+          </div>
+        </div>
+      </div>
+
+      <div className="p-6 max-w-5xl space-y-8">
+        {/* Section 1 — Thông tin chung */}
+        <section>
+          <SectionTitle>Thông tin chung</SectionTitle>
+          <div className="divide-y divide-border">
+            <KV label="Mã sandbox" value={item.id} />
+            <KV label="Tên sandbox" value={item.name} />
+            <KV label="Tên tiếng Anh" value={item.nameEn} />
+            <KV label="Phiên bản" value={item.version} />
+            <KV label="Lĩnh vực chính" value={item.field} />
+            <KV label="Danh mục con" value={item.subField} />
+            <KV label="Nhà cung cấp" value={item.provider} />
+            <KV label="Ngày cập nhật" value={item.updatedAt} />
+            <KV label="Mô tả" value={item.shortDesc} />
+            <KV label="Tổng quan" value={item.overview} />
+            <KV label="Nội dung phục vụ" value={item.servesFor} />
+            <KV label="Tag & từ khoá" value={
+              <div className="flex flex-wrap gap-1.5">
+                {item.tags.map((t) => (
+                  <span key={t} className="inline-flex items-center h-6 px-2 rounded-full bg-muted text-xs text-foreground">{t}</span>
+                ))}
+              </div>
+            } />
+            <KV label="Ảnh minh hoạ" value={
+              <div className="flex flex-wrap gap-2">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="w-28 h-20 rounded-md bg-muted flex items-center justify-center text-muted-foreground">
+                    <ImageIcon className="w-6 h-6" />
+                  </div>
+                ))}
+              </div>
+            } />
+          </div>
+        </section>
+
+        {/* Section 2 — Thông tin khai thác */}
+        <section>
+          <SectionTitle>Thông tin khai thác</SectionTitle>
+
+          {/* Hidden-fields notice */}
+          <div className="mb-3 flex items-start gap-2 p-3 rounded-md bg-[hsl(var(--info))]/10 text-sm">
+            <Info className="w-4 h-4 text-[hsl(var(--info))] mt-0.5 shrink-0" />
+            <p className="text-foreground/80">
+              Các thông tin kết nối nhạy cảm (Base URL, connection string, API Key, link tải dữ liệu thật) chỉ được
+              cấp riêng cho tài khoản của bạn sau khi yêu cầu đăng ký dùng thử được phê duyệt.
+            </p>
+          </div>
+
+          <div className="divide-y divide-border">
+            {item.method === "API" && (
+              <>
+                <KV label="Định dạng" value="API" />
+                <KV label="Hình thức" value="Call request" />
+                <KV label="Kiểu API" value="REST" />
+                <KV label="Cơ chế xác thực" value="API Key" />
+                <KV label="Định dạng response" value="JSON" />
+                <KV label="Base URL" value={<HiddenBadge />} />
+                <KV label="API Key" value={<HiddenBadge />} />
+                <KV label="Tài liệu API" value={
+                  <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải tài liệu API")}>
+                    <FileDown className="w-3.5 h-3.5" /> api-documentation-v1.4.pdf
+                  </Button>
+                } />
+                <KV label="Schema response mẫu" value={
+                  <pre className="p-3 rounded-md bg-muted text-xs font-mono text-foreground overflow-x-auto whitespace-pre">
+{apiSchemaSample}
+                  </pre>
+                } />
+              </>
+            )}
+
+            {item.method === "File" && (
+              <>
+                <KV label="Định dạng" value="File" />
+                <KV label="Hình thức" value="Preview / Xem trước" />
+                <KV label="Link tải dữ liệu thật" value={<HiddenBadge />} />
+                <KV label="Data Dictionary" value={
+                  <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải Data Dictionary")}>
+                    <FileDown className="w-3.5 h-3.5" /> data-dictionary.xlsx
+                  </Button>
+                } />
+              </>
+            )}
+
+            {item.method === "DB" && (
+              <>
+                <KV label="Định dạng" value="Database" />
+                <KV label="Hình thức" value="Query" />
+                <KV label="Connection string" value={<HiddenBadge />} />
+                <KV label="Database demo" value={<HiddenBadge />} />
+                <KV label="Data Dictionary" value={
+                  <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải Data Dictionary")}>
+                    <FileDown className="w-3.5 h-3.5" /> data-dictionary.xlsx
+                  </Button>
+                } />
+              </>
+            )}
+          </div>
+        </section>
+
+        {/* Section 3 — Chính sách khai thác */}
+        <section>
+          <SectionTitle>Chính sách khai thác</SectionTitle>
+          <div className="divide-y divide-border">
+            <KV label="Tổng số phiên" value={`${item.totalSessions.toLocaleString()} phiên đã sử dụng`} />
+            <KV label="Hạn mức" value={item.quota} />
+            {item.method !== "File" && (
+              <KV label="Giới hạn tốc độ" value={item.method === "API" ? "10 req/s · burst 20 req/s" : "5 query/s · tối đa 50 query/phút"} />
+            )}
+            <KV label="Chính sách hết hạn" value="Phiên dùng thử có hiệu lực 30 ngày kể từ ngày kích hoạt, tự động kết thúc khi hết hạn." />
+            <KV label="Ràng buộc an toàn" value="Truy cập chỉ dữ liệu ẩn danh; không cho phép truy vấn liên kết với dữ liệu định danh khác." />
+          </div>
+        </section>
+
+        {/* Section 4 — Điều khoản bảo mật */}
+        <section>
+          <SectionTitle>Điều khoản bảo mật</SectionTitle>
+          <div className="divide-y divide-border">
+            <KV label="Điều khoản sử dụng" value="Người dùng cam kết chỉ sử dụng sandbox cho mục đích kiểm thử, không khai thác thương mại; không tái phân phối dữ liệu mẫu." />
+            <KV label="Chính sách chia sẻ dữ liệu" value="Toàn bộ dữ liệu đã ẩn danh, không chứa PII. Cấm tái định danh, ghép nối với nguồn dữ liệu ngoài để khôi phục danh tính." />
+            <KV label="Mục đích sử dụng" value="Kiểm thử tích hợp, huấn luyện mô hình, nghiên cứu nội bộ — không phục vụ vận hành sản phẩm thực tế." />
+            <KV label="Hạn chế khai thác" value="Không export dữ liệu thô ra ngoài sandbox; không sử dụng kết quả cho ra quyết định ảnh hưởng tới cá nhân/tổ chức thật." />
+            <KV label="Checklist bảo mật" value={
+              <ul className="space-y-1.5">
+                {securityChecklist.map((c) => (
+                  <li key={c} className="flex items-start gap-2 text-sm text-foreground">
+                    <span className="mt-0.5 w-4 h-4 rounded-full bg-[hsl(var(--success))]/15 text-[hsl(var(--success))] inline-flex items-center justify-center shrink-0">
+                      <Check className="w-3 h-3" />
+                    </span>
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            } />
+          </div>
+        </section>
+
+        {/* Bottom CTA */}
+        <div className="flex justify-end pt-2">
+          <Button size="lg" className="gap-2" onClick={() => navigate("/buyer/sandbox/registration")}>
+            <ShieldCheck className="w-4 h-4" /> Đăng ký dùng thử
+          </Button>
+        </div>
+      </div>
+    </main>
+  );
+};
+
+/* ===================== SESSION DETAIL (existing) ===================== */
+
+const SessionDetail = ({ id }: { id?: string }) => {
   const navigate = useNavigate();
   const [query, setQuery] = useState(sampleQuery);
   const [showQueryRunner, setShowQueryRunner] = useState(false);
@@ -81,225 +416,210 @@ const BuyerSandboxDetail = () => {
   const [sessionStatus, setSessionStatus] = useState<"Hoạt động" | "Đã kết thúc">("Hoạt động");
 
   return (
+    <main className="flex-1 p-6 overflow-auto">
+      <button
+        onClick={() => navigate("/buyer/sandbox/my")}
+        className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4 transition-colors"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        Quay lại Sandbox của tôi
+      </button>
+
+      <Card className="p-5 bg-[hsl(var(--primary))] text-primary-foreground mb-6">
+        <div className="flex items-start justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center">
+              <Lock className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-xs opacity-80">{id}</span>
+                <Badge className={`border-0 text-xs ${sessionStatus === "Hoạt động" ? "bg-[hsl(var(--success))] text-white" : "bg-muted text-muted-foreground"}`}>
+                  {sessionStatus}
+                </Badge>
+              </div>
+              <h1 className="text-xl font-bold">Phân tích rủi ro tín dụng SME</h1>
+              <p className="text-sm opacity-70 mt-1">
+                Datasets: DV-TCKT-001 + DV-DN-042 · Hoạt động 4 giờ · 42 queries đã chạy
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="destructive" size="sm" onClick={() => setEndSessionOpen(true)} disabled={sessionStatus === "Đã kết thúc"}>
+              Kết thúc session
+            </Button>
+          </div>
+        </div>
+      </Card>
+
+      <Card className="p-5 mb-6">
+        <h3 className="font-semibold text-foreground flex items-center gap-2 mb-4">
+          <Clock className="w-4 h-4" /> Thông tin chung session
+        </h3>
+        <div className="space-y-3 text-sm">
+          <div className="flex items-center justify-between py-1 border-b border-border">
+            <span className="text-muted-foreground">Mô tả</span>
+            <span className="font-medium text-foreground">Phân tích rủi ro tín dụng SME theo ngành nghề, sử dụng dữ liệu tín dụng kết hợp thông tin doanh nghiệp</span>
+          </div>
+          {[
+            { label: "Bắt đầu", value: "14:32 · 03/04" },
+            { label: "Hết hạn", value: "14:32 · 10/04" },
+            { label: "Queries đã chạy", value: "42" },
+            { label: "Thời gian hoạt động", value: "4h 18m" },
+            { label: "Chi phí", value: "Bao gồm trong gói" },
+          ].map((item) => (
+            <div key={item.label} className="flex items-center justify-between py-1 border-b border-border last:border-0">
+              <span className="text-muted-foreground">{item.label}</span>
+              <span className="font-medium text-foreground">{item.value}</span>
+            </div>
+          ))}
+        </div>
+        {sessionStatus === "Hoạt động" && (
+          <Button className="mt-4 gap-2" onClick={() => setShowQueryRunner(true)}>
+            <Play className="w-4 h-4" /> Chạy query
+          </Button>
+        )}
+      </Card>
+
+      <Card className="p-5 mb-6">
+        <h3 className="font-semibold text-foreground flex items-center gap-2 mb-4">
+          <Database className="w-4 h-4" /> Schema
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {schemaData.map((s) => (
+            <div key={s.table}>
+              <p className="text-sm font-semibold text-[hsl(var(--info))] mb-2">{s.table}</p>
+              <div className="space-y-1">
+                {s.fields.map((f) => (
+                  <div key={f.name} className="flex items-center gap-2 text-xs">
+                    <span className="text-foreground font-mono">{f.name}</span>
+                    <span className="text-muted-foreground">{f.type}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 p-3 bg-[hsl(var(--warning))]/10 rounded-md text-xs text-[hsl(var(--warning))]">
+          Trường dữ liệu cá nhân (PII) không được truy vấn trực tiếp - Trường đã che (hash) chỉ dùng để ghép bảng.
+        </div>
+      </Card>
+
+      <Card className="p-5 mb-6">
+        <h3 className="font-semibold text-foreground mb-4">Lịch sử query</h3>
+        <div className="space-y-3">
+          {queryHistory.map((q, i) => (
+            <Card key={i} className={`p-4 flex items-start gap-3 ${q.status === "rejected" ? "border-destructive/30" : ""}`}>
+              {q.status === "success" ? (
+                <CheckCircle2 className="w-5 h-5 text-[hsl(var(--success))] mt-0.5 shrink-0" />
+              ) : (
+                <XCircle className="w-5 h-5 text-destructive mt-0.5 shrink-0" />
+              )}
+              <div className="flex-1 min-w-0">
+                <p className="text-xs text-muted-foreground">{q.time}</p>
+                <p className="font-mono text-sm text-foreground mt-0.5 truncate">{q.query}</p>
+                {q.status === "success" ? (
+                  <p className="text-xs text-muted-foreground mt-1">Budget tiêu thụ: {q.budget} · k-anon: {q.kanon}</p>
+                ) : (
+                  <p className="text-xs text-destructive mt-1">Từ chối: Vi phạm k-anonymity</p>
+                )}
+              </div>
+            </Card>
+          ))}
+        </div>
+      </Card>
+
+      <Dialog open={endSessionOpen} onOpenChange={setEndSessionOpen}>
+        <DialogContent>
+          <DialogHeader><DialogTitle>Kết thúc session sandbox</DialogTitle></DialogHeader>
+          <p className="text-sm text-muted-foreground">
+            Bạn có chắc muốn kết thúc session <strong>{id}</strong>? Sau khi kết thúc, bạn không thể chạy thêm query trong session này.
+          </p>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setEndSessionOpen(false)}>Hủy</Button>
+            <Button variant="destructive" onClick={() => {
+              setSessionStatus("Đã kết thúc");
+              setEndSessionOpen(false);
+              toast.success("Đã kết thúc session");
+            }}>
+              Xác nhận kết thúc
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={showQueryRunner} onOpenChange={setShowQueryRunner}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <FileText className="w-5 h-5" /> SQL Query Editor
+            </DialogTitle>
+          </DialogHeader>
+          <p className="text-xs text-muted-foreground">Chỉ SELECT + aggregate được phép · Output tự động thêm noise</p>
+          <div className="bg-[hsl(var(--primary))] p-4 rounded-lg">
+            <textarea value={query} onChange={(e) => setQuery(e.target.value)}
+              className="w-full min-h-[200px] bg-transparent text-primary-foreground font-mono text-sm resize-y outline-none" spellCheck={false} />
+          </div>
+          <div className="flex gap-2 justify-end">
+            <Button variant="outline" size="sm" className="gap-1"><Save className="w-4 h-4" /> Lưu</Button>
+            <Button size="sm" className="gap-1 bg-[hsl(var(--info))] hover:bg-[hsl(var(--info))]/90 text-white" onClick={() => toast.success("Query đã được thực thi thành công!")}>
+              <Play className="w-4 h-4" /> Chạy query
+            </Button>
+          </div>
+          <div className="border rounded-lg overflow-hidden mt-2">
+            <div className="flex items-center justify-between px-4 py-2 border-b bg-muted/50">
+              <span className="text-sm font-semibold text-foreground">Kết quả (với differential privacy noise)</span>
+              <Badge variant="outline" className="text-xs gap-1">
+                <CheckCircle2 className="w-3 h-3 text-[hsl(var(--success))]" /> 18 nhóm sau k-anon
+              </Badge>
+            </div>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Ngành</TableHead>
+                  <TableHead className="text-right">Số DN</TableHead>
+                  <TableHead className="text-right">Điểm TB</TableHead>
+                  <TableHead className="text-right">Stddev</TableHead>
+                  <TableHead className="text-right">Median</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {resultData.map((row) => (
+                  <TableRow key={row.industry}>
+                    <TableCell className="font-medium">{row.industry}</TableCell>
+                    <TableCell className="text-right">{row.count.toLocaleString()}</TableCell>
+                    <TableCell className="text-right text-[hsl(var(--warning))] font-semibold">{row.avgScore}</TableCell>
+                    <TableCell className="text-right text-muted-foreground">{row.stddev}</TableCell>
+                    <TableCell className="text-right font-semibold">{row.median}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            <div className="px-4 py-2 border-t text-xs text-muted-foreground flex items-center justify-between">
+              <span>18 nhóm · 842ms · Budget còn lại: 0.32</span>
+              <Button variant="ghost" size="sm" className="gap-1 text-xs">
+                <Download className="w-3 h-3" /> Export CSV
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </main>
+  );
+};
+
+/* ===================== ROUTE WRAPPER ===================== */
+
+const BuyerSandboxDetail = () => {
+  const { id } = useParams();
+  const market = isMarketId(id) ? marketItems[id!] ?? marketItems["MKT-SBX-001"] : null;
+
+  return (
     <div className="min-h-screen flex bg-background">
       <BuyerSidebar />
       <div className="flex-1 flex flex-col min-w-0">
         <BuyerHeader />
-        <main className="flex-1 p-6 overflow-auto">
-          <button
-            onClick={() => navigate("/buyer/sandbox")}
-            className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Quay lại Sandbox
-          </button>
-
-          {/* Session Header */}
-          <Card className="p-5 bg-[hsl(var(--primary))] text-primary-foreground mb-6">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center">
-                  <Lock className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs opacity-80">{id}</span>
-                    <Badge className={`border-0 text-xs ${sessionStatus === "Hoạt động" ? "bg-[hsl(var(--success))] text-white" : "bg-muted text-muted-foreground"}`}>
-                      {sessionStatus}
-                    </Badge>
-                  </div>
-                  <h1 className="text-xl font-bold">Phân tích rủi ro tín dụng SME</h1>
-                  <p className="text-sm opacity-70 mt-1">
-                    Datasets: DV-TCKT-001 + DV-DN-042 · Hoạt động 4 giờ · 42 queries đã chạy
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <Button
-                  variant="destructive"
-                  size="sm"
-                  onClick={() => setEndSessionOpen(true)}
-                  disabled={sessionStatus === "Đã kết thúc"}
-                >
-                  Kết thúc session
-                </Button>
-              </div>
-            </div>
-          </Card>
-
-          {/* Session Info Card */}
-          <Card className="p-5 mb-6">
-            <h3 className="font-semibold text-foreground flex items-center gap-2 mb-4">
-              <Clock className="w-4 h-4" />
-              Thông tin chung session
-            </h3>
-            <div className="space-y-3 text-sm">
-              <div className="flex items-center justify-between py-1 border-b border-border">
-                <span className="text-muted-foreground">Mô tả</span>
-                <span className="font-medium text-foreground">Phân tích rủi ro tín dụng SME theo ngành nghề, sử dụng dữ liệu tín dụng kết hợp thông tin doanh nghiệp</span>
-              </div>
-              {[
-                { label: "Bắt đầu", value: "14:32 · 03/04" },
-                { label: "Hết hạn", value: "14:32 · 10/04" },
-                { label: "Queries đã chạy", value: "42" },
-                { label: "Thời gian hoạt động", value: "4h 18m" },
-                { label: "Chi phí", value: "Bao gồm trong gói" },
-              ].map((item) => (
-                <div key={item.label} className="flex items-center justify-between py-1 border-b border-border last:border-0">
-                  <span className="text-muted-foreground">{item.label}</span>
-                  <span className="font-medium text-foreground">{item.value}</span>
-                </div>
-              ))}
-            </div>
-            {sessionStatus === "Hoạt động" && (
-              <Button className="mt-4 gap-2" onClick={() => setShowQueryRunner(true)}>
-                <Play className="w-4 h-4" />
-                Chạy query
-              </Button>
-            )}
-          </Card>
-
-          {/* Schema */}
-          <Card className="p-5 mb-6">
-            <h3 className="font-semibold text-foreground flex items-center gap-2 mb-4">
-              <Database className="w-4 h-4" />
-              Schema
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {schemaData.map((s) => (
-                <div key={s.table}>
-                  <p className="text-sm font-semibold text-[hsl(var(--info))] mb-2">{s.table}</p>
-                  <div className="space-y-1">
-                    {s.fields.map((f) => (
-                      <div key={f.name} className="flex items-center gap-2 text-xs">
-                        <span className="text-foreground font-mono">{f.name}</span>
-                        <span className="text-muted-foreground">{f.type}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-4 p-3 bg-[hsl(var(--warning))]/10 rounded-md text-xs text-[hsl(var(--warning))]">
-              Trường dữ liệu cá nhân (PII) không được truy vấn trực tiếp - Trường đã che (hash) chỉ dùng để ghép bảng.
-            </div>
-          </Card>
-
-          {/* Query History */}
-          <Card className="p-5 mb-6">
-            <h3 className="font-semibold text-foreground mb-4">Lịch sử query</h3>
-            <div className="space-y-3">
-              {queryHistory.map((q, i) => (
-                <Card key={i} className={`p-4 flex items-start gap-3 ${q.status === "rejected" ? "border-destructive/30" : ""}`}>
-                  {q.status === "success" ? (
-                    <CheckCircle2 className="w-5 h-5 text-[hsl(var(--success))] mt-0.5 shrink-0" />
-                  ) : (
-                    <XCircle className="w-5 h-5 text-destructive mt-0.5 shrink-0" />
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs text-muted-foreground">{q.time}</p>
-                    <p className="font-mono text-sm text-foreground mt-0.5 truncate">{q.query}</p>
-                    {q.status === "success" ? (
-                      <p className="text-xs text-muted-foreground mt-1">Budget tiêu thụ: {q.budget} · k-anon: {q.kanon}</p>
-                    ) : (
-                      <p className="text-xs text-destructive mt-1">Từ chối: Vi phạm k-anonymity</p>
-                    )}
-                  </div>
-                </Card>
-              ))}
-            </div>
-          </Card>
-
-          {/* End Session Dialog */}
-          <Dialog open={endSessionOpen} onOpenChange={setEndSessionOpen}>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Kết thúc session sandbox</DialogTitle>
-              </DialogHeader>
-              <p className="text-sm text-muted-foreground">
-                Bạn có chắc muốn kết thúc session <strong>{id}</strong>? Sau khi kết thúc, bạn không thể chạy thêm query trong session này.
-              </p>
-              <DialogFooter>
-                <Button variant="outline" onClick={() => setEndSessionOpen(false)}>Hủy</Button>
-                <Button variant="destructive" onClick={() => {
-                  setSessionStatus("Đã kết thúc");
-                  setEndSessionOpen(false);
-                  toast.success("Đã kết thúc session");
-                }}>
-                  Xác nhận kết thúc
-                </Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-
-          {/* Query Runner Dialog */}
-          <Dialog open={showQueryRunner} onOpenChange={setShowQueryRunner}>
-            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-              <DialogHeader>
-                <DialogTitle className="flex items-center gap-2">
-                  <FileText className="w-5 h-5" />
-                  SQL Query Editor
-                </DialogTitle>
-              </DialogHeader>
-              <p className="text-xs text-muted-foreground">Chỉ SELECT + aggregate được phép · Output tự động thêm noise</p>
-              <div className="bg-[hsl(var(--primary))] p-4 rounded-lg">
-                <textarea
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  className="w-full min-h-[200px] bg-transparent text-primary-foreground font-mono text-sm resize-y outline-none"
-                  spellCheck={false}
-                />
-              </div>
-              <div className="flex gap-2 justify-end">
-                <Button variant="outline" size="sm" className="gap-1">
-                  <Save className="w-4 h-4" /> Lưu
-                </Button>
-                <Button size="sm" className="gap-1 bg-[hsl(var(--info))] hover:bg-[hsl(var(--info))]/90 text-white" onClick={() => toast.success("Query đã được thực thi thành công!")}>
-                  <Play className="w-4 h-4" /> Chạy query
-                </Button>
-              </div>
-
-              {/* Results */}
-              <div className="border rounded-lg overflow-hidden mt-2">
-                <div className="flex items-center justify-between px-4 py-2 border-b bg-muted/50">
-                  <span className="text-sm font-semibold text-foreground">Kết quả (với differential privacy noise)</span>
-                  <Badge variant="outline" className="text-xs gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-[hsl(var(--success))]" />
-                    18 nhóm sau k-anon
-                  </Badge>
-                </div>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Ngành</TableHead>
-                      <TableHead className="text-right">Số DN</TableHead>
-                      <TableHead className="text-right">Điểm TB</TableHead>
-                      <TableHead className="text-right">Stddev</TableHead>
-                      <TableHead className="text-right">Median</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {resultData.map((row) => (
-                      <TableRow key={row.industry}>
-                        <TableCell className="font-medium">{row.industry}</TableCell>
-                        <TableCell className="text-right">{row.count.toLocaleString()}</TableCell>
-                        <TableCell className="text-right text-[hsl(var(--warning))] font-semibold">{row.avgScore}</TableCell>
-                        <TableCell className="text-right text-muted-foreground">{row.stddev}</TableCell>
-                        <TableCell className="text-right font-semibold">{row.median}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-                <div className="px-4 py-2 border-t text-xs text-muted-foreground flex items-center justify-between">
-                  <span>18 nhóm · 842ms · Budget còn lại: 0.32</span>
-                  <Button variant="ghost" size="sm" className="gap-1 text-xs">
-                    <Download className="w-3 h-3" /> Export CSV
-                  </Button>
-                </div>
-              </div>
-            </DialogContent>
-          </Dialog>
-        </main>
+        {market ? <MarketplaceDetail item={market} /> : <SessionDetail id={id} />}
       </div>
     </div>
   );
