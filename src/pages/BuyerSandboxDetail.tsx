@@ -161,6 +161,19 @@ const KV = ({ label, value }: { label: string; value: React.ReactNode }) => (
   </div>
 );
 
+const Field = ({ label, value, full }: { label: string; value: React.ReactNode; full?: boolean }) => {
+  const isEmpty = value === null || value === undefined || value === "";
+  return (
+    <div className={full ? "col-span-2 md:col-span-4" : ""}>
+      <p className="text-xs mb-1 text-muted-foreground">{label}</p>
+      <div className="text-sm font-medium">
+        {isEmpty ? <span className="text-muted-foreground italic font-normal">—</span> : value}
+      </div>
+    </div>
+  );
+};
+
+
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h3 className="text-base font-semibold text-foreground mb-2 pb-2 border-b-2 border-[hsl(var(--primary))]/20">{children}</h3>
 );
