@@ -178,19 +178,50 @@ const BuyerSandbox = () => {
                     <span className="truncate">{item.provider}</span>
                   </div>
                   <p className="text-sm text-muted-foreground mt-3 line-clamp-2">{item.description}</p>
-                  <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-3 text-muted-foreground">
-                      <span className="inline-flex items-center gap-1">
-                        <Star className="w-3.5 h-3.5 fill-[hsl(var(--warning))] text-[hsl(var(--warning))]" />
-                        <span className="font-semibold text-foreground">{item.rating.toFixed(1)}</span>
-                        <span>({item.reviews})</span>
-                      </span>
-                      <span>·</span>
-                      <span>{item.quota}</span>
-                    </div>
-                    <span className="inline-flex items-center gap-0.5 text-[hsl(var(--primary))] font-medium">
-                      Chi tiết <ChevronRight className="w-3.5 h-3.5" />
+                  <div className="mt-4 pt-3 border-t border-border flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
+                    <span className="inline-flex items-center gap-1">
+                      <Star className="w-3.5 h-3.5 fill-[hsl(var(--warning))] text-[hsl(var(--warning))]" />
+                      <span className="font-semibold text-foreground">{item.rating.toFixed(1)}</span>
+                      <span>({item.reviews})</span>
                     </span>
+                    <span>·</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Users className="w-3.5 h-3.5" />
+                      <span className="font-semibold text-foreground">{item.users.toLocaleString("vi-VN")}</span>
+                      <span>người dùng</span>
+                    </span>
+                    <span>·</span>
+                    <span>{item.quota}</span>
+                  </div>
+                  <div className="mt-4 flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                    {item.granted ? (
+                      <>
+                        <Button
+                          size="sm"
+                          className="flex-1"
+                          onClick={() => navigate(`/buyer/sandbox/${item.id}?open=1`)}
+                        >
+                          <PlayCircle className="w-4 h-4 mr-1.5" />
+                          Mở sandbox · còn {item.granted.remainingDays} ngày / {item.granted.remainingUsage.toLocaleString("vi-VN")} {item.method === "DB" ? "query" : item.method === "API" ? "request" : "lượt"}
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => navigate(`/buyer/sandbox/${item.id}`)}
+                        >
+                          Chi tiết
+                        </Button>
+                      </>
+                    ) : (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="ml-auto"
+                        onClick={() => navigate(`/buyer/sandbox/${item.id}`)}
+                      >
+                        Chi tiết <ChevronRight className="w-3.5 h-3.5 ml-1" />
+                      </Button>
+                    )}
                   </div>
                 </div>
               </Card>
