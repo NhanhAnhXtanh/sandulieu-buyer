@@ -22,6 +22,7 @@ import BuyerApiKeyCreate from "./pages/BuyerApiKeyCreate.tsx";
 import BuyerApiKeyDetail from "./pages/BuyerApiKeyDetail.tsx";
 import BuyerApiKeyEdit from "./pages/BuyerApiKeyEdit.tsx";
 import BuyerSandbox from "./pages/BuyerSandbox.tsx";
+import BuyerSandboxMy from "./pages/BuyerSandboxMy.tsx";
 import BuyerSandboxDetail from "./pages/BuyerSandboxDetail.tsx";
 import BuyerSandboxRegistration from "./pages/BuyerSandboxRegistration.tsx";
 import BuyerCart from "./pages/BuyerCart.tsx";
