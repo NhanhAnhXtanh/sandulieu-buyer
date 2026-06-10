@@ -414,142 +414,171 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
         </div>
       </div>
 
-      <div className="p-6 max-w-5xl space-y-8">
+      <div className="p-6 max-w-5xl space-y-6">
         {/* Section 1 — Thông tin chung */}
-        <section>
-          <p className="font-semibold text-base mb-3 flex items-center gap-2">
-            <FileText className="w-4 h-4 text-[hsl(var(--info))]" /> 1. Thông tin chung
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <Field label="Mã sandbox" value={item.id} />
-            <Field label="Tên sandbox" value={item.name} />
-            <Field label="Tên tiếng Anh" value={item.nameEn} />
-            <Field label="Phiên bản" value={item.version} />
-            <Field label="Lĩnh vực chính" value={item.field} />
-            <Field label="Danh mục con" value={item.subField} />
-            <Field label="Nhà cung cấp" value={item.provider} />
-            <Field label="Ngày cập nhật" value={item.updatedAt} />
-            <Field full label="Mô tả (card catalog)" value={item.shortDesc} />
-            <Field full label="Tổng quan" value={item.overview} />
-            <Field full label="Nội dung sandbox phục vụ" value={item.servesFor} />
-            <Field full label="Tag & từ khoá" value={
-              <div className="flex flex-wrap gap-1">
-                {item.tags.map((t) => <Badge key={t} variant="secondary">{t}</Badge>)}
-              </div>
-            } />
-            <Field full label="Ảnh minh hoạ" value={
-              <ul className="list-disc pl-5 space-y-0.5 font-normal">
-                {["sandbox-overview.png", "schema-diagram.png", "sample-response.png"].map((n) => (
-                  <li key={n}>{n}</li>
-                ))}
-              </ul>
-            } />
-          </div>
-        </section>
-
-
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-base flex items-center gap-2">
+              <FileText className="w-4 h-4 text-[hsl(var(--info))]" /> Thông tin chung
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <Field label="Mã sandbox" value={item.id} />
+              <Field label="Tên sandbox" value={item.name} />
+              <Field label="Tên tiếng Anh" value={item.nameEn} />
+              <Field label="Phiên bản" value={item.version} />
+              <Field label="Lĩnh vực chính" value={item.field} />
+              <Field label="Danh mục con" value={item.subField} />
+              <Field label="Nhà cung cấp" value={item.provider} />
+              <Field label="Ngày cập nhật" value={item.updatedAt} />
+              <Field full label="Mô tả (card catalog)" value={item.shortDesc} />
+              <Field full label="Tổng quan" value={item.overview} />
+              <Field full label="Nội dung sandbox phục vụ" value={item.servesFor} />
+              <Field full label="Tag & từ khoá" value={
+                <div className="flex flex-wrap gap-1">
+                  {item.tags.map((t) => <Badge key={t} variant="secondary">{t}</Badge>)}
+                </div>
+              } />
+              <Field full label="Ảnh minh hoạ" value={
+                <ul className="list-disc pl-5 space-y-0.5 font-normal">
+                  {["sandbox-overview.png", "schema-diagram.png", "sample-response.png"].map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
+              } />
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Section 2 — Thông tin khai thác */}
-        <section>
-          <SectionTitle>Thông tin khai thác</SectionTitle>
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-base flex items-center gap-2">
+              <Database className="w-4 h-4 text-[hsl(var(--info))]" /> Thông tin khai thác
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="mb-3 flex items-start gap-2 p-2 rounded-md bg-[hsl(var(--info))]/10 text-sm">
+              <Info className="w-4 h-4 text-[hsl(var(--info))] mt-0.5 shrink-0" />
+              <p className="text-foreground/80">
+                Các thông tin kết nối nhạy cảm (Base URL, connection string, API Key, link tải dữ liệu thật) chỉ được
+                cấp riêng cho tài khoản của bạn sau khi yêu cầu đăng ký dùng thử được phê duyệt.
+              </p>
+            </div>
 
-          <div className="mb-2 flex items-start gap-2 p-2 rounded-md bg-[hsl(var(--info))]/10 text-sm">
-            <Info className="w-4 h-4 text-[hsl(var(--info))] mt-0.5 shrink-0" />
-            <p className="text-foreground/80">
-              Các thông tin kết nối nhạy cảm (Base URL, connection string, API Key, link tải dữ liệu thật) chỉ được
-              cấp riêng cho tài khoản của bạn sau khi yêu cầu đăng ký dùng thử được phê duyệt.
-            </p>
-          </div>
-
-          {item.method === "API" && (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <Field label="Định dạng" value="API" />
-              <Field label="Hình thức" value="Call request" />
-              <Field label="Kiểu API" value="REST" />
-              <Field label="Cơ chế xác thực" value="API Key" />
-              <Field label="Định dạng response" value="JSON" />
-              <Field label="Base URL" value={<HiddenBadge />} />
-              <Field label="API Key" value={<HiddenBadge />} />
-              <Field label="Tài liệu API" value={
-                <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải tài liệu API")}>
-                  <FileDown className="w-3.5 h-3.5" /> api-documentation-v1.4.pdf
-                </Button>
-              } />
-              <Field full label="Schema response mẫu" value={
-                <pre className="p-3 rounded-md bg-muted text-xs font-mono text-foreground overflow-x-auto whitespace-pre">
+            {item.method === "API" && (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <Field label="Định dạng" value="API" />
+                <Field label="Hình thức" value="Call request" />
+                <Field label="Kiểu API" value="REST" />
+                <Field label="Cơ chế xác thực" value="API Key" />
+                <Field label="Định dạng response" value="JSON" />
+                <Field label="Base URL" value={<HiddenBadge />} />
+                <Field label="API Key" value={<HiddenBadge />} />
+                <Field label="Tài liệu API" value={
+                  <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải tài liệu API")}>
+                    <FileDown className="w-3.5 h-3.5" /> api-documentation-v1.4.pdf
+                  </Button>
+                } />
+                <Field full label="Schema response mẫu" value={
+                  <pre className="p-3 rounded-md bg-muted text-xs font-mono text-foreground overflow-x-auto whitespace-pre">
 {apiSchemaSample}
-                </pre>
-              } />
-            </div>
-          )}
+                  </pre>
+                } />
+              </div>
+            )}
 
-          {item.method === "File" && (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <Field label="Định dạng" value="File" />
-              <Field label="Hình thức" value="Preview / Xem trước" />
-              <Field label="Link tải dữ liệu thật" value={<HiddenBadge />} />
-              <Field label="Data Dictionary" value={
-                <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải Data Dictionary")}>
-                  <FileDown className="w-3.5 h-3.5" /> data-dictionary.xlsx
-                </Button>
-              } />
-            </div>
-          )}
+            {item.method === "File" && (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <Field label="Định dạng" value="File" />
+                <Field label="Hình thức" value="Preview / Xem trước" />
+                <Field label="Link tải dữ liệu thật" value={<HiddenBadge />} />
+                <Field label="Data Dictionary" value={
+                  <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải Data Dictionary")}>
+                    <FileDown className="w-3.5 h-3.5" /> data-dictionary.xlsx
+                  </Button>
+                } />
+              </div>
+            )}
 
-          {item.method === "DB" && (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <Field label="Định dạng" value="Database" />
-              <Field label="Hình thức" value="Query" />
-              <Field label="Connection string" value={<HiddenBadge />} />
-              <Field label="Database demo" value={<HiddenBadge />} />
-              <Field label="Data Dictionary" value={
-                <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải Data Dictionary")}>
-                  <FileDown className="w-3.5 h-3.5" /> data-dictionary.xlsx
-                </Button>
-              } />
-            </div>
-          )}
-        </section>
+            {item.method === "DB" && (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <Field label="Định dạng" value="Database" />
+                <Field label="Hình thức" value="Query" />
+                <Field label="Connection string" value={<HiddenBadge />} />
+                <Field label="Database demo" value={<HiddenBadge />} />
+                <Field label="Data Dictionary" value={
+                  <Button variant="outline" size="sm" className="gap-1.5" onClick={() => toast.info("Tải Data Dictionary")}>
+                    <FileDown className="w-3.5 h-3.5" /> data-dictionary.xlsx
+                  </Button>
+                } />
+              </div>
+            )}
+          </CardContent>
+        </Card>
 
         {/* Section 3 — Chính sách khai thác */}
-        <section>
-          <SectionTitle>Chính sách khai thác</SectionTitle>
-          <div className="divide-y divide-border">
-            <KV label="Tổng số phiên" value={`${item.totalSessions.toLocaleString()} phiên đã sử dụng`} />
-            <KV label="Hạn mức" value={item.quota} />
-            {item.method !== "File" && (
-              <KV label="Giới hạn tốc độ" value={item.method === "API" ? "10 req/s · burst 20 req/s" : "5 query/s · tối đa 50 query/phút"} />
-            )}
-            <KV label="Chính sách hết hạn" value="Phiên dùng thử có hiệu lực 30 ngày kể từ ngày kích hoạt, tự động kết thúc khi hết hạn." />
-            <KV label="Ràng buộc an toàn" value="Truy cập chỉ dữ liệu ẩn danh; không cho phép truy vấn liên kết với dữ liệu định danh khác." />
-          </div>
-        </section>
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-base flex items-center gap-2">
+              <Settings2 className="w-4 h-4 text-[hsl(var(--info))]" /> Chính sách khai thác
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="divide-y divide-border">
+              <KV label="Tổng số phiên" value={`${item.totalSessions.toLocaleString()} phiên đã sử dụng`} />
+              <KV label="Hạn mức" value={item.quota} />
+              {item.method !== "File" && (
+                <KV label="Giới hạn tốc độ" value={item.method === "API" ? "10 req/s · burst 20 req/s" : "5 query/s · tối đa 50 query/phút"} />
+              )}
+              <KV label="Chính sách hết hạn" value="Phiên dùng thử có hiệu lực 30 ngày kể từ ngày kích hoạt, tự động kết thúc khi hết hạn." />
+              <KV label="Ràng buộc an toàn" value="Truy cập chỉ dữ liệu ẩn danh; không cho phép truy vấn liên kết với dữ liệu định danh khác." />
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Section 4 — Điều khoản bảo mật */}
-        <section>
-          <SectionTitle>Điều khoản bảo mật</SectionTitle>
-          <div className="divide-y divide-border">
-            <KV label="Điều khoản sử dụng" value="Người dùng cam kết chỉ sử dụng sandbox cho mục đích kiểm thử, không khai thác thương mại; không tái phân phối dữ liệu mẫu." />
-            <KV label="Chính sách chia sẻ dữ liệu" value="Toàn bộ dữ liệu đã ẩn danh, không chứa PII. Cấm tái định danh, ghép nối với nguồn dữ liệu ngoài để khôi phục danh tính." />
-            <KV label="Mục đích sử dụng" value="Kiểm thử tích hợp, huấn luyện mô hình, nghiên cứu nội bộ — không phục vụ vận hành sản phẩm thực tế." />
-            <KV label="Hạn chế khai thác" value="Không export dữ liệu thô ra ngoài sandbox; không sử dụng kết quả cho ra quyết định ảnh hưởng tới cá nhân/tổ chức thật." />
-            <KV label="Checklist bảo mật" value={
-              <ul className="space-y-1.5">
-                {securityChecklist.map((c) => (
-                  <li key={c} className="flex items-start gap-2 text-sm text-foreground">
-                    <span className="mt-0.5 w-4 h-4 rounded-full bg-[hsl(var(--success))]/15 text-[hsl(var(--success))] inline-flex items-center justify-center shrink-0">
-                      <Check className="w-3 h-3" />
-                    </span>
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            } />
-          </div>
-        </section>
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-base flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[hsl(var(--info))]" /> Điều khoản bảo mật
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="divide-y divide-border">
+              <KV label="Điều khoản sử dụng" value="Người dùng cam kết chỉ sử dụng sandbox cho mục đích kiểm thử, không khai thác thương mại; không tái phân phối dữ liệu mẫu." />
+              <KV label="Chính sách chia sẻ dữ liệu" value="Toàn bộ dữ liệu đã ẩn danh, không chứa PII. Cấm tái định danh, ghép nối với nguồn dữ liệu ngoài để khôi phục danh tính." />
+              <KV label="Mục đích sử dụng" value="Kiểm thử tích hợp, huấn luyện mô hình, nghiên cứu nội bộ — không phục vụ vận hành sản phẩm thực tế." />
+              <KV label="Hạn chế khai thác" value="Không export dữ liệu thô ra ngoài sandbox; không sử dụng kết quả cho ra quyết định ảnh hưởng tới cá nhân/tổ chức thật." />
+              <KV label="Checklist bảo mật" value={
+                <ul className="space-y-1.5">
+                  {securityChecklist.map((c) => (
+                    <li key={c} className="flex items-start gap-2 text-sm text-foreground">
+                      <span className="mt-0.5 w-4 h-4 rounded-full bg-[hsl(var(--success))]/15 text-[hsl(var(--success))] inline-flex items-center justify-center shrink-0">
+                        <Check className="w-3 h-3" />
+                      </span>
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              } />
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Section 5 — Đánh giá từ người dùng */}
-        <ReviewsSection item={item} />
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-base flex items-center gap-2">
+              <MessageSquare className="w-4 h-4 text-[hsl(var(--info))]" /> Đánh giá từ người dùng
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ReviewsSection item={item} />
+          </CardContent>
+        </Card>
+
 
 
         {/* Bottom CTA */}
