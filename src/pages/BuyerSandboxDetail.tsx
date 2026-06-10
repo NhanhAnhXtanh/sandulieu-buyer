@@ -420,8 +420,6 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
             {methodPill(item.method)}
             <span className="text-[#991b1b]/40">·</span>
             <span className="text-[#991b1b]/70">Hạn mức: <span className="font-medium text-[#991b1b]">{item.quota}</span></span>
-            <span className="text-[#991b1b]/40">·</span>
-            <span className="text-[#991b1b]/70">Tổng số phiên: <span className="font-medium text-[#991b1b]">{item.totalSessions.toLocaleString()}</span></span>
             <Badge className="bg-[#991b1b]/10 text-[#991b1b] border-[#991b1b]/30 hover:bg-[#991b1b]/10">Miễn phí</Badge>
           </div>
         </div>
@@ -540,7 +538,6 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
           </CardHeader>
           <CardContent>
             <div className="divide-y divide-border">
-              <KV label="Tổng số phiên" value={`${item.totalSessions.toLocaleString()} phiên đã sử dụng`} />
               <KV label="Hạn mức" value={item.quota} />
               {item.method !== "File" && (
                 <KV label="Giới hạn tốc độ" value={item.method === "API" ? "10 req/s · burst 20 req/s" : "5 query/s · tối đa 50 query/phút"} />
