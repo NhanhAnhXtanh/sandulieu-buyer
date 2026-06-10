@@ -38,6 +38,7 @@ const items: SandboxItem[] = [
   { id: "MKT-SBX-007", name: "Sandbox Đất đai - Dữ liệu thửa đất mẫu", provider: "Cục Đăng ký đất đai - Bộ TN&MT", field: "Đất đai", method: "File", description: "Bộ dữ liệu thửa đất ẩn danh kèm thuộc tính quy hoạch, mục đích sử dụng phục vụ phát triển ứng dụng GIS.", rating: 4.2, reviews: 38, quota: "30 ngày preview", popularity: 55, createdAt: "2026-04-05", users: 187 },
   { id: "MKT-SBX-008", name: "Sandbox Giáo dục - Hồ sơ học sinh phổ thông", provider: "Cục CNTT - Bộ GD&ĐT", field: "Giáo dục", method: "API", description: "Bản ghi học sinh ẩn danh kèm kết quả học tập, hạnh kiểm hỗ trợ tích hợp học bạ điện tử.", rating: 4.6, reviews: 71, quota: "2.000 request", popularity: 80, createdAt: "2026-03-12", users: 654 },
   { id: "MKT-SBX-009", name: "Sandbox Hộ tịch - Khai sinh, kết hôn", provider: "Cục Hộ tịch - Bộ Tư pháp", field: "Tư pháp", method: "DB", description: "Mẫu bản ghi hộ tịch ẩn danh phục vụ kiểm thử các dịch vụ công liên thông khai sinh, khai tử.", rating: 4.5, reviews: 49, quota: "1.500 query", popularity: 68, createdAt: "2026-01-30", users: 268 },
+  { id: "MKT-SBX-010", name: "Sandbox Môi trường - Chất lượng không khí", provider: "Tổng cục Môi trường", field: "Môi trường", method: "File", description: "Bộ dữ liệu chỉ số chất lượng không khí AQI theo giờ/ngày từ các trạm quan trắc, phục vụ phân tích và dự báo.", rating: 4.3, reviews: 45, quota: "30 ngày preview", popularity: 62, createdAt: "2026-04-10", users: 295, granted: { remainingDays: 18, remainingUsage: 12 } },
 ];
 
 const fields = ["Tất cả", ...Array.from(new Set(items.map((i) => i.field)))];
@@ -202,7 +203,9 @@ const BuyerSandbox = () => {
                           onClick={() => navigate(`/buyer/sandbox/${item.id}?open=1`)}
                         >
                           <PlayCircle className="w-4 h-4 mr-1.5" />
-                          Mở sandbox · còn {item.granted.remainingDays} ngày / {item.granted.remainingUsage.toLocaleString("vi-VN")} {item.method === "DB" ? "query" : item.method === "API" ? "request" : "lượt"}
+                          {item.method === "File"
+                            ? `Mở sandbox · còn ${item.granted.remainingDays} ngày / ${item.granted.remainingUsage.toLocaleString("vi-VN")} lượt`
+                            : `Mở sandbox · còn ${item.granted.remainingUsage.toLocaleString("vi-VN")} ${item.method === "DB" ? "query" : "request"}`}
                         </Button>
                         <Button
                           size="sm"
