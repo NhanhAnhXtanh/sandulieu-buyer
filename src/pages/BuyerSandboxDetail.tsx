@@ -234,8 +234,8 @@ const ReviewsSection = ({ item }: { item: MarketSandbox }) => {
   const [draftComment, setDraftComment] = useState("");
 
   return (
-    <section>
-      <SectionTitle>Đánh giá từ người dùng</SectionTitle>
+    <div>
+
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
         <div className="md:col-span-1 flex flex-col items-center justify-center text-center p-4 rounded-md bg-muted/40">
