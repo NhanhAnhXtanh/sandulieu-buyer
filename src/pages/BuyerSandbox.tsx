@@ -192,6 +192,11 @@ const BuyerSandbox = () => {
                       <span>người dùng</span>
                     </span>
                     <span>·</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5" />
+                      <span>Lên sàn {new Date(item.createdAt).toLocaleDateString("vi-VN")}</span>
+                    </span>
+                    <span>·</span>
                     <span>{item.quota}</span>
                   </div>
                   <div className="mt-4 flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
