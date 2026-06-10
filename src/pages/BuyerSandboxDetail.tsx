@@ -596,9 +596,15 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
 
         {/* Bottom CTA */}
         <div className="flex justify-end pt-2">
-          <Button size="lg" className="gap-2" onClick={() => navigate("/buyer/sandbox/registration")}>
-            <ShieldCheck className="w-4 h-4" /> Đăng ký dùng thử
-          </Button>
+          {isGranted ? (
+            <Button size="lg" className="gap-2" onClick={() => toast.success("Đang mở sandbox...")}>
+              <Play className="w-4 h-4" /> Mở sandbox
+            </Button>
+          ) : (
+            <Button size="lg" className="gap-2" onClick={() => navigate("/buyer/sandbox/registration")}>
+              <ShieldCheck className="w-4 h-4" /> Đăng ký dùng thử
+            </Button>
+          )}
         </div>
       </div>
     </main>
