@@ -1,12 +1,13 @@
 import { useParams, useNavigate } from "react-router-dom";
 import BuyerSidebar from "@/components/BuyerSidebar";
 import BuyerHeader from "@/components/BuyerHeader";
-import { Card } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   ArrowLeft, Clock, Play, Save, Download, Database, CheckCircle2, XCircle, FileText,
   Lock, Star, Building2, Image as ImageIcon, ShieldCheck, FileDown, Info, Check,
+  Settings2, BookOpen, MessageSquare,
 } from "lucide-react";
 import { useState } from "react";
 import {
