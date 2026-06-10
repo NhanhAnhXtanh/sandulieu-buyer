@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
-import { Search, Star, Building2, X, ChevronRight, ChevronLeft, Database, Users, PlayCircle } from "lucide-react";
+import { Search, Star, Building2, X, ChevronRight, ChevronLeft, Database, Users, PlayCircle, Calendar } from "lucide-react";
 
 type Method = "API" | "File" | "DB";
 
@@ -190,6 +190,11 @@ const BuyerSandbox = () => {
                       <Users className="w-3.5 h-3.5" />
                       <span className="font-semibold text-foreground">{item.users.toLocaleString("vi-VN")}</span>
                       <span>người dùng</span>
+                    </span>
+                    <span>·</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5" />
+                      <span>Lên sàn {new Date(item.createdAt).toLocaleDateString("vi-VN")}</span>
                     </span>
                     <span>·</span>
                     <span>{item.quota}</span>
