@@ -331,7 +331,7 @@ const ReviewsSection = ({ item }: { item: MarketSandbox }) => {
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 };
 
