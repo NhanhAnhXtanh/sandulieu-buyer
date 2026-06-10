@@ -207,6 +207,7 @@ const BuyerSandbox = () => {
                         <Button
                           size="sm"
                           variant="outline"
+                          className="flex-1"
                           onClick={() => navigate(`/buyer/sandbox/${item.id}`)}
                         >
                           Chi tiết
