@@ -73,10 +73,16 @@ const BuyerSandbox = () => {
 
   const methodPill = (m: Method) => {
     const cls =
-      m === "API" ? "bg-[hsl(var(--info))]/10 text-[hsl(var(--info))] border-[hsl(var(--info))]/30"
-      : m === "File" ? "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] border-[hsl(var(--success))]/30"
-      : "bg-[hsl(var(--warning))]/10 text-[hsl(var(--warning))] border-[hsl(var(--warning))]/30";
+      m === "API" ? "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] border-[hsl(var(--success))]/30"
+      : m === "File" ? "bg-[hsl(var(--warning))]/10 text-[hsl(var(--warning))] border-[hsl(var(--warning))]/30"
+      : "bg-[hsl(var(--info))]/10 text-[hsl(var(--info))] border-[hsl(var(--info))]/30";
     return <span className={`inline-flex items-center h-6 px-2 rounded-full border text-[11px] font-semibold ${cls}`}>{m}</span>;
+  };
+
+  const coverGradient = (m: Method) => {
+    if (m === "API") return "from-[hsl(var(--success))]/30 via-[hsl(var(--success))]/15 to-background";
+    if (m === "File") return "from-[hsl(var(--warning))]/30 via-[hsl(var(--warning))]/15 to-background";
+    return "from-[hsl(var(--info))]/30 via-[hsl(var(--info))]/15 to-background";
   };
 
   return (
