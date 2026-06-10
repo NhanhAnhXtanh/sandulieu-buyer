@@ -186,10 +186,152 @@ const HiddenBadge = () => (
 
 const methodPill = (m: Method) => {
   const cls =
-    m === "API" ? "bg-[hsl(var(--info))]/10 text-[hsl(var(--info))] border-[hsl(var(--info))]/30"
-    : m === "File" ? "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] border-[hsl(var(--success))]/30"
-    : "bg-[hsl(var(--warning))]/10 text-[hsl(var(--warning))] border-[hsl(var(--warning))]/30";
+    m === "API" ? "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] border-[hsl(var(--success))]/30"
+    : m === "File" ? "bg-[hsl(var(--warning))]/10 text-[hsl(var(--warning))] border-[hsl(var(--warning))]/30"
+    : "bg-[hsl(var(--info))]/10 text-[hsl(var(--info))] border-[hsl(var(--info))]/30";
   return <span className={`inline-flex items-center h-6 px-2.5 rounded-full border text-xs font-semibold ${cls}`}>{m}</span>;
+};
+
+/* ===================== REVIEWS SECTION ===================== */
+
+interface SandboxReview {
+  id: string;
+  reviewer: string;
+  org: string;
+  rating: number;
+  date: string;
+  comment: string;
+}
+
+const reviewsByItem: Record<string, SandboxReview[]> = {
+  default: [
+    { id: "r1", reviewer: "Nguyễn Minh Tuấn", org: "Ngân hàng TMCP Phương Đông", rating: 5, date: "02/04/2026",
+      comment: "Dữ liệu mẫu chất lượng cao, schema sát thực tế. Đội tích hợp KYC của chúng tôi đã rút ngắn được ~40% thời gian kiểm thử." },
+    { id: "r2", reviewer: "Trần Thu Hà", org: "Fintech Payoo", rating: 4, date: "25/03/2026",
+      comment: "Tài liệu API rõ ràng, response mẫu đầy đủ. Mong có thêm tình huống lỗi để test thử các edge case." },
+    { id: "r3", reviewer: "Lê Hoàng Nam", org: "VNPT-IT", rating: 5, date: "18/03/2026",
+      comment: "Hạn mức request hợp lý cho POC. Cơ chế ẩn danh dữ liệu rất tốt, tin tưởng được để demo nội bộ." },
+    { id: "r4", reviewer: "Phạm Khánh Linh", org: "MoMo", rating: 4, date: "10/03/2026",
+      comment: "Đăng ký nhanh, sandbox hoạt động ổn định. Latency hơi cao vào giờ cao điểm." },
+  ],
+};
+
+const ReviewsSection = ({ item }: { item: MarketSandbox }) => {
+  // Mock: người dùng đã đăng ký dùng sandbox này hay chưa
+  const [hasRegistered] = useState(false);
+  const reviews = reviewsByItem[item.id] ?? reviewsByItem.default;
+  const avg = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
+
+  const dist = [5, 4, 3, 2, 1].map((star) => ({
+    star,
+    count: reviews.filter((r) => r.rating === star).length,
+  }));
+  const max = Math.max(1, ...dist.map((d) => d.count));
+
+  const [draftRating, setDraftRating] = useState(0);
+  const [draftHover, setDraftHover] = useState(0);
+  const [draftComment, setDraftComment] = useState("");
+
+  return (
+    <section>
+      <SectionTitle>Đánh giá từ người dùng</SectionTitle>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div className="md:col-span-1 flex flex-col items-center justify-center text-center p-4 rounded-md bg-muted/40">
+          <div className="text-4xl font-bold text-foreground">{avg.toFixed(1)}</div>
+          <div className="flex items-center gap-0.5 mt-1">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <Star key={i} className={`w-4 h-4 ${i <= Math.round(avg) ? "fill-[hsl(var(--warning))] text-[hsl(var(--warning))]" : "text-muted-foreground/40"}`} />
+            ))}
+          </div>
+          <div className="text-xs text-muted-foreground mt-1">{reviews.length} đánh giá</div>
+        </div>
+        <div className="md:col-span-2 space-y-1.5">
+          {dist.map((d) => (
+            <div key={d.star} className="flex items-center gap-2 text-xs">
+              <span className="w-6 text-muted-foreground">{d.star} ★</span>
+              <div className="flex-1 h-2 rounded-full bg-muted overflow-hidden">
+                <div className="h-full bg-[hsl(var(--warning))]" style={{ width: `${(d.count / max) * 100}%` }} />
+              </div>
+              <span className="w-8 text-right text-muted-foreground">{d.count}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Form đánh giá */}
+      <Card className="p-4 mb-6">
+        {hasRegistered ? (
+          <div>
+            <p className="font-medium text-sm mb-2">Viết đánh giá của bạn</p>
+            <div className="flex items-center gap-1 mb-3">
+              {[1, 2, 3, 4, 5].map((i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onMouseEnter={() => setDraftHover(i)}
+                  onMouseLeave={() => setDraftHover(0)}
+                  onClick={() => setDraftRating(i)}
+                >
+                  <Star className={`w-6 h-6 ${i <= (draftHover || draftRating) ? "fill-[hsl(var(--warning))] text-[hsl(var(--warning))]" : "text-muted-foreground/40"}`} />
+                </button>
+              ))}
+            </div>
+            <textarea
+              className="w-full min-h-[80px] rounded-md border border-border bg-background p-2 text-sm"
+              placeholder="Chia sẻ trải nghiệm sử dụng sandbox của bạn..."
+              value={draftComment}
+              onChange={(e) => setDraftComment(e.target.value)}
+            />
+            <div className="flex justify-end mt-2">
+              <Button
+                size="sm"
+                disabled={!draftRating || !draftComment.trim()}
+                onClick={() => {
+                  toast.success("Đã gửi đánh giá");
+                  setDraftRating(0);
+                  setDraftComment("");
+                }}
+              >
+                Gửi đánh giá
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="flex items-start gap-2 text-sm">
+            <Lock className="w-4 h-4 mt-0.5 text-muted-foreground shrink-0" />
+            <p className="text-muted-foreground">
+              Bạn cần <span className="font-medium text-foreground">đăng ký dùng thử</span> sandbox này trước khi có thể gửi đánh giá.
+            </p>
+          </div>
+        )}
+      </Card>
+
+      {/* Danh sách đánh giá */}
+      <div className="space-y-4">
+        {reviews.map((r) => (
+          <div key={r.id} className="flex gap-3 pb-4 border-b border-border last:border-b-0">
+            <div className="w-9 h-9 rounded-full bg-[hsl(var(--primary))]/10 text-[hsl(var(--primary))] flex items-center justify-center text-sm font-semibold shrink-0">
+              {r.reviewer.split(" ").slice(-1)[0][0]}
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span className="font-medium text-sm text-foreground">{r.reviewer}</span>
+                <span className="text-xs text-muted-foreground">· {r.org}</span>
+                <span className="text-xs text-muted-foreground">· {r.date}</span>
+              </div>
+              <div className="flex items-center gap-0.5 my-1">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <Star key={i} className={`w-3.5 h-3.5 ${i <= r.rating ? "fill-[hsl(var(--warning))] text-[hsl(var(--warning))]" : "text-muted-foreground/40"}`} />
+                ))}
+              </div>
+              <p className="text-sm text-foreground/80">{r.comment}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 };
 
 /* ===================== MARKETPLACE DETAIL PAGE ===================== */
@@ -404,6 +546,10 @@ const MarketplaceDetail = ({ item }: { item: MarketSandbox }) => {
             } />
           </div>
         </section>
+
+        {/* Section 5 — Đánh giá từ người dùng */}
+        <ReviewsSection item={item} />
+
 
         {/* Bottom CTA */}
         <div className="flex justify-end pt-2">

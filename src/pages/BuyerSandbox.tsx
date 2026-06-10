@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
-import { Search, Star, Building2, X, ChevronRight, ChevronLeft } from "lucide-react";
+import { Search, Star, Building2, X, ChevronRight, ChevronLeft, Database } from "lucide-react";
 
 type Method = "API" | "File" | "DB";
 
@@ -73,10 +73,16 @@ const BuyerSandbox = () => {
 
   const methodPill = (m: Method) => {
     const cls =
-      m === "API" ? "bg-[hsl(var(--info))]/10 text-[hsl(var(--info))] border-[hsl(var(--info))]/30"
-      : m === "File" ? "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] border-[hsl(var(--success))]/30"
-      : "bg-[hsl(var(--warning))]/10 text-[hsl(var(--warning))] border-[hsl(var(--warning))]/30";
+      m === "API" ? "bg-[hsl(var(--success))]/10 text-[hsl(var(--success))] border-[hsl(var(--success))]/30"
+      : m === "File" ? "bg-[hsl(var(--warning))]/10 text-[hsl(var(--warning))] border-[hsl(var(--warning))]/30"
+      : "bg-[hsl(var(--info))]/10 text-[hsl(var(--info))] border-[hsl(var(--info))]/30";
     return <span className={`inline-flex items-center h-6 px-2 rounded-full border text-[11px] font-semibold ${cls}`}>{m}</span>;
+  };
+
+  const coverGradient = (m: Method) => {
+    if (m === "API") return "from-[hsl(var(--success))]/30 via-[hsl(var(--success))]/15 to-background";
+    if (m === "File") return "from-[hsl(var(--warning))]/30 via-[hsl(var(--warning))]/15 to-background";
+    return "from-[hsl(var(--info))]/30 via-[hsl(var(--info))]/15 to-background";
   };
 
   return (
@@ -148,38 +154,42 @@ const BuyerSandbox = () => {
           </div>
 
           {/* Card grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {current.map((item) => (
               <Card
                 key={item.id}
                 onClick={() => navigate(`/buyer/sandbox/${item.id}`)}
-                className="p-5 cursor-pointer transition-all hover:shadow-md hover:border-[hsl(var(--primary))]/40 flex flex-col"
+                className="cursor-pointer transition-all hover:shadow-md hover:border-[hsl(var(--primary))]/40 flex flex-col overflow-hidden"
               >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="inline-flex items-center h-6 px-2 rounded-md bg-muted text-xs font-medium text-foreground">
+                {/* Cover */}
+                <div className={`relative h-36 bg-gradient-to-br ${coverGradient(item.method)} flex items-center justify-center border-b border-border`}>
+                  <Database className="w-14 h-14 text-foreground/30" />
+                  <span className="absolute top-3 left-3 inline-flex items-center h-6 px-2 rounded-md bg-background/90 backdrop-blur text-xs font-medium text-foreground border border-border">
                     {item.field}
                   </span>
-                  {methodPill(item.method)}
+                  <span className="absolute top-3 right-3">{methodPill(item.method)}</span>
                 </div>
-                <h3 className="font-semibold text-foreground leading-snug line-clamp-2">{item.name}</h3>
-                <div className="flex items-center gap-1.5 mt-1.5 text-xs text-muted-foreground">
-                  <Building2 className="w-3.5 h-3.5" />
-                  <span className="truncate">{item.provider}</span>
-                </div>
-                <p className="text-sm text-muted-foreground mt-3 line-clamp-2">{item.description}</p>
-                <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-3 text-muted-foreground">
-                    <span className="inline-flex items-center gap-1">
-                      <Star className="w-3.5 h-3.5 fill-[hsl(var(--warning))] text-[hsl(var(--warning))]" />
-                      <span className="font-semibold text-foreground">{item.rating.toFixed(1)}</span>
-                      <span>({item.reviews})</span>
-                    </span>
-                    <span>·</span>
-                    <span>{item.quota}</span>
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="font-semibold text-foreground leading-snug line-clamp-2">{item.name}</h3>
+                  <div className="flex items-center gap-1.5 mt-1.5 text-xs text-muted-foreground">
+                    <Building2 className="w-3.5 h-3.5" />
+                    <span className="truncate">{item.provider}</span>
                   </div>
-                  <span className="inline-flex items-center gap-0.5 text-[hsl(var(--primary))] font-medium">
-                    Chi tiết <ChevronRight className="w-3.5 h-3.5" />
-                  </span>
+                  <p className="text-sm text-muted-foreground mt-3 line-clamp-2">{item.description}</p>
+                  <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-3 text-muted-foreground">
+                      <span className="inline-flex items-center gap-1">
+                        <Star className="w-3.5 h-3.5 fill-[hsl(var(--warning))] text-[hsl(var(--warning))]" />
+                        <span className="font-semibold text-foreground">{item.rating.toFixed(1)}</span>
+                        <span>({item.reviews})</span>
+                      </span>
+                      <span>·</span>
+                      <span>{item.quota}</span>
+                    </div>
+                    <span className="inline-flex items-center gap-0.5 text-[hsl(var(--primary))] font-medium">
+                      Chi tiết <ChevronRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
                 </div>
               </Card>
             ))}
